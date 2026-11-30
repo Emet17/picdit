@@ -647,19 +647,63 @@
       gap: 10px;
     }
 
+    /* 다중 선택 일괄 이동 바 */
+    .bulk-action-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+    }
+
+    .bulk-action-bar.visible {
+      display: flex;
+    }
+
+    .bulk-action-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .bulk-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
     /* 페이지별 사진 그룹 컨테이너 */
     .photo-page-group {
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       overflow: hidden;
-      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
+      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s, opacity 0.14s;
     }
 
     .photo-page-group.drag-over-group {
       border-color: var(--accent);
       background: #eff6ff;
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .photo-page-group.dragging-page {
+      opacity: 0.45;
+    }
+
+    .photo-page-group.drop-page-before {
+      box-shadow: 0 -3px 0 0 var(--accent);
+    }
+
+    .photo-page-group.drop-page-after {
+      box-shadow: 0 3px 0 0 var(--accent);
     }
 
     .photo-page-group-head {
@@ -670,6 +714,34 @@
       padding: 7px 9px;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
+      cursor: grab;
+    }
+
+    .photo-page-group-head:active {
+      cursor: grabbing;
+    }
+
+    .page-drag-grip {
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: -1px;
+      user-select: none;
+    }
+
+    .photo-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .photo-check {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0;
     }
 
     .photo-page-group-title {
@@ -679,11 +751,12 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--text);
+      min-width: 0;
     }
 
     .photo-page-group-meta {
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
@@ -691,6 +764,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .photo-page-group-body {
@@ -698,85 +772,71 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      min-height: 44px;
     }
 
     .photo-page-empty {
-      padding: 12px 8px;
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 7px;
+      padding: 14px 10px;
       text-align: center;
       font-size: 11px;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.65);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
     }
 
     .photo-row {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 8px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      gap: 6px;
+      padding: 6px 7px;
       background: #ffffff;
-      cursor: grab;
-      position: relative;
-      transition: border-color 0.14s, box-shadow 0.14s, opacity 0.14s;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s, opacity 0.14s;
     }
 
     .photo-row:hover {
-      border-color: var(--border-strong);
-    }
-
-    .photo-row.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      border-color: #94a3b8;
     }
 
     .photo-row.dragging {
-      opacity: 0.42;
-      cursor: grabbing;
+      opacity: 0.45;
     }
 
     .photo-row.drop-before {
-      box-shadow: 0 -3px 0 0 var(--accent);
+      box-shadow: 0 -2.5px 0 0 var(--accent);
     }
 
     .photo-row.drop-after {
-      box-shadow: 0 3px 0 0 var(--accent);
+      box-shadow: 0 2.5px 0 0 var(--accent);
     }
 
     .drag-grip {
       color: #94a3b8;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1;
       letter-spacing: -1px;
       cursor: grab;
       user-select: none;
-      padding: 2px 1px;
       flex-shrink: 0;
-    }
-
-    .photo-row:hover .drag-grip {
-      color: var(--text-sub);
     }
 
     .order-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
       flex-shrink: 0;
     }
 
     .order-badge {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 5px;
       background: var(--bg-muted);
       color: var(--text-sub);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -784,24 +844,19 @@
     }
 
     .thumb-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 7px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 6px;
+      overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg-muted);
-      overflow: hidden;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
     }
 
     .thumb-box img {
       width: 100%;
       height: 100%;
-      max-width: 100%;
-      max-height: 100%;
       object-fit: cover;
       display: block;
     }
@@ -822,44 +877,132 @@
     }
 
     .row-page-select {
-      height: 22px;
+      height: 20px;
       padding: 0 4px;
-      border-radius: 5px;
+      border-radius: 4px;
       border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--accent);
+      background: var(--bg-subtle);
+      color: var(--text);
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tag-custom-design {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      background: #f3e8ff;
-      color: #7e22ce;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    /* 페이지 선택 바 (레이아웃 탭) */
-    .page-chip-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .page-chip {
+    .tag-page {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .ratio-badge,
+    .tag-cropped,
+    .tag-manual,
+    .tag-custom-design,
+    .tag-demo {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--bg-muted);
+      color: var(--text-sub);
+    }
+
+    .tag-cropped {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .tag-manual {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-custom-design {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .tag-demo {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .photo-actions {
+      display: flex;
+      align-items: center;
       gap: 4px;
-      padding: 5px 9px;
-      border-radius: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 5px;
       border: 1px solid var(--border-strong);
       background: #ffffff;
       color: var(--text-sub);
-      font-size: 11.5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+      color: var(--text);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .mini-btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .mini-btn.primary:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    .mini-btn.danger {
+      color: var(--danger);
+    }
+
+    .mini-btn.danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    /* 레이아웃 및 디자인 타겟 배너 / 페이지 칩 / 프리셋 그리드 */
+    .page-chip-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .page-chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -878,35 +1021,27 @@
 
     .page-chip.add-btn {
       border-style: dashed;
-      border-color: var(--accent);
       color: var(--accent);
+      border-color: var(--accent-border);
       background: var(--accent-soft);
-    }
-
-    .page-chip.add-btn:hover {
-      background: #dbeafe;
     }
 
     .target-banner {
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .target-banner.custom {
-      background: #faf5ff;
-      border-color: #d8b4fe;
+      background: #f5f3ff;
+      border-color: #ddd6fe;
     }
 
     .target-banner-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text);
@@ -914,92 +1049,11 @@
 
     .target-banner-actions {
       display: flex;
+      align-items: center;
       gap: 5px;
       flex-wrap: wrap;
     }
 
-    .tag-page {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .ratio-badge {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
-    .tag-demo {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      background: #e0e7ff;
-      color: #4338ca;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .tag-manual {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #b45309;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .tag-cropped {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .photo-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .mini-btn {
-      padding: 3.5px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      background: var(--bg-muted);
-      color: var(--text);
-    }
-
-    .mini-btn.primary {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .mini-btn.danger {
-      color: var(--danger);
-      margin-left: auto;
-    }
-
-    .mini-btn.danger:hover {
-      background: var(--danger-soft);
-      border-color: #fecaca;
-    }
-
-    /* 디자인 프리셋 카드 */
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1009,8 +1063,8 @@
     .preset-card {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px;
+      gap: 9px;
+      padding: 8px 9px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       background: #ffffff;
@@ -1021,33 +1075,31 @@
 
     .preset-card:hover {
       border-color: #94a3b8;
+      background: var(--bg-subtle);
     }
 
     .preset-card.active {
       border-color: var(--accent);
       background: var(--accent-soft);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
     }
 
     .preset-swatch {
       width: 30px;
-      height: 30px;
+      height: 34px;
       background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
+      display: flex;
     }
 
     .preset-swatch-inner {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #64748b, #334155);
+      flex: 1;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
     }
 
     .preset-name {
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
       line-height: 1.25;
     }
@@ -1059,26 +1111,24 @@
     .preset-sub {
       font-size: 10px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     /* =========================================================================
-       4. 오른쪽 미리보기 워크스페이스, 상단 툴바 & 선택 인스펙터 바
+       4. 오른쪽 미리보기 워크스페이스 & 상단 툴바
        ========================================================================= */
     .preview-pane {
-      flex: 1 1 auto;
+      flex: 1;
       min-width: 0;
-      min-height: 0;
       height: 100%;
       display: flex;
       flex-direction: column;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 18px 18px;
+      overflow: hidden;
+      background: var(--bg-canvas);
     }
 
     .top-toolbar {
-      min-height: 52px;
+      min-height: 48px;
       padding: 7px 14px;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -1098,12 +1148,63 @@
       flex-wrap: wrap;
     }
 
-    .chip-toggle {
+    .icon-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 30px;
-      padding: 0 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .icon-btn {
+      height: 29px;
+      min-width: 29px;
+      padding: 0 8px;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:last-child {
+      border-right: none;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+      color: var(--text);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .zoom-readout {
+      min-width: 44px;
+      padding: 0 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      border-right: 1px solid var(--border);
+    }
+
+    .chip-toggle {
+      height: 29px;
+      padding: 0 10px;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: #ffffff;
@@ -1111,9 +1212,12 @@
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .chip-toggle:hover:not(:disabled) {
+    .chip-toggle:hover {
       background: var(--bg-muted);
       color: var(--text);
     }
@@ -1124,75 +1228,18 @@
       color: var(--accent);
     }
 
-    .chip-toggle:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .icon-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      background: var(--bg-muted);
+    .summary-pill {
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 7px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 26px;
-      padding: 0 6px;
-      border: none;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--text-sub);
       font-size: 11.5px;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover:not(:disabled) {
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    .icon-btn.active {
-      background: #ffffff;
-      color: var(--accent);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    .icon-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .zoom-readout {
-      min-width: 40px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text);
-      user-select: none;
-    }
-
-    .summary-pill {
+      color: var(--text-sub);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
     }
 
     .summary-dot {
@@ -2104,7 +2151,26 @@
               <span class="section-label">페이지별 사진 목록 (<span id="photo-list-count">0</span>장)</span>
               <button type="button" class="mini-btn primary" id="btn-add-page-photos">+ 페이지 추가</button>
             </div>
-            <p class="helper-text">사진을 드래그해 순서 변경 · 다른 페이지로 끌어 이동 · 더블클릭 자르기</p>
+            <p class="helper-text">체크박스·Ctrl/Shift 클릭으로 다중 선택 · 사진/페이지 헤더 드래그로 순서 이동</p>
+
+            <!-- 2장 이상 다중 선택 시 활성화되는 일괄 이동 바 -->
+            <div class="bulk-action-bar" id="bulk-action-bar">
+              <div class="bulk-action-top">
+                <span id="bulk-sel-count">0장 선택됨</span>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="mini-btn" id="btn-bulk-select-all">전체 선택</button>
+                  <button type="button" class="mini-btn" id="btn-bulk-deselect">해제</button>
+                </div>
+              </div>
+              <div class="bulk-action-btns">
+                <button type="button" class="mini-btn primary" id="btn-bulk-up" title="선택 사진 한 번에 위로 이동">▲ 위로</button>
+                <button type="button" class="mini-btn primary" id="btn-bulk-down" title="선택 사진 한 번에 아래로 이동">▼ 아래로</button>
+                <select class="row-page-select" id="bulk-move-page" title="이동할 페이지 선택"></select>
+                <button type="button" class="mini-btn primary" id="btn-bulk-move-page">일괄 이동</button>
+                <button type="button" class="mini-btn danger" id="btn-bulk-del">선택 삭제</button>
+              </div>
+            </div>
+
             <div class="photo-list" id="photo-list"></div>
           </div>
         </section>
@@ -2181,6 +2247,8 @@
                 <span id="layout-target-label">전체 페이지 일괄 설정 중</span>
               </div>
               <div class="target-banner-actions" id="layout-target-actions">
+                <button type="button" class="mini-btn" id="btn-page-move-prev" style="display:none;">◀ 앞 순서로</button>
+                <button type="button" class="mini-btn" id="btn-page-move-next" style="display:none;">뒤 순서로 ▶</button>
                 <button type="button" class="mini-btn primary" id="btn-apply-layout-all" style="display:none;">이 페이지 설정을 전체에 적용</button>
                 <button type="button" class="mini-btn danger" id="btn-delete-active-page" style="display:none; margin-left:0;">이 페이지 삭제</button>
               </div>
@@ -2412,10 +2480,6 @@
             자석 스냅 ON
           </button>
 
-          <button type="button" class="chip-toggle active" id="btn-reflow-toggle" title="사진 이동·크기 조절 시 다른 사진이 겹치지 않게 자동 밀어내기">
-            겹침방지 자동배치 ON
-          </button>
-
           <button type="button" class="chip-toggle" id="btn-reset-all-pos" title="모든 사진의 수동 위치·크기 초기화">
             전체 수동배치 초기화
           </button>
@@ -2587,6 +2651,8 @@
         photos: [],
         pages: [createPage({ orientation: 'landscape' })],
         selectedPhotoId: null,
+        selectedPhotoIds: [],
+        lastClickedPhotoId: null,
         nextZIndex: 10,
 
         paperSize: 'A4',           // 'A4' | 'A5'
@@ -2608,7 +2674,6 @@
 
         aspectLock: true,
         snapEnabled: true,
-        autoReflow: true,
         zoomMode: 'fit',           // 'fit' | 'manual'
         zoom: 0.85
       };
@@ -2617,7 +2682,8 @@
       const renderedMetaMap = new Map();
       let confirmCallback = null;
       let activeManip = null;
-      let listDragPhotoId = null;
+      let listDragPhotoIds = [];
+      let listDragPageIdx = null;
 
       /* =======================================================================
          2. 안전한 DOM 참조 및 기본 유틸리티
@@ -2628,17 +2694,20 @@
       function cacheDom() {
         const ids = [
           'dynamic-print-page', 'tab-photo-count', 'photo-list-count', 'photo-list',
+          'bulk-action-bar', 'bulk-sel-count', 'btn-bulk-select-all', 'btn-bulk-deselect',
+          'btn-bulk-up', 'btn-bulk-down', 'bulk-move-page', 'btn-bulk-move-page', 'btn-bulk-del',
           'upload-dropzone', 'file-input', 'btn-load-samples', 'btn-clear-all', 'btn-add-page-photos',
           'paper-calc-info', 'a5-settings-panel', 'duplex-hint-box',
           'layout-page-count-badge', 'layout-page-chips', 'layout-target-banner', 'layout-target-label',
-          'btn-apply-layout-all', 'btn-delete-active-page', 'page-dist-summary', 'page-orient-note',
+          'btn-page-move-prev', 'btn-page-move-next', 'btn-apply-layout-all', 'btn-delete-active-page',
+          'page-dist-summary', 'page-orient-note',
           'range-margin', 'num-margin', 'range-gap', 'num-gap',
           'design-target-banner', 'design-target-label', 'design-target-actions',
           'btn-apply-design-all', 'btn-reset-photo-design',
           'range-border-mm', 'num-border-mm', 'range-radius-px', 'num-radius-px',
           'range-shadow', 'num-shadow', 'frame-color-row', 'input-frame-color',
           'btn-zoom-out', 'zoom-readout', 'btn-zoom-in', 'btn-zoom-fit',
-          'btn-undo', 'btn-redo', 'btn-snap-toggle', 'btn-reflow-toggle', 'btn-reset-all-pos',
+          'btn-undo', 'btn-redo', 'btn-snap-toggle', 'btn-reset-all-pos',
           'summary-text', 'btn-export-png', 'btn-print-a4',
           'inspector-bar', 'insp-x', 'insp-y', 'insp-w', 'insp-h',
           'insp-scale', 'insp-scale-val', 'chk-aspect-lock',
@@ -2714,13 +2783,81 @@
       }
 
       /* =======================================================================
-         3. 히스토리 (실행취소 / 다시실행)
+         3. 히스토리 (실행취소 / 다시실행) 및 다중 선택 헬퍼
          ======================================================================= */
+      function isPhotoSelected(pid) {
+        return state.selectedPhotoIds.includes(pid);
+      }
+
+      function normalizeSelection() {
+        const validIds = new Set(state.photos.map(p => p.id));
+        state.selectedPhotoIds = state.selectedPhotoIds.filter(id => validIds.has(id));
+        if (state.selectedPhotoId && !validIds.has(state.selectedPhotoId)) {
+          state.selectedPhotoId = state.selectedPhotoIds[state.selectedPhotoIds.length - 1] || null;
+        }
+        if (state.selectedPhotoId && !state.selectedPhotoIds.includes(state.selectedPhotoId)) {
+          state.selectedPhotoIds.push(state.selectedPhotoId);
+        }
+      }
+
+      function setSingleSelection(pid) {
+        if (!pid) {
+          state.selectedPhotoId = null;
+          state.selectedPhotoIds = [];
+          return;
+        }
+        state.selectedPhotoId = pid;
+        state.selectedPhotoIds = [pid];
+        state.lastClickedPhotoId = pid;
+      }
+
+      function togglePhotoSelection(pid) {
+        if (!pid) return;
+        const idx = state.selectedPhotoIds.indexOf(pid);
+        if (idx >= 0) {
+          state.selectedPhotoIds.splice(idx, 1);
+          if (state.selectedPhotoId === pid) {
+            state.selectedPhotoId = state.selectedPhotoIds[state.selectedPhotoIds.length - 1] || null;
+          }
+        } else {
+          state.selectedPhotoIds.push(pid);
+          state.selectedPhotoId = pid;
+        }
+        state.lastClickedPhotoId = pid;
+      }
+
+      function getVisualPhotoOrder() {
+        const ordered = [];
+        state.pages.forEach((_, pageIdx) => {
+          state.photos.forEach(p => {
+            if (p.pageIndex === pageIdx) ordered.push(p);
+          });
+        });
+        return ordered;
+      }
+
+      function selectPhotoRange(targetId) {
+        const ordered = getVisualPhotoOrder();
+        const anchorId = state.lastClickedPhotoId || state.selectedPhotoId;
+        const aIdx = ordered.findIndex(p => p.id === anchorId);
+        const bIdx = ordered.findIndex(p => p.id === targetId);
+        if (aIdx === -1 || bIdx === -1) {
+          setSingleSelection(targetId);
+          return;
+        }
+        const [start, end] = aIdx <= bIdx ? [aIdx, bIdx] : [bIdx, aIdx];
+        const rangeIds = ordered.slice(start, end + 1).map(p => p.id);
+        const merged = new Set([...state.selectedPhotoIds, ...rangeIds]);
+        state.selectedPhotoIds = Array.from(merged);
+        state.selectedPhotoId = targetId;
+      }
+
       function snapshotState() {
         return JSON.stringify({
           photos: state.photos,
           pages: state.pages,
           selectedPhotoId: state.selectedPhotoId,
+          selectedPhotoIds: state.selectedPhotoIds,
           nextZIndex: state.nextZIndex
         });
       }
@@ -2740,6 +2877,9 @@
           state.photos = data.photos || [];
           state.pages = (data.pages && data.pages.length) ? data.pages : [createPage()];
           state.selectedPhotoId = data.selectedPhotoId || null;
+          state.selectedPhotoIds = Array.isArray(data.selectedPhotoIds)
+            ? data.selectedPhotoIds
+            : (state.selectedPhotoId ? [state.selectedPhotoId] : []);
           state.nextZIndex = data.nextZIndex || 10;
           if (state.activeLayoutTarget !== 'all' && state.activeLayoutTarget >= state.pages.length) {
             state.activeLayoutTarget = 'all';
@@ -3034,181 +3174,6 @@
         return resolved;
       }
 
-      /** 겹침방지 자동배치 엔진: 조작 중인 기준 사진(hero)은 고정하고 주변 사진들을 빈 여백에 겹침 없이 최적 재배치 */
-      function resolveOverlapAroundHero(pageIndex, heroPhotoId, heroRectInput) {
-        if (!state.autoReflow) return heroRectInput;
-        const pageCfg = state.pages[pageIndex] || state.defaultPageCfg;
-        const sz = getPageSizeMm(pageCfg);
-        const pageW = sz.w;
-        const pageH = sz.h;
-        const pagePhotos = state.photos.filter(p => p.pageIndex === pageIndex);
-        const heroPhoto = pagePhotos.find(p => p.id === heroPhotoId);
-        if (!heroPhoto) return heroRectInput;
-
-        const others = pagePhotos.filter(p => p.id !== heroPhotoId);
-        if (!others.length) return heroRectInput;
-
-        const margin = clamp(safeNum(pageCfg.marginMm, 10), 0, Math.min(pageW, pageH) * 0.3);
-        const gap = clamp(safeNum(pageCfg.gapMm, 7), 0, 25);
-        const layoutMode = pageCfg.layoutMode || 'auto-fit';
-        const inner = {
-          x: margin,
-          y: margin,
-          w: Math.max(20, pageW - margin * 2),
-          h: Math.max(20, pageH - margin * 2)
-        };
-
-        const hero = { ...heroRectInput };
-
-        // 주변 사진이 최소 1개 영역에 들어갈 수 있도록 hero 최대 크기 보호
-        const minReserve = Math.min(28, MIN_CARD_MM + gap + 4);
-        if (hero.w > inner.w - minReserve && hero.h > inner.h - minReserve) {
-          if (inner.w >= inner.h) {
-            hero.w = Math.max(MIN_CARD_MM, inner.w - minReserve);
-            hero.x = clamp(hero.x, 0, Math.max(0, pageW - hero.w));
-          } else {
-            hero.h = Math.max(MIN_CARD_MM, inner.h - minReserve);
-            hero.y = clamp(hero.y, 0, Math.max(0, pageH - hero.h));
-          }
-        }
-
-        const currentItems = computePageItemsMm(pageW, pageH, pagePhotos, pageCfg);
-        const centerMap = new Map();
-        currentItems.forEach(it => {
-          centerMap.set(it.photo.id, { cx: it.x + it.w / 2, cy: it.y + it.h / 2 });
-        });
-
-        const buildCandidates = (hBox) => {
-          const leftW = Math.max(0, (hBox.x - gap) - inner.x);
-          const rightX = hBox.x + hBox.w + gap;
-          const rightW = Math.max(0, (inner.x + inner.w) - rightX);
-          const topH = Math.max(0, (hBox.y - gap) - inner.y);
-          const botY = hBox.y + hBox.h + gap;
-          const botH = Math.max(0, (inner.y + inner.h) - botY);
-
-          const midX1 = Math.max(inner.x, hBox.x);
-          const midX2 = Math.min(inner.x + inner.w, hBox.x + hBox.w);
-          const midW = Math.max(0, midX2 - midX1);
-
-          const midY1 = Math.max(inner.y, hBox.y);
-          const midY2 = Math.min(inner.y + inner.h, hBox.y + hBox.h);
-          const midH = Math.max(0, midY2 - midY1);
-
-          const hPriority = [
-            { id: 'L', x: inner.x, y: inner.y, w: leftW, h: inner.h },
-            { id: 'R', x: rightX, y: inner.y, w: rightW, h: inner.h },
-            { id: 'TM', x: midX1, y: inner.y, w: midW, h: topH },
-            { id: 'BM', x: midX1, y: botY, w: midW, h: botH }
-          ].filter(r => r.w >= MIN_CARD_MM && r.h >= MIN_CARD_MM);
-
-          const vPriority = [
-            { id: 'T', x: inner.x, y: inner.y, w: inner.w, h: topH },
-            { id: 'B', x: inner.x, y: botY, w: inner.w, h: botH },
-            { id: 'LM', x: inner.x, y: midY1, w: leftW, h: midH },
-            { id: 'RM', x: rightX, y: midY1, w: rightW, h: midH }
-          ].filter(r => r.w >= MIN_CARD_MM && r.h >= MIN_CARD_MM);
-
-          return [hPriority, vPriority].filter(list => list.length > 0);
-        };
-
-        const regionSets = buildCandidates(hero);
-        if (!regionSets.length) return hero;
-
-        function distToRegion(cx, cy, r) {
-          const dx = cx < r.x ? (r.x - cx) : (cx > r.x + r.w ? cx - (r.x + r.w) : 0);
-          const dy = cy < r.y ? (r.y - cy) : (cy > r.y + r.h ? cy - (r.y + r.h) : 0);
-          return Math.hypot(dx, dy);
-        }
-
-        function evaluateAssignment(regions, mode) {
-          const buckets = regions.map(() => []);
-          const totalArea = regions.reduce((s, r) => s + r.w * r.h, 0) || 1;
-
-          if (mode === 'single-largest') {
-            let bestIdx = 0;
-            regions.forEach((r, idx) => {
-              if (r.w * r.h > regions[bestIdx].w * regions[bestIdx].h) bestIdx = idx;
-            });
-            buckets[bestIdx] = [...others];
-          } else {
-            const sortedOthers = [...others].sort((a, b) => {
-              const ca = centerMap.get(a.id) || { cx: inner.x + inner.w / 2, cy: inner.y + inner.h / 2 };
-              const cb = centerMap.get(b.id) || { cx: inner.x + inner.w / 2, cy: inner.y + inner.h / 2 };
-              const da = Math.min(...regions.map(r => distToRegion(ca.cx, ca.cy, r)));
-              const db = Math.min(...regions.map(r => distToRegion(cb.cx, cb.cy, r)));
-              return da - db;
-            });
-
-            sortedOthers.forEach(p => {
-              const c = centerMap.get(p.id) || { cx: inner.x + inner.w / 2, cy: inner.y + inner.h / 2 };
-              let bestIdx = 0;
-              let bestCost = Infinity;
-              regions.forEach((r, idx) => {
-                const dist = distToRegion(c.cx, c.cy, r);
-                const areaShare = (r.w * r.h) / totalArea;
-                const loadPenalty = (buckets[idx].length + 0.6) / Math.max(0.12, areaShare);
-                const cost = dist * 1.4 + loadPenalty * 14;
-                if (cost < bestCost) {
-                  bestCost = cost;
-                  bestIdx = idx;
-                }
-              });
-              buckets[bestIdx].push(p);
-            });
-          }
-
-          const placements = [];
-          let minArea = Infinity;
-          let sumArea = 0;
-          let movePenalty = 0;
-
-          regions.forEach((reg, idx) => {
-            const group = buckets[idx];
-            if (!group.length) return;
-            group.sort((a, b) => pagePhotos.indexOf(a) - pagePhotos.indexOf(b));
-            const laid = layoutPhotosInBox(reg, group, gap, layoutMode);
-            laid.forEach(item => {
-              const area = item.w * item.h;
-              if (area < minArea) minArea = area;
-              sumArea += area;
-              const prev = centerMap.get(item.photo.id);
-              if (prev) {
-                movePenalty += Math.hypot((item.x + item.w / 2) - prev.cx, (item.y + item.h / 2) - prev.cy);
-              }
-              placements.push(item);
-            });
-          });
-
-          if (!placements.length) return null;
-          const score = (Number.isFinite(minArea) ? minArea * 1.8 : 0) + sumArea - movePenalty * 12;
-          return { score, placements };
-        }
-
-        let bestPlan = null;
-        regionSets.forEach(regions => {
-          ['affinity', 'single-largest'].forEach(mode => {
-            const cand = evaluateAssignment(regions, mode);
-            if (cand && (!bestPlan || cand.score > bestPlan.score)) {
-              bestPlan = cand;
-            }
-          });
-        });
-
-        if (bestPlan) {
-          bestPlan.placements.forEach(item => {
-            item.photo.manualRect = {
-              x: item.x,
-              y: item.y,
-              w: item.w,
-              h: item.h,
-              freeAspect: false
-            };
-          });
-        }
-
-        return hero;
-      }
-
       /* =======================================================================
          6. 논리 페이지 & 물리 A4 시트 빌드 (A4 / A5 반절 양면 매칭)
          ======================================================================= */
@@ -3478,7 +3443,21 @@
             .join('');
 
           const firstLogical = sheet.slots[0] && sheet.slots[0].logicalPage;
+          const secondLogical = sheet.slots[1] && sheet.slots[1].logicalPage;
           const canDelPage = state.pages.length > 1 && firstLogical && !firstLogical.isPlaceholder;
+
+          let orderBtnsHtml = '';
+          if (state.paperSize === 'A4' && firstLogical && !firstLogical.isPlaceholder && state.pages.length > 1) {
+            const pIdx = firstLogical.pageIndex;
+            if (pIdx > 0) {
+              orderBtnsHtml += `<button type="button" class="sheet-mini-btn" data-sheet-move-page="${pIdx}:-1" title="이전 페이지와 순서 교체">↑ 위로</button>`;
+            }
+            if (pIdx < state.pages.length - 1) {
+              orderBtnsHtml += `<button type="button" class="sheet-mini-btn" data-sheet-move-page="${pIdx}:1" title="다음 페이지와 순서 교체">↓ 아래로</button>`;
+            }
+          } else if (state.paperSize === 'A5' && firstLogical && secondLogical && !firstLogical.isPlaceholder && !secondLogical.isPlaceholder) {
+            orderBtnsHtml += `<button type="button" class="sheet-mini-btn" data-sheet-swap-pair="${firstLogical.pageIndex}:${secondLogical.pageIndex}" title="두 페이지의 앞/뒤 순서 교체">${firstLogical.pageIndex + 1}p ↔ ${secondLogical.pageIndex + 1}p</button>`;
+          }
 
           metaBar.innerHTML = `
             <div class="sheet-tags">
@@ -3486,6 +3465,7 @@
               ${tagsHtml}
             </div>
             <div class="sheet-head-actions">
+              ${orderBtnsHtml}
               <button type="button" class="sheet-mini-btn" data-sheet-add-page>+ 페이지 추가</button>
               ${canDelPage && state.paperSize === 'A4' ? `<button type="button" class="sheet-mini-btn danger" data-sheet-del-page="${firstLogical.pageIndex}">페이지 삭제</button>` : ''}
             </div>
@@ -3535,7 +3515,7 @@
                 const sty = buildCardCssStyle(design, state.zoom);
 
                 const card = document.createElement('div');
-                card.className = 'photo-card' + (p.id === state.selectedPhotoId ? ' selected' : '');
+                card.className = 'photo-card' + (isPhotoSelected(p.id) ? ' selected' : '');
                 card.dataset.photoId = p.id;
                 card.dataset.pageIndex = String(lp.pageIndex);
                 card.style.left = `${round1(it.x * pxPerMm)}px`;
@@ -3687,7 +3667,22 @@
          ======================================================================= */
       function renderPhotoList() {
         if (!dom.photoList) return;
+        normalizeSelection();
         dom.photoList.innerHTML = '';
+
+        // 다중 선택 일괄 이동 바 동기화
+        const selCount = state.selectedPhotoIds.length;
+        if (dom.bulkActionBar) {
+          dom.bulkActionBar.classList.toggle('visible', selCount >= 2);
+          if (selCount >= 2) {
+            dom.bulkSelCount.textContent = `${selCount}장 선택됨`;
+            dom.bulkMovePage.innerHTML = state.pages
+              .map((_, idx) => `<option value="${idx}">${idx + 1}페이지로</option>`)
+              .join('');
+            dom.bulkMovePage.style.display = state.pages.length > 1 ? 'inline-block' : 'none';
+            dom.btnBulkMovePage.style.display = state.pages.length > 1 ? 'inline-flex' : 'none';
+          }
+        }
 
         state.pages.forEach((pg, pageIdx) => {
           const groupPhotos = state.photos.filter(p => p.pageIndex === pageIdx);
@@ -3701,13 +3696,19 @@
 
           const headEl = document.createElement('div');
           headEl.className = 'photo-page-group-head';
+          headEl.draggable = state.pages.length > 1;
+          headEl.dataset.dragPageIndex = String(pageIdx);
+          headEl.title = state.pages.length > 1 ? '드래그하여 페이지 순서 이동' : '';
           headEl.innerHTML = `
             <div class="photo-page-group-title">
+              ${state.pages.length > 1 ? '<span class="page-drag-grip">⋮⋮</span>' : ''}
               <span class="tag-page">${pageIdx + 1}p</span>
               <span>${pageIdx + 1}페이지</span>
               <span class="photo-page-group-meta">${groupPhotos.length}장 · ${orientText}</span>
             </div>
             <div class="photo-page-group-actions">
+              ${pageIdx > 0 ? `<button type="button" class="mini-btn" data-move-page-up="${pageIdx}" title="이전 페이지와 순서 교체">▲</button>` : ''}
+              ${pageIdx < state.pages.length - 1 ? `<button type="button" class="mini-btn" data-move-page-down="${pageIdx}" title="다음 페이지와 순서 교체">▼</button>` : ''}
               <button type="button" class="mini-btn" data-goto-layout="${pageIdx}">레이아웃</button>
               ${state.pages.length > 1 ? `<button type="button" class="mini-btn danger" data-del-page="${pageIdx}">삭제</button>` : ''}
             </div>
@@ -3724,8 +3725,9 @@
             bodyEl.appendChild(emptyDiv);
           } else {
             groupPhotos.forEach((p, idxInPage) => {
+              const checked = isPhotoSelected(p.id);
               const row = document.createElement('div');
-              row.className = 'photo-row' + (p.id === state.selectedPhotoId ? ' selected' : '');
+              row.className = 'photo-row' + (checked ? ' selected' : '');
               row.draggable = true;
               row.dataset.photoId = p.id;
               row.dataset.pageIndex = String(pageIdx);
@@ -3735,6 +3737,7 @@
                 .join('');
 
               row.innerHTML = `
+                <input type="checkbox" class="photo-check" data-check-photo="${p.id}" ${checked ? 'checked' : ''} title="다중 선택" />
                 <div class="drag-grip" title="드래그하여 순서 또는 페이지 이동">⋮⋮</div>
                 <div class="order-col">
                   <div class="order-badge">${idxInPage + 1}</div>
@@ -3846,6 +3849,12 @@
           dom.layoutTargetLabel.textContent = isAll
             ? '전체 페이지 일괄 설정 중'
             : `${state.activeLayoutTarget + 1}페이지 개별 레이아웃 설정 중`;
+        }
+        if (dom.btnPageMovePrev) {
+          dom.btnPageMovePrev.style.display = (!isAll && state.activeLayoutTarget > 0) ? 'inline-flex' : 'none';
+        }
+        if (dom.btnPageMoveNext) {
+          dom.btnPageMoveNext.style.display = (!isAll && state.activeLayoutTarget < count - 1) ? 'inline-flex' : 'none';
         }
         if (dom.btnApplyLayoutAll) {
           dom.btnApplyLayoutAll.style.display = (!isAll && count > 1) ? 'inline-flex' : 'none';
@@ -4009,7 +4018,7 @@
         x = clamp(x, 0, Math.max(0, meta.pageW - w));
         y = clamp(y, 0, Math.max(0, meta.pageH - h));
 
-        photo.manualRect = resolveOverlapAroundHero(meta.pageIndex, pid, { x, y, w, h, freeAspect });
+        photo.manualRect = { x, y, w, h, freeAspect };
         renderPreview();
       }
 
@@ -4035,7 +4044,7 @@
         x = clamp(x, 0, Math.max(0, meta.pageW - it.w));
         y = clamp(y, 0, Math.max(0, meta.pageH - it.h));
 
-        photo.manualRect = resolveOverlapAroundHero(meta.pageIndex, pid, { x, y, w: it.w, h: it.h, freeAspect: !!it.freeAspect });
+        photo.manualRect = { x, y, w: it.w, h: it.h, freeAspect: !!it.freeAspect };
         renderPreview();
       }
 
@@ -4097,14 +4106,6 @@
           meta.item.freeAspect = !!rect.freeAspect;
           meta.item.isManual = true;
         }
-      }
-
-      function updateLivePageCardsDOM(pageIndex) {
-        state.photos.forEach(p => {
-          if (p.pageIndex === pageIndex && p.manualRect) {
-            updateLiveCardDOM(p.id, p.manualRect);
-          }
-        });
       }
 
       function buildSnapTargets(pageW, pageH, marginMm, otherRects) {
@@ -4222,11 +4223,25 @@
           deletePageAt(parseInt(delPgBtn.dataset.sheetDelPage, 10));
           return;
         }
+        const movePgBtn = e.target.closest('[data-sheet-move-page]');
+        if (movePgBtn) {
+          const [idxStr, deltaStr] = movePgBtn.dataset.sheetMovePage.split(':');
+          const idx = parseInt(idxStr, 10);
+          const delta = parseInt(deltaStr, 10);
+          movePageOrder(idx, idx + delta);
+          return;
+        }
+        const swapPairBtn = e.target.closest('[data-sheet-swap-pair]');
+        if (swapPairBtn) {
+          const [aStr, bStr] = swapPairBtn.dataset.sheetSwapPair.split(':');
+          movePageOrder(parseInt(aStr, 10), parseInt(bStr, 10));
+          return;
+        }
 
         const cardEl = e.target.closest('.photo-card');
         if (!cardEl) {
-          if (state.selectedPhotoId) {
-            state.selectedPhotoId = null;
+          if (state.selectedPhotoIds.length) {
+            setSingleSelection(null);
             renderPhotoList();
             syncDesignControls();
             renderPreview();
@@ -4240,23 +4255,45 @@
         const mode = handleEl ? 'resize' : 'move';
         const handle = handleEl ? handleEl.dataset.handle : null;
 
-        if (state.selectedPhotoId !== photoId) {
+        if (e.ctrlKey || e.metaKey) {
+          togglePhotoSelection(photoId);
+        } else if (e.shiftKey) {
+          selectPhotoRange(photoId);
+        } else if (!isPhotoSelected(photoId)) {
+          setSingleSelection(photoId);
+        } else {
           state.selectedPhotoId = photoId;
-          dom.sheetsStack.querySelectorAll('.photo-card').forEach(c => {
-            c.classList.toggle('selected', c.dataset.photoId === photoId);
-          });
-          renderPhotoList();
-          syncDesignControls();
-          syncInspectorBar();
+          state.lastClickedPhotoId = photoId;
         }
+
+        dom.sheetsStack.querySelectorAll('.photo-card').forEach(c => {
+          c.classList.toggle('selected', isPhotoSelected(c.dataset.photoId));
+        });
+        renderPhotoList();
+        syncDesignControls();
+        syncInspectorBar();
 
         const meta = renderedMetaMap.get(photoId);
         if (!meta) return;
 
+        // 같은 페이지에서 함께 이동할 다중 선택 사진 목록 수집
+        const groupStartRects = new Map();
+        renderedMetaMap.forEach((m, id) => {
+          if (isPhotoSelected(id) && m.pageIndex === pageIndex) {
+            groupStartRects.set(id, {
+              x: m.item.x,
+              y: m.item.y,
+              w: m.item.w,
+              h: m.item.h,
+              freeAspect: !!m.item.freeAspect
+            });
+          }
+        });
+
         const cardRectPx = cardEl.getBoundingClientRect();
         const otherRects = [];
         renderedMetaMap.forEach((m, id) => {
-          if (id !== photoId && m.pageIndex === pageIndex) {
+          if (!groupStartRects.has(id) && m.pageIndex === pageIndex) {
             otherRects.push({ x: m.item.x, y: m.item.y, w: m.item.w, h: m.item.h });
           }
         });
@@ -4281,6 +4318,7 @@
             h: meta.item.h,
             freeAspect: !!meta.item.freeAspect
           },
+          groupStartRects,
           aspectRatio: meta.item.w / Math.max(1, meta.item.h),
           snapTargets: buildSnapTargets(meta.pageW, meta.pageH, pageCfg.marginMm, otherRects),
           moved: false,
@@ -4394,6 +4432,22 @@
           nx = clamp(nx, 0, Math.max(0, m.pageW - m.startRect.w));
           ny = clamp(ny, 0, Math.max(0, m.pageH - m.startRect.h));
           nextRect = { x: nx, y: ny, w: m.startRect.w, h: m.startRect.h, freeAspect: m.startRect.freeAspect };
+
+          // 다중 선택된 같은 페이지의 다른 사진들도 동일한 이동량만큼 함께 이동
+          const actualDx = nx - m.startRect.x;
+          const actualDy = ny - m.startRect.y;
+          if (m.groupStartRects && m.groupStartRects.size > 1) {
+            m.groupStartRects.forEach((gStart, gid) => {
+              if (gid === m.photoId) return;
+              const gPhoto = state.photos.find(p => p.id === gid);
+              if (!gPhoto) return;
+              const gx = clamp(gStart.x + actualDx, 0, Math.max(0, m.pageW - gStart.w));
+              const gy = clamp(gStart.y + actualDy, 0, Math.max(0, m.pageH - gStart.h));
+              const gRect = { x: gx, y: gy, w: gStart.w, h: gStart.h, freeAspect: gStart.freeAspect };
+              gPhoto.manualRect = gRect;
+              updateLiveCardDOM(gid, gRect);
+            });
+          }
         } else if (m.mode === 'resize') {
           const sr = m.startRect;
           const lockRatio = state.aspectLock && !e.shiftKey;
@@ -4436,13 +4490,8 @@
         }
 
         if (nextRect) {
-          const finalHero = resolveOverlapAroundHero(m.pageIndex, m.photoId, nextRect);
-          photo.manualRect = finalHero;
-          if (state.autoReflow) {
-            updateLivePageCardsDOM(m.pageIndex);
-          } else {
-            updateLiveCardDOM(m.photoId, finalHero);
-          }
+          photo.manualRect = nextRect;
+          updateLiveCardDOM(m.photoId, nextRect);
           renderSnapGuides(m.pageIndex, guides);
           syncInspectorBar();
         }
@@ -4458,8 +4507,25 @@
         dom.sheetsStack.querySelectorAll(`.photo-card[data-photo-id="${m.photoId}"]`).forEach(el => el.classList.remove('is-dragging'));
         activeManip = null;
 
-        // 다른 페이지 슬롯에 드롭한 경우
+        // 다른 페이지 슬롯에 드롭한 경우 (다중 선택 시 선택된 사진 모두 함께 이동)
         if (m.moved && crossTarget && crossTarget.pageIndex !== m.pageIndex) {
+          const movingIds = isPhotoSelected(m.photoId) && state.selectedPhotoIds.length > 1
+            ? state.selectedPhotoIds.slice()
+            : [m.photoId];
+
+          if (movingIds.length > 1) {
+            movingIds.forEach(gid => {
+              const gp = state.photos.find(p => p.id === gid);
+              if (gp) {
+                gp.pageIndex = crossTarget.pageIndex;
+                gp.manualRect = null;
+              }
+            });
+            renderAll();
+            showToast(`${movingIds.length}장의 사진을 ${crossTarget.pageIndex + 1}페이지로 이동했습니다.`);
+            return;
+          }
+
           const photo = state.photos.find(p => p.id === m.photoId);
           if (photo) {
             const targetCfg = state.pages[crossTarget.pageIndex];
@@ -4479,8 +4545,7 @@
             const ny = clamp((dropTopPx - tRect.top) / pxPerMmY, 0, Math.max(0, targetSz.h - nh));
 
             photo.pageIndex = crossTarget.pageIndex;
-            const rawDropRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: m.startRect.freeAspect };
-            photo.manualRect = resolveOverlapAroundHero(crossTarget.pageIndex, photo.id, rawDropRect);
+            photo.manualRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: m.startRect.freeAspect };
             renderAll();
             showToast(`${crossTarget.pageIndex + 1}페이지로 이동했습니다.`);
           }
@@ -4495,8 +4560,110 @@
       }
 
       /* =======================================================================
-         11. 페이지 관리 및 사진 업로드 / 샘플 생성 / 삭제
+         11. 페이지 관리(추가·삭제·순서 이동) 및 사진 일괄 이동 / 업로드 / 샘플
          ======================================================================= */
+      function movePageOrder(fromIdx, toIdx) {
+        if (fromIdx === toIdx) return;
+        if (fromIdx < 0 || fromIdx >= state.pages.length) return;
+        if (toIdx < 0 || toIdx >= state.pages.length) return;
+
+        pushHistory();
+        const oldPages = state.pages.slice();
+        const [movedPg] = state.pages.splice(fromIdx, 1);
+        state.pages.splice(toIdx, 0, movedPg);
+
+        // 각 사진이 원래 속해 있던 페이지 객체를 따라가도록 pageIndex 재매핑
+        state.photos.forEach(p => {
+          const pgObj = oldPages[p.pageIndex];
+          const newIdx = state.pages.indexOf(pgObj);
+          p.pageIndex = newIdx >= 0 ? newIdx : 0;
+        });
+
+        if (state.activeLayoutTarget !== 'all') {
+          const activeObj = oldPages[state.activeLayoutTarget];
+          const newActive = state.pages.indexOf(activeObj);
+          state.activeLayoutTarget = newActive >= 0 ? newActive : 'all';
+        }
+
+        renderAll();
+        showToast(`${fromIdx + 1}페이지를 ${toIdx + 1}페이지 위치로 이동했습니다.`);
+      }
+
+      function moveSelectedPhotosStep(delta) {
+        normalizeSelection();
+        if (!state.selectedPhotoIds.length) return;
+        const selectedSet = new Set(state.selectedPhotoIds);
+        let changed = false;
+
+        // 각 페이지별로 선택된 사진 묶음을 위(-1) 또는 아래(+1)로 한 칸씩 이동
+        const nextPhotosByPage = state.pages.map((_, pageIdx) => {
+          const list = state.photos.filter(p => p.pageIndex === pageIdx);
+          if (list.length < 2) return list;
+
+          if (delta < 0) {
+            for (let i = 1; i < list.length; i++) {
+              if (selectedSet.has(list[i].id) && !selectedSet.has(list[i - 1].id)) {
+                [list[i - 1], list[i]] = [list[i], list[i - 1]];
+                changed = true;
+              }
+            }
+          } else {
+            for (let i = list.length - 2; i >= 0; i--) {
+              if (selectedSet.has(list[i].id) && !selectedSet.has(list[i + 1].id)) {
+                [list[i], list[i + 1]] = [list[i + 1], list[i]];
+                changed = true;
+              }
+            }
+          }
+          return list;
+        });
+
+        if (!changed) return;
+        pushHistory();
+        const flattened = [];
+        nextPhotosByPage.forEach(list => {
+          list.forEach(p => {
+            p.manualRect = null;
+            flattened.push(p);
+          });
+        });
+        state.photos = flattened;
+        renderAll();
+      }
+
+      function moveSelectedPhotosToPage(targetPageIdx) {
+        normalizeSelection();
+        if (!state.selectedPhotoIds.length) return;
+        if (targetPageIdx < 0 || targetPageIdx >= state.pages.length) return;
+
+        const selectedSet = new Set(state.selectedPhotoIds);
+        const moving = getVisualPhotoOrder().filter(p => selectedSet.has(p.id));
+        if (!moving.length) return;
+
+        pushHistory();
+        state.photos = state.photos.filter(p => !selectedSet.has(p.id));
+        moving.forEach(p => {
+          p.pageIndex = targetPageIdx;
+          p.manualRect = null;
+          state.photos.push(p);
+        });
+        renderAll();
+        showToast(`${moving.length}장의 사진을 ${targetPageIdx + 1}페이지로 이동했습니다.`);
+      }
+
+      function deleteSelectedPhotos() {
+        normalizeSelection();
+        if (!state.selectedPhotoIds.length) return;
+        const selectedSet = new Set(state.selectedPhotoIds);
+        const count = selectedSet.size;
+
+        pushHistory();
+        state.photos = state.photos.filter(p => !selectedSet.has(p.id));
+        setSingleSelection(null);
+        renderAll();
+        showToast(`${count}장의 사진을 삭제했습니다.`);
+      }
+
       function addNewPage() {
         if (state.pages.length >= MAX_PAGES) {
           showToast(`최대 ${MAX_PAGES}페이지까지 추가할 수 있습니다.`);
@@ -4547,8 +4714,9 @@
         if (idx === -1) return;
         pushHistory();
         state.photos.splice(idx, 1);
+        state.selectedPhotoIds = state.selectedPhotoIds.filter(id => id !== pid);
         if (state.selectedPhotoId === pid) {
-          state.selectedPhotoId = null;
+          state.selectedPhotoId = state.selectedPhotoIds[state.selectedPhotoIds.length - 1] || null;
         }
         renderAll();
         showToast('사진을 삭제했습니다.');
@@ -4592,7 +4760,7 @@
                 const validItems = newItems.filter(Boolean);
                 state.photos.push(...validItems);
                 if (validItems.length) {
-                  state.selectedPhotoId = validItems[validItems.length - 1].id;
+                  setSingleSelection(validItems[validItems.length - 1].id);
                 }
                 renderAll();
                 showToast(`${validItems.length}장의 사진을 추가했습니다.`);
@@ -5222,7 +5390,7 @@
           openConfirm('전체 사진 삭제', '목록에 있는 모든 사진을 삭제하시겠습니까?', () => {
             pushHistory();
             state.photos = [];
-            state.selectedPhotoId = null;
+            setSingleSelection(null);
             renderAll();
             showToast('모든 사진을 삭제했습니다.');
           });
@@ -5230,8 +5398,57 @@
 
         dom.btnAddPagePhotos.addEventListener('click', addNewPage);
 
-        // 왼쪽 사진 목록 이벤트 위임 (클릭, 더블클릭, 드래그 순서/페이지 이동)
+        // 다중 선택 일괄 이동 바 이벤트
+        dom.btnBulkSelectAll.addEventListener('click', () => {
+          if (!state.photos.length) return;
+          state.selectedPhotoIds = state.photos.map(p => p.id);
+          state.selectedPhotoId = state.selectedPhotoIds[0] || null;
+          renderAll();
+        });
+        dom.btnBulkDeselect.addEventListener('click', () => {
+          setSingleSelection(null);
+          renderAll();
+        });
+        dom.btnBulkUp.addEventListener('click', () => moveSelectedPhotosStep(-1));
+        dom.btnBulkDown.addEventListener('click', () => moveSelectedPhotosStep(1));
+        dom.btnBulkMovePage.addEventListener('click', () => {
+          const targetPg = parseInt(dom.bulkMovePage.value, 10);
+          if (Number.isFinite(targetPg)) moveSelectedPhotosToPage(targetPg);
+        });
+        dom.btnBulkDel.addEventListener('click', () => {
+          if (!state.selectedPhotoIds.length) return;
+          openConfirm('선택 사진 삭제', `선택한 ${state.selectedPhotoIds.length}장의 사진을 삭제하시겠습니까?`, deleteSelectedPhotos);
+        });
+
+        // 왼쪽 사진 목록 이벤트 위임 (체크박스, 다중 선택, 페이지 순서 이동, 드래그 이동)
         dom.photoList.addEventListener('click', (e) => {
+          const chk = e.target.closest('[data-check-photo]');
+          if (chk) {
+            e.stopPropagation();
+            const pid = chk.dataset.checkPhoto;
+            if (e.shiftKey) {
+              selectPhotoRange(pid);
+            } else {
+              togglePhotoSelection(pid);
+            }
+            renderAll();
+            return;
+          }
+
+          const movePgUpBtn = e.target.closest('[data-move-page-up]');
+          if (movePgUpBtn) {
+            const idx = parseInt(movePgUpBtn.dataset.movePageUp, 10);
+            movePageOrder(idx, idx - 1);
+            return;
+          }
+
+          const movePgDownBtn = e.target.closest('[data-move-page-down]');
+          if (movePgDownBtn) {
+            const idx = parseInt(movePgDownBtn.dataset.movePageDown, 10);
+            movePageOrder(idx, idx + 1);
+            return;
+          }
+
           const gotoLayoutBtn = e.target.closest('[data-goto-layout]');
           if (gotoLayoutBtn) {
             state.activeLayoutTarget = parseInt(gotoLayoutBtn.dataset.gotoLayout, 10);
@@ -5254,7 +5471,7 @@
 
           const designBtn = e.target.closest('[data-row-design]');
           if (designBtn) {
-            state.selectedPhotoId = designBtn.dataset.rowDesign;
+            setSingleSelection(designBtn.dataset.rowDesign);
             state.designTarget = 'selected';
             document.querySelector('.tab-btn[data-tab="design"]').click();
             renderAll();
@@ -5269,7 +5486,14 @@
 
           const row = e.target.closest('.photo-row');
           if (row && !e.target.closest('select')) {
-            state.selectedPhotoId = row.dataset.photoId;
+            const pid = row.dataset.photoId;
+            if (e.ctrlKey || e.metaKey) {
+              togglePhotoSelection(pid);
+            } else if (e.shiftKey) {
+              selectPhotoRange(pid);
+            } else {
+              setSingleSelection(pid);
+            }
             renderAll();
           }
         });
@@ -5298,24 +5522,62 @@
         });
 
         dom.photoList.addEventListener('dragstart', (e) => {
+          // 1) 사진 항목 드래그 (다중 선택된 경우 선택된 묶음 함께 드래그)
           const row = e.target.closest('.photo-row');
-          if (!row) return;
-          listDragPhotoId = row.dataset.photoId;
-          row.classList.add('dragging');
-          if (e.dataTransfer) {
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', listDragPhotoId);
+          if (row) {
+            const pid = row.dataset.photoId;
+            if (isPhotoSelected(pid) && state.selectedPhotoIds.length > 1) {
+              const selectedSet = new Set(state.selectedPhotoIds);
+              listDragPhotoIds = getVisualPhotoOrder().filter(p => selectedSet.has(p.id)).map(p => p.id);
+            } else {
+              listDragPhotoIds = [pid];
+            }
+            listDragPhotoIds.forEach(id => {
+              const rEl = dom.photoList.querySelector(`.photo-row[data-photo-id="${id}"]`);
+              if (rEl) rEl.classList.add('dragging');
+            });
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', pid);
+            }
+            return;
+          }
+
+          // 2) 페이지 그룹 헤더 드래그 (페이지 순서 자체 변경)
+          const pgHead = e.target.closest('.photo-page-group-head');
+          if (pgHead && state.pages.length > 1) {
+            listDragPageIdx = parseInt(pgHead.dataset.dragPageIndex, 10);
+            const grp = pgHead.closest('.photo-page-group');
+            if (grp) grp.classList.add('dragging-page');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', 'page:' + listDragPageIdx);
+            }
           }
         });
 
         dom.photoList.addEventListener('dragover', (e) => {
-          if (!listDragPhotoId) return;
+          if (!listDragPhotoIds.length && listDragPageIdx === null) return;
           e.preventDefault();
-          dom.photoList.querySelectorAll('.drop-before, .drop-after, .drag-over-group').forEach(el => {
-            el.classList.remove('drop-before', 'drop-after', 'drag-over-group');
+          dom.photoList.querySelectorAll('.drop-before, .drop-after, .drag-over-group, .drop-page-before, .drop-page-after').forEach(el => {
+            el.classList.remove('drop-before', 'drop-after', 'drag-over-group', 'drop-page-before', 'drop-page-after');
           });
+
+          if (listDragPageIdx !== null) {
+            const targetGroup = e.target.closest('.photo-page-group');
+            if (targetGroup) {
+              const tIdx = parseInt(targetGroup.dataset.dropPageIndex, 10);
+              if (tIdx !== listDragPageIdx) {
+                const r = targetGroup.getBoundingClientRect();
+                const isBefore = e.clientY < r.top + r.height / 2;
+                targetGroup.classList.add(isBefore ? 'drop-page-before' : 'drop-page-after');
+              }
+            }
+            return;
+          }
+
           const targetRow = e.target.closest('.photo-row');
-          if (targetRow && targetRow.dataset.photoId !== listDragPhotoId) {
+          if (targetRow && !listDragPhotoIds.includes(targetRow.dataset.photoId)) {
             const r = targetRow.getBoundingClientRect();
             const isBefore = e.clientY < r.top + r.height / 2;
             targetRow.classList.add(isBefore ? 'drop-before' : 'drop-after');
@@ -5328,28 +5590,51 @@
         });
 
         dom.photoList.addEventListener('drop', (e) => {
-          if (!listDragPhotoId) return;
+          if (!listDragPhotoIds.length && listDragPageIdx === null) return;
           e.preventDefault();
-          const draggedId = listDragPhotoId;
-          listDragPhotoId = null;
 
-          const draggedIdx = state.photos.findIndex(p => p.id === draggedId);
-          if (draggedIdx === -1) return;
+          // 페이지 자체 순서 이동 드롭 처리
+          if (listDragPageIdx !== null) {
+            const fromIdx = listDragPageIdx;
+            listDragPageIdx = null;
+            const targetGroup = e.target.closest('.photo-page-group');
+            if (targetGroup) {
+              const rawIdx = parseInt(targetGroup.dataset.dropPageIndex, 10);
+              const r = targetGroup.getBoundingClientRect();
+              const isBefore = e.clientY < r.top + r.height / 2;
+              let toIdx = isBefore ? rawIdx : rawIdx + 1;
+              if (fromIdx < toIdx) toIdx -= 1;
+              toIdx = clamp(toIdx, 0, state.pages.length - 1);
+              if (fromIdx !== toIdx) {
+                movePageOrder(fromIdx, toIdx);
+              }
+            }
+            return;
+          }
+
+          const movingIds = listDragPhotoIds.slice();
+          listDragPhotoIds = [];
+          const movingSet = new Set(movingIds);
+          const movingPhotos = movingIds.map(id => state.photos.find(p => p.id === id)).filter(Boolean);
+          if (!movingPhotos.length) return;
 
           const targetRow = e.target.closest('.photo-row');
           const targetGroup = e.target.closest('.photo-page-group');
 
-          if (targetRow && targetRow.dataset.photoId !== draggedId) {
+          if (targetRow && !movingSet.has(targetRow.dataset.photoId)) {
             const targetId = targetRow.dataset.photoId;
             const r = targetRow.getBoundingClientRect();
             const isBefore = e.clientY < r.top + r.height / 2;
             pushHistory();
-            const [movedPhoto] = state.photos.splice(draggedIdx, 1);
+            state.photos = state.photos.filter(p => !movingSet.has(p.id));
             const newTargetIdx = state.photos.findIndex(p => p.id === targetId);
             const targetPhoto = state.photos[newTargetIdx];
-            movedPhoto.pageIndex = targetPhoto ? targetPhoto.pageIndex : movedPhoto.pageIndex;
-            movedPhoto.manualRect = null;
-            state.photos.splice(isBefore ? newTargetIdx : newTargetIdx + 1, 0, movedPhoto);
+            const destPage = targetPhoto ? targetPhoto.pageIndex : movingPhotos[0].pageIndex;
+            movingPhotos.forEach(mp => {
+              mp.pageIndex = destPage;
+              mp.manualRect = null;
+            });
+            state.photos.splice(isBefore ? newTargetIdx : newTargetIdx + 1, 0, ...movingPhotos);
             renderAll();
             return;
           }
@@ -5358,20 +5643,23 @@
             const nextPg = parseInt(targetGroup.dataset.dropPageIndex, 10);
             if (Number.isFinite(nextPg)) {
               pushHistory();
-              const [movedPhoto] = state.photos.splice(draggedIdx, 1);
-              movedPhoto.pageIndex = nextPg;
-              movedPhoto.manualRect = null;
-              state.photos.push(movedPhoto);
+              state.photos = state.photos.filter(p => !movingSet.has(p.id));
+              movingPhotos.forEach(mp => {
+                mp.pageIndex = nextPg;
+                mp.manualRect = null;
+              });
+              state.photos.push(...movingPhotos);
               renderAll();
-              showToast(`${nextPg + 1}페이지로 이동했습니다.`);
+              showToast(`${movingPhotos.length}장의 사진을 ${nextPg + 1}페이지로 이동했습니다.`);
             }
           }
         });
 
         dom.photoList.addEventListener('dragend', () => {
-          listDragPhotoId = null;
-          dom.photoList.querySelectorAll('.dragging, .drop-before, .drop-after, .drag-over-group').forEach(el => {
-            el.classList.remove('dragging', 'drop-before', 'drop-after', 'drag-over-group');
+          listDragPhotoIds = [];
+          listDragPageIdx = null;
+          dom.photoList.querySelectorAll('.dragging, .drop-before, .drop-after, .drag-over-group, .dragging-page, .drop-page-before, .drop-page-after').forEach(el => {
+            el.classList.remove('dragging', 'drop-before', 'drop-after', 'drag-over-group', 'dragging-page', 'drop-page-before', 'drop-page-after');
           });
         });
 
@@ -5462,19 +5750,35 @@
           }
         });
 
-        function updateTargetPages(updater) {
+        dom.btnPageMovePrev.addEventListener('click', () => {
+          if (state.activeLayoutTarget !== 'all' && state.activeLayoutTarget > 0) {
+            movePageOrder(state.activeLayoutTarget, state.activeLayoutTarget - 1);
+          }
+        });
+
+        dom.btnPageMoveNext.addEventListener('click', () => {
+          if (state.activeLayoutTarget !== 'all' && state.activeLayoutTarget < state.pages.length - 1) {
+            movePageOrder(state.activeLayoutTarget, state.activeLayoutTarget + 1);
+          }
+        });
+
+        function updateTargetLayoutCfg(mutatorFn, clearManual = true) {
           pushHistory();
           if (state.activeLayoutTarget === 'all') {
-            updater(state.defaultPageCfg);
-            state.pages.forEach(pg => updater(pg));
-            state.photos.forEach(p => { p.manualRect = null; });
+            mutatorFn(state.defaultPageCfg);
+            state.pages.forEach(pg => mutatorFn(pg));
+            if (clearManual) {
+              state.photos.forEach(p => { p.manualRect = null; });
+            }
           } else {
             const pg = state.pages[state.activeLayoutTarget];
             if (pg) {
-              updater(pg);
-              state.photos.forEach(p => {
-                if (p.pageIndex === state.activeLayoutTarget) p.manualRect = null;
-              });
+              mutatorFn(pg);
+              if (clearManual) {
+                state.photos.forEach(p => {
+                  if (p.pageIndex === state.activeLayoutTarget) p.manualRect = null;
+                });
+              }
             }
           }
           renderAll();
@@ -5490,115 +5794,143 @@
               state.pages.forEach(pg => { pg.orientation = nextOrient; });
               state.photos.forEach(p => { p.manualRect = null; });
               renderAll();
-            } else {
-              updateTargetPages(cfg => { cfg.orientation = nextOrient; });
+              return;
             }
+            updateTargetLayoutCfg(cfg => { cfg.orientation = nextOrient; }, true);
           });
         });
 
         document.querySelectorAll('[data-layout]').forEach(btn => {
           btn.addEventListener('click', () => {
-            updateTargetPages(cfg => { cfg.layoutMode = btn.dataset.layout; });
+            const nextMode = btn.dataset.layout;
+            updateTargetLayoutCfg(cfg => { cfg.layoutMode = nextMode; }, true);
           });
         });
 
-        document.querySelectorAll('[data-page-deco]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            updateTargetPages(cfg => { cfg.pageDecoration = btn.dataset.pageDeco; });
-          });
-        });
-
-        function bindRangePair(rangeEl, numEl, min, max, onApply) {
+        function bindSliderAndNumber(rangeEl, numEl, minVal, maxVal, applyFn) {
           rangeEl.addEventListener('input', () => {
             numEl.value = rangeEl.value;
-            onApply(clamp(safeNum(rangeEl.value, min), min, max), false);
+            applyFn(clamp(safeNum(rangeEl.value, minVal), minVal, maxVal), false);
           });
           rangeEl.addEventListener('change', () => {
-            onApply(clamp(safeNum(rangeEl.value, min), min, max), true);
+            applyFn(clamp(safeNum(rangeEl.value, minVal), minVal, maxVal), true);
           });
           numEl.addEventListener('change', () => {
-            const v = clamp(safeNum(numEl.value, min), min, max);
-            numEl.value = String(v);
-            rangeEl.value = String(v);
-            onApply(v, true);
+            const val = clamp(safeNum(numEl.value, minVal), minVal, maxVal);
+            numEl.value = String(val);
+            rangeEl.value = String(val);
+            applyFn(val, true);
           });
         }
 
-        bindRangePair(dom.rangeMargin, dom.numMargin, 0, 25, (val) => {
-          updateTargetPages(cfg => { cfg.marginMm = val; });
-        });
-        bindRangePair(dom.rangeGap, dom.numGap, 0, 20, (val) => {
-          updateTargetPages(cfg => { cfg.gapMm = val; });
+        function applyMarginValue(val, commit) {
+          if (commit) pushHistory();
+          if (state.activeLayoutTarget === 'all') {
+            state.defaultPageCfg.marginMm = val;
+            state.pages.forEach(pg => { pg.marginMm = val; });
+            state.photos.forEach(p => { p.manualRect = null; });
+          } else if (state.pages[state.activeLayoutTarget]) {
+            state.pages[state.activeLayoutTarget].marginMm = val;
+            state.photos.forEach(p => {
+              if (p.pageIndex === state.activeLayoutTarget) p.manualRect = null;
+            });
+          }
+          renderPreview();
+        }
+
+        function applyGapValue(val, commit) {
+          if (commit) pushHistory();
+          if (state.activeLayoutTarget === 'all') {
+            state.defaultPageCfg.gapMm = val;
+            state.pages.forEach(pg => { pg.gapMm = val; });
+            state.photos.forEach(p => { p.manualRect = null; });
+          } else if (state.pages[state.activeLayoutTarget]) {
+            state.pages[state.activeLayoutTarget].gapMm = val;
+            state.photos.forEach(p => {
+              if (p.pageIndex === state.activeLayoutTarget) p.manualRect = null;
+            });
+          }
+          renderPreview();
+        }
+
+        bindSliderAndNumber(dom.rangeMargin, dom.numMargin, 0, 25, applyMarginValue);
+        bindSliderAndNumber(dom.rangeGap, dom.numGap, 0, 20, applyGapValue);
+
+        document.querySelectorAll('[data-page-deco]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deco = btn.dataset.pageDeco;
+            updateTargetLayoutCfg(cfg => { cfg.pageDecoration = deco; }, false);
+          });
         });
 
         // 디자인 탭 이벤트
+        function updateTargetDesign(mutatorFn, commit = true) {
+          if (commit) pushHistory();
+          if (state.designTarget === 'selected' && state.selectedPhotoId) {
+            const selPhoto = state.photos.find(p => p.id === state.selectedPhotoId);
+            if (selPhoto) {
+              const nextD = getPhotoDesign(selPhoto);
+              mutatorFn(nextD);
+              selPhoto.design = nextD;
+              renderAll();
+              return;
+            }
+          }
+          mutatorFn(state.defaultDesign);
+          renderAll();
+        }
+
         document.querySelectorAll('[data-design-target]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const t = btn.dataset.designTarget;
-            if (t === 'selected' && !state.selectedPhotoId) {
+            const target = btn.dataset.designTarget;
+            if (target === 'selected' && !state.selectedPhotoId) {
               if (state.photos.length) {
-                state.selectedPhotoId = state.photos[0].id;
+                setSingleSelection(state.photos[0].id);
               } else {
-                showToast('먼저 사진을 선택해 주세요.');
+                showToast('개별 디자인을 적용할 사진을 먼저 선택해 주세요.');
                 return;
               }
             }
-            state.designTarget = t;
+            state.designTarget = target;
             renderAll();
           });
         });
 
-        function updateTargetDesign(updater) {
-          pushHistory();
-          const selPhoto = state.photos.find(p => p.id === state.selectedPhotoId);
-          if (state.designTarget === 'selected' && selPhoto) {
-            if (!selPhoto.design) {
-              selPhoto.design = { ...state.defaultDesign };
-            }
-            updater(selPhoto.design);
-          } else {
-            updater(state.defaultDesign);
-            state.photos.forEach(p => { p.design = null; });
-          }
-          renderAll();
-        }
-
-        const presetDefaults = {
-          'white-shadow': { frameBorderMm: 1.6, cornerRadiusPx: 2, shadowStrength: 65, frameColor: '#ffffff' },
-          'modern-round': { frameBorderMm: 1.8, cornerRadiusPx: 10, shadowStrength: 60, frameColor: '#ffffff' },
-          'polaroid': { frameBorderMm: 2.0, cornerRadiusPx: 2, shadowStrength: 65, frameColor: '#ffffff' },
-          'simple-line': { frameBorderMm: 1.0, cornerRadiusPx: 2, shadowStrength: 0, frameColor: '#ffffff' },
-          'matte-border': { frameBorderMm: 3.2, cornerRadiusPx: 2, shadowStrength: 50, frameColor: '#faf8f5' },
-          'none': { frameBorderMm: 0, cornerRadiusPx: 0, shadowStrength: 0, frameColor: '#ffffff' }
+        const PRESET_MAP = {
+          'white-shadow': { framePreset: 'white-shadow', frameBorderMm: 1.6, cornerRadiusPx: 2, shadowStrength: 65, frameColor: '#ffffff' },
+          'modern-round': { framePreset: 'modern-round', frameBorderMm: 2.0, cornerRadiusPx: 10, shadowStrength: 55, frameColor: '#ffffff' },
+          'polaroid': { framePreset: 'polaroid', frameBorderMm: 1.8, cornerRadiusPx: 2, shadowStrength: 70, frameColor: '#ffffff' },
+          'simple-line': { framePreset: 'simple-line', frameBorderMm: 0.8, cornerRadiusPx: 2, shadowStrength: 0, frameColor: '#ffffff' },
+          'matte-border': { framePreset: 'matte-border', frameBorderMm: 3.2, cornerRadiusPx: 2, shadowStrength: 45, frameColor: '#faf8f5' },
+          'none': { framePreset: 'none', frameBorderMm: 0, cornerRadiusPx: 0, shadowStrength: 0, frameColor: '#ffffff' }
         };
 
         document.querySelectorAll('[data-preset]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const pr = btn.dataset.preset;
-            const def = presetDefaults[pr] || {};
-            updateTargetDesign(d => {
-              d.framePreset = pr;
-              Object.assign(d, def);
-            });
+            const key = btn.dataset.preset;
+            const spec = PRESET_MAP[key];
+            if (!spec) return;
+            updateTargetDesign(d => { Object.assign(d, spec); }, true);
           });
         });
 
-        bindRangePair(dom.rangeBorderMm, dom.numBorderMm, 0, 10, (val) => {
-          updateTargetDesign(d => { d.frameBorderMm = val; });
+        bindSliderAndNumber(dom.rangeBorderMm, dom.numBorderMm, 0, 10, (val, commit) => {
+          updateTargetDesign(d => { d.frameBorderMm = val; }, commit);
         });
-        bindRangePair(dom.rangeRadiusPx, dom.numRadiusPx, 0, 16, (val) => {
-          updateTargetDesign(d => { d.cornerRadiusPx = val; });
+        bindSliderAndNumber(dom.rangeRadiusPx, dom.numRadiusPx, 0, 16, (val, commit) => {
+          updateTargetDesign(d => { d.cornerRadiusPx = val; }, commit);
         });
-        bindRangePair(dom.rangeShadow, dom.numShadow, 0, 100, (val) => {
-          updateTargetDesign(d => { d.shadowStrength = val; });
+        bindSliderAndNumber(dom.rangeShadow, dom.numShadow, 0, 100, (val, commit) => {
+          updateTargetDesign(d => { d.shadowStrength = val; }, commit);
         });
 
-        dom.frameColorRow.addEventListener('click', (e) => {
-          const sw = e.target.closest('.color-swatch');
-          if (sw) {
-            updateTargetDesign(d => { d.frameColor = sw.dataset.color; });
-          }
+        document.querySelectorAll('#frame-color-row .color-swatch').forEach(sw => {
+          sw.addEventListener('click', () => {
+            const col = sw.dataset.color;
+            if (col) updateTargetDesign(d => { d.frameColor = col; }, true);
+          });
         });
+
         dom.inputFrameColor.addEventListener('change', () => {
           updateTargetDesign(d => { d.frameColor = dom.inputFrameColor.value; });
         });
@@ -5651,34 +5983,6 @@
           dom.btnSnapToggle.textContent = state.snapEnabled ? '자석 스냅 ON' : '자석 스냅 OFF';
         });
 
-        dom.btnReflowToggle.addEventListener('click', () => {
-          state.autoReflow = !state.autoReflow;
-          dom.btnReflowToggle.classList.toggle('active', state.autoReflow);
-          dom.btnReflowToggle.textContent = state.autoReflow ? '겹침방지 자동배치 ON' : '겹침방지 자동배치 OFF';
-          if (state.autoReflow) {
-            pushHistory();
-            state.pages.forEach((_, pIdx) => {
-              const pagePhotos = state.photos.filter(p => p.pageIndex === pIdx);
-              if (pagePhotos.length < 2) return;
-              const anchor = pagePhotos.find(p => p.id === state.selectedPhotoId) || pagePhotos[pagePhotos.length - 1];
-              const meta = renderedMetaMap.get(anchor.id);
-              if (meta) {
-                anchor.manualRect = resolveOverlapAroundHero(pIdx, anchor.id, {
-                  x: meta.item.x,
-                  y: meta.item.y,
-                  w: meta.item.w,
-                  h: meta.item.h,
-                  freeAspect: !!meta.item.freeAspect
-                });
-              }
-            });
-            renderAll();
-            showToast('겹침방지 자동배치가 활성화되어 사진을 깔끔하게 정돈했습니다.');
-          } else {
-            showToast('겹침방지 자동배치를 껐습니다. 사진을 자유롭게 겹쳐 배치할 수 있습니다.');
-          }
-        });
-
         dom.btnResetAllPos.addEventListener('click', resetAllPositions);
         dom.btnExportPng.addEventListener('click', exportHighResPng);
         dom.btnPrintA4.addEventListener('click', () => window.print());
@@ -5720,17 +6024,13 @@
           const nx = clamp(cx - nw / 2, 0, Math.max(0, meta.pageW - nw));
           const ny = clamp(cy - nh / 2, 0, Math.max(0, meta.pageH - nh));
 
-          const finalHero = resolveOverlapAroundHero(meta.pageIndex, pid, { x: nx, y: ny, w: nw, h: nh, freeAspect: false });
-          photo.manualRect = finalHero;
-          if (state.autoReflow) {
-            updateLivePageCardsDOM(meta.pageIndex);
-          } else {
-            updateLiveCardDOM(pid, finalHero);
-          }
-          dom.inspX.value = String(round1(finalHero.x));
-          dom.inspY.value = String(round1(finalHero.y));
-          dom.inspW.value = String(round1(finalHero.w));
-          dom.inspH.value = String(round1(finalHero.h));
+          const nextRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: false };
+          photo.manualRect = nextRect;
+          updateLiveCardDOM(pid, nextRect);
+          dom.inspX.value = String(round1(nextRect.x));
+          dom.inspY.value = String(round1(nextRect.y));
+          dom.inspW.value = String(round1(nextRect.w));
+          dom.inspH.value = String(round1(nextRect.h));
         });
 
         dom.inspScale.addEventListener('change', () => {
@@ -5896,8 +6196,8 @@
 
           if (isInputFocused) return;
 
-          if (e.key === 'Escape' && state.selectedPhotoId) {
-            state.selectedPhotoId = null;
+          if (e.key === 'Escape' && state.selectedPhotoIds.length) {
+            setSingleSelection(null);
             renderAll();
             return;
           }
@@ -5922,7 +6222,7 @@
             const it = meta.item;
             const nx = clamp(it.x + dxMm, 0, Math.max(0, meta.pageW - it.w));
             const ny = clamp(it.y + dyMm, 0, Math.max(0, meta.pageH - it.h));
-            photo.manualRect = resolveOverlapAroundHero(meta.pageIndex, pid, { x: nx, y: ny, w: it.w, h: it.h, freeAspect: !!it.freeAspect });
+            photo.manualRect = { x: nx, y: ny, w: it.w, h: it.h, freeAspect: !!it.freeAspect };
             renderPreview();
           }
         });
