@@ -1841,15 +1841,8 @@
       display: flex;
     }
 
-    .crop-dialog {
-      width: min(840px, 96vw);
-      height: min(680px, 92vh);
-      background: #ffffff;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    #confirm-backdrop {
+      z-index: 11000;
     }
 
     .modal-head {
@@ -1981,6 +1974,246 @@
       font-size: 12px;
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    }
+
+    /* 프로젝트 저장/관리 모달 및 툴바 배지 */
+    .project-pill {
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      max-width: 190px;
+    }
+
+    .project-pill:hover {
+      background: var(--bg-muted);
+      border-color: #94a3b8;
+    }
+
+    .project-pill-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dirty-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .dirty-dot.unsaved {
+      background: #f59e0b;
+    }
+
+    .proj-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .project-dialog {
+      width: min(860px, 96vw);
+      height: min(720px, 92vh);
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+
+    .project-save-panel {
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-save-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-input {
+      flex: 1;
+      min-width: 200px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .project-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    .project-sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-list-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s, box-shadow 0.14s, transform 0.14s;
+    }
+
+    .project-card:hover {
+      border-color: #94a3b8;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .project-card.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    .project-thumb-wrap {
+      height: 138px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-thumb-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      border-radius: 2px;
+    }
+
+    .project-current-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .project-card-info {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .project-card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .project-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .project-rename-input {
+      width: 100%;
+      height: 26px;
+      padding: 0 6px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .project-card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .project-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--bg-muted);
+    }
+
+    .project-empty-state {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
     }
 
     /* =========================================================================
@@ -2486,6 +2719,16 @@
         </div>
 
         <div class="tb-group">
+          <button type="button" class="project-pill" id="btn-project-status" title="현재 프로젝트 저장 및 관리 열기">
+            <span class="dirty-dot" id="project-dirty-dot"></span>
+            <span class="project-pill-name" id="current-project-label">제목 없는 유인물</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-soft" id="btn-quick-save" title="현재 프로젝트 저장 (Ctrl+S)">
+            저장
+          </button>
+          <button type="button" class="btn btn-sm" id="btn-open-projects" title="저장된 프로젝트 목록 관리">
+            프로젝트 관리 <span class="proj-count-badge" id="saved-project-count">0</span>
+          </button>
           <div class="summary-pill">
             <span class="summary-dot"></span>
             <span id="summary-text">A4 가로 · 1p (A4 1장)</span>
@@ -2611,6 +2854,41 @@
     </div>
   </div>
 
+  <!-- 프로젝트 저장 및 관리 모달 -->
+  <div class="modal-backdrop" id="project-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="project-dialog">
+      <div class="modal-head">
+        <div class="modal-title" id="project-modal-title">
+          프로젝트 저장 및 관리
+          <span class="crop-px-badge" id="project-modal-badge">0개 저장됨</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-project-close" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="project-save-panel">
+        <div class="project-save-row">
+          <input type="text" id="project-name-input" class="project-input" placeholder="프로젝트 이름을 입력하세요 (예: 12월 안내 유인물 A5)" maxlength="60" />
+          <button type="button" class="btn btn-soft" id="btn-project-overwrite" style="display:none;">현재 프로젝트 덮어쓰기</button>
+          <button type="button" class="btn btn-primary" id="btn-project-save-new">새 프로젝트로 저장</button>
+        </div>
+
+        <div class="project-sub-bar">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-project-new-blank">+ 새 빈 프로젝트 시작</button>
+            <button type="button" class="btn btn-sm" id="btn-project-export-json">파일로 백업 (.json)</button>
+            <button type="button" class="btn btn-sm" id="btn-project-import-json">백업 파일 열기 (.json)</button>
+            <input type="file" id="project-json-input" accept=".json,application/json" hidden />
+          </div>
+          <input type="text" id="project-search-input" class="project-input" style="max-width:220px; height:30px; font-size:12px;" placeholder="저장된 프로젝트 검색..." />
+        </div>
+      </div>
+
+      <div class="project-list-body">
+        <div id="project-list-container"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림 컨테이너 -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
@@ -2675,7 +2953,11 @@
         aspectLock: true,
         snapEnabled: true,
         zoomMode: 'fit',           // 'fit' | 'manual'
-        zoom: 0.85
+        zoom: 0.85,
+
+        currentProjectId: null,
+        currentProjectName: '제목 없는 유인물',
+        isDirty: false
       };
 
       const historyStack = { past: [], future: [], limit: 40 };
@@ -2718,6 +3000,12 @@
           'btn-crop-rot-l', 'btn-crop-rot-r', 'btn-crop-reset', 'crop-stage', 'crop-canvas',
           'btn-crop-cancel', 'btn-crop-apply',
           'confirm-backdrop', 'confirm-title', 'confirm-message', 'btn-confirm-cancel', 'btn-confirm-ok',
+          'btn-project-status', 'project-dirty-dot', 'current-project-label',
+          'btn-quick-save', 'btn-open-projects', 'saved-project-count',
+          'project-backdrop', 'project-modal-badge', 'btn-project-close',
+          'project-name-input', 'btn-project-overwrite', 'btn-project-save-new',
+          'btn-project-new-blank', 'btn-project-export-json', 'btn-project-import-json',
+          'project-json-input', 'project-search-input', 'project-list-container',
           'toast-stack'
         ];
         ids.forEach(id => { dom[toCamel(id)] = $(id); });
@@ -2868,6 +3156,8 @@
           historyStack.past.shift();
         }
         historyStack.future = [];
+        state.isDirty = true;
+        updateProjectStatusUI();
         updateUndoRedoButtons();
       }
 
@@ -5324,6 +5614,459 @@
       }
 
       /* =======================================================================
+         13-B. 프로젝트 저장 및 관리 (IndexedDB + JSON 파일 백업/복원)
+         ======================================================================= */
+      const PROJECT_DB_NAME = 'HandoutAutoMakerDB';
+      const PROJECT_STORE_NAME = 'projects';
+      let savedProjectsCache = [];
+      let renamingProjectId = null;
+
+      function openProjectDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB not supported'));
+            return;
+          }
+          const req = window.indexedDB.open(PROJECT_DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(PROJECT_STORE_NAME)) {
+              db.createObjectStore(PROJECT_STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbGetAllProjects() {
+        try {
+          const db = await openProjectDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(PROJECT_STORE_NAME, 'readonly');
+            const store = tx.objectStore(PROJECT_STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const list = Array.isArray(req.result) ? req.result : [];
+              list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+              resolve(list);
+            };
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          try {
+            const raw = localStorage.getItem('handout_projects_fallback');
+            const list = raw ? JSON.parse(raw) : [];
+            list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            return list;
+          } catch (e) {
+            return [];
+          }
+        }
+      }
+
+      async function dbPutProject(record) {
+        try {
+          const db = await openProjectDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PROJECT_STORE_NAME, 'readwrite');
+            const store = tx.objectStore(PROJECT_STORE_NAME);
+            const req = store.put(record);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          const list = await dbGetAllProjects();
+          const idx = list.findIndex(item => item.id === record.id);
+          if (idx >= 0) list[idx] = record;
+          else list.unshift(record);
+          localStorage.setItem('handout_projects_fallback', JSON.stringify(list));
+        }
+      }
+
+      async function dbDeleteProject(projectId) {
+        try {
+          const db = await openProjectDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PROJECT_STORE_NAME, 'readwrite');
+            const store = tx.objectStore(PROJECT_STORE_NAME);
+            const req = store.delete(projectId);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          const list = (await dbGetAllProjects()).filter(item => item.id !== projectId);
+          localStorage.setItem('handout_projects_fallback', JSON.stringify(list));
+        }
+      }
+
+      function updateProjectStatusUI() {
+        if (dom.currentProjectLabel) {
+          dom.currentProjectLabel.textContent = state.currentProjectName || '제목 없는 유인물';
+        }
+        if (dom.projectDirtyDot) {
+          dom.projectDirtyDot.classList.toggle('unsaved', !!state.isDirty);
+          dom.projectDirtyDot.title = state.isDirty ? '저장되지 않은 변경사항 있음' : '저장됨';
+        }
+        if (dom.savedProjectCount) {
+          dom.savedProjectCount.textContent = String(savedProjectsCache.length);
+        }
+        if (dom.projectModalBadge) {
+          dom.projectModalBadge.textContent = `${savedProjectsCache.length}개 저장됨`;
+        }
+      }
+
+      function serializeProjectPayload() {
+        return {
+          version: 1,
+          photos: JSON.parse(JSON.stringify(state.photos)),
+          pages: JSON.parse(JSON.stringify(state.pages)),
+          nextZIndex: state.nextZIndex,
+          paperSize: state.paperSize,
+          orientation: state.orientation,
+          a5Mode: state.a5Mode,
+          cutLine: state.cutLine,
+          defaultPageCfg: { ...state.defaultPageCfg },
+          defaultDesign: { ...state.defaultDesign }
+        };
+      }
+
+      async function generateProjectThumbnail() {
+        const logicalPages = computeLogicalPages();
+        const firstPage = logicalPages[0];
+        const pageW = firstPage ? firstPage.pageW : 297;
+        const pageH = firstPage ? firstPage.pageH : 210;
+        const thumbW = 240;
+        const scale = thumbW / pageW;
+        const thumbH = Math.max(120, Math.round(pageH * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = thumbW;
+        canvas.height = thumbH;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, thumbW, thumbH);
+
+        if (firstPage && firstPage.items.length) {
+          for (const it of firstPage.items) {
+            const cx = it.x * scale;
+            const cy = it.y * scale;
+            const cw = Math.max(4, it.w * scale);
+            const ch = Math.max(4, it.h * scale);
+
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(cx, cy, cw, ch);
+
+            try {
+              const img = await loadImageAsync(it.photo.croppedSrc);
+              const imgR = img.naturalWidth / Math.max(1, img.naturalHeight);
+              const boxR = cw / ch;
+              let dw = cw;
+              let dh = ch;
+              let dx = cx;
+              let dy = cy;
+              if (imgR > boxR) {
+                dw = ch * imgR;
+                dx = cx - (dw - cw) / 2;
+              } else {
+                dh = cw / imgR;
+                dy = cy - (dh - ch) / 2;
+              }
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(cx, cy, cw, ch);
+              ctx.clip();
+              ctx.drawImage(img, dx, dy, dw, dh);
+              ctx.restore();
+            } catch (e) {
+              // ignore individual image draw failure in thumbnail
+            }
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(cx, cy, cw, ch);
+          }
+        } else {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(12, 12, thumbW - 24, thumbH - 24);
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('빈 페이지', thumbW / 2, thumbH / 2 + 4);
+        }
+
+        return canvas.toDataURL('image/jpeg', 0.82);
+      }
+
+      function formatDateTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${yyyy}.${mm}.${dd} ${hh}:${min}`;
+      }
+
+      async function saveCurrentProject(asNew = false, customName = '') {
+        const rawName = (customName || (dom.projectNameInput && dom.projectNameInput.value) || state.currentProjectName || '').trim();
+        const finalName = rawName || `유인물_${formatDateTime(Date.now()).replace(/[.\s:]/g, '')}`;
+        const isUpdate = !asNew && !!state.currentProjectId;
+        const projId = isUpdate
+          ? state.currentProjectId
+          : ('proj_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6));
+
+        const thumbnail = await generateProjectThumbnail();
+        const record = {
+          id: projId,
+          name: finalName,
+          updatedAt: Date.now(),
+          paperSize: state.paperSize,
+          orientation: state.orientation,
+          pageCount: state.pages.length,
+          photoCount: state.photos.length,
+          thumbnail,
+          data: serializeProjectPayload()
+        };
+
+        await dbPutProject(record);
+        state.currentProjectId = projId;
+        state.currentProjectName = finalName;
+        state.isDirty = false;
+        if (dom.projectNameInput) dom.projectNameInput.value = finalName;
+
+        await refreshSavedProjectsList();
+        showToast(isUpdate ? `'${finalName}' 프로젝트에 저장했습니다.` : `'${finalName}' 새 프로젝트로 저장했습니다.`);
+      }
+
+      function applyLoadedProjectRecord(record) {
+        if (!record || !record.data) return;
+        const d = record.data;
+
+        state.photos = Array.isArray(d.photos) ? d.photos : [];
+        state.pages = (Array.isArray(d.pages) && d.pages.length) ? d.pages : [createPage()];
+        state.nextZIndex = d.nextZIndex || 10;
+        state.paperSize = d.paperSize || 'A4';
+        state.orientation = d.orientation || 'landscape';
+        state.a5Mode = d.a5Mode || 'pair-dup';
+        state.cutLine = d.cutLine || 'dashed';
+        state.defaultPageCfg = { ...state.defaultPageCfg, ...(d.defaultPageCfg || {}) };
+        state.defaultDesign = { ...createDefaultDesign(), ...(d.defaultDesign || {}) };
+
+        state.activeLayoutTarget = 'all';
+        state.designTarget = 'all';
+        setSingleSelection(null);
+
+        state.currentProjectId = record.id;
+        state.currentProjectName = record.name || '불러온 유인물';
+        state.isDirty = false;
+
+        historyStack.past = [];
+        historyStack.future = [];
+        renderAll();
+        updateProjectStatusUI();
+      }
+
+      function startNewBlankProject() {
+        const doReset = () => {
+          state.photos = [];
+          state.pages = [createPage({ orientation: 'landscape' })];
+          state.nextZIndex = 10;
+          state.paperSize = 'A4';
+          state.orientation = 'landscape';
+          state.a5Mode = 'pair-dup';
+          state.cutLine = 'dashed';
+          state.defaultPageCfg = {
+            orientation: 'landscape',
+            layoutMode: 'auto-fit',
+            marginMm: 10,
+            gapMm: 7,
+            pageDecoration: 'none'
+          };
+          state.defaultDesign = createDefaultDesign();
+          state.activeLayoutTarget = 'all';
+          state.designTarget = 'all';
+          setSingleSelection(null);
+
+          state.currentProjectId = null;
+          state.currentProjectName = '제목 없는 유인물';
+          state.isDirty = false;
+
+          historyStack.past = [];
+          historyStack.future = [];
+          if (dom.projectNameInput) dom.projectNameInput.value = '';
+          if (dom.btnProjectOverwrite) dom.btnProjectOverwrite.style.display = 'none';
+          renderAll();
+          updateProjectStatusUI();
+          renderProjectCards();
+          showToast('새 빈 프로젝트를 시작했습니다.');
+        };
+
+        if (state.isDirty && state.photos.length > 0) {
+          openConfirm('새 빈 프로젝트 시작', '현재 작업 중인 내용이 저장되지 않았습니다. 저장하지 않고 새 프로젝트를 시작할까요?', doReset);
+        } else {
+          doReset();
+        }
+      }
+
+      async function refreshSavedProjectsList() {
+        savedProjectsCache = await dbGetAllProjects();
+        updateProjectStatusUI();
+        if (dom.projectBackdrop && dom.projectBackdrop.classList.contains('open')) {
+          renderProjectCards();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderProjectCards() {
+        if (!dom.projectListContainer) return;
+        const query = (dom.projectSearchInput ? dom.projectSearchInput.value : '').trim().toLowerCase();
+        const filtered = query
+          ? savedProjectsCache.filter(p => (p.name || '').toLowerCase().includes(query))
+          : savedProjectsCache;
+
+        if (dom.btnProjectOverwrite) {
+          dom.btnProjectOverwrite.style.display = state.currentProjectId ? 'inline-flex' : 'none';
+        }
+
+        if (!filtered.length) {
+          dom.projectListContainer.innerHTML = `
+            <div class="project-empty-state">
+              <strong>${query ? '검색 결과와 일치하는 프로젝트가 없습니다.' : '아직 저장된 프로젝트가 없습니다.'}</strong><br />
+              위 입력란에 프로젝트 이름을 적고 <b>[새 프로젝트로 저장]</b>을 누르면 이곳에서 언제든 불러와 수정할 수 있습니다.
+            </div>
+          `;
+          return;
+        }
+
+        const cardsHtml = filtered.map(proj => {
+          const isCurrent = proj.id === state.currentProjectId;
+          const isRenaming = proj.id === renamingProjectId;
+          const titleSection = isRenaming
+            ? `<input type="text" class="project-rename-input" data-rename-input="${proj.id}" value="${escapeHtml(proj.name)}" maxlength="60" />`
+            : `<div class="project-card-title" title="${escapeHtml(proj.name)}">${escapeHtml(proj.name)}</div>
+               <button type="button" class="mini-btn" data-proj-rename="${proj.id}" title="이름 변경">이름변경</button>`;
+
+          return `
+            <div class="project-card ${isCurrent ? 'current' : ''}" data-proj-card="${proj.id}">
+              <div class="project-thumb-wrap">
+                ${isCurrent ? '<span class="project-current-badge">현재 열림</span>' : ''}
+                ${proj.thumbnail ? `<img src="${proj.thumbnail}" alt="" />` : '<span class="helper-text">미리보기 없음</span>'}
+              </div>
+              <div class="project-card-info">
+                <div class="project-card-title-row">
+                  ${titleSection}
+                </div>
+                <div class="project-card-meta">
+                  <span class="tag-page">${escapeHtml(proj.paperSize || 'A4')}</span>
+                  <span>${proj.pageCount || 1}페이지 · ${proj.photoCount || 0}장</span>
+                  <span>· ${formatDateTime(proj.updatedAt)}</span>
+                </div>
+                <div class="project-card-actions">
+                  <button type="button" class="mini-btn primary" style="flex:1;" data-proj-load="${proj.id}">불러오기</button>
+                  <button type="button" class="mini-btn" data-proj-dup="${proj.id}">복제</button>
+                  <button type="button" class="mini-btn danger" data-proj-del="${proj.id}">삭제</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dom.projectListContainer.innerHTML = `<div class="project-grid">${cardsHtml}</div>`;
+
+        if (renamingProjectId) {
+          const inp = dom.projectListContainer.querySelector(`[data-rename-input="${renamingProjectId}"]`);
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+        }
+      }
+
+      async function openProjectModal(focusInput = false) {
+        renamingProjectId = null;
+        if (dom.projectNameInput) {
+          dom.projectNameInput.value = state.currentProjectId ? state.currentProjectName : '';
+        }
+        dom.projectBackdrop.classList.add('open');
+        await refreshSavedProjectsList();
+        if (focusInput && dom.projectNameInput) {
+          dom.projectNameInput.focus();
+          dom.projectNameInput.select();
+        }
+      }
+
+      function closeProjectModal() {
+        renamingProjectId = null;
+        dom.projectBackdrop.classList.remove('open');
+      }
+
+      function exportProjectAsJson() {
+        const title = (state.currentProjectName || '유인물_프로젝트').replace(/[\\/:*?"<>|]/g, '_');
+        const bundle = {
+          app: 'HandoutAutoMaker',
+          exportedAt: Date.now(),
+          name: state.currentProjectName || '제목 없는 유인물',
+          data: serializeProjectPayload()
+        };
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${title}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('프로젝트 백업 파일(.json)을 다운로드했습니다.');
+      }
+
+      function importProjectFromJsonFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const data = parsed && parsed.data ? parsed.data : parsed;
+            if (!data || !Array.isArray(data.pages) || !Array.isArray(data.photos)) {
+              showToast('올바른 유인물 프로젝트 JSON 파일이 아닙니다.');
+              return;
+            }
+            const importedRecord = {
+              id: 'proj_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+              name: parsed.name || file.name.replace(/\.json$/i, '') || '가져온 프로젝트',
+              updatedAt: Date.now(),
+              paperSize: data.paperSize || 'A4',
+              orientation: data.orientation || 'landscape',
+              pageCount: data.pages.length,
+              photoCount: data.photos.length,
+              thumbnail: null,
+              data
+            };
+            applyLoadedProjectRecord(importedRecord);
+            importedRecord.thumbnail = await generateProjectThumbnail();
+            await dbPutProject(importedRecord);
+            await refreshSavedProjectsList();
+            closeProjectModal();
+            showToast(`'${importedRecord.name}' 프로젝트를 불러왔습니다.`);
+          } catch (err) {
+            console.error(err);
+            showToast('프로젝트 파일을 읽는 중 오류가 발생했습니다.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* =======================================================================
          14. 이벤트 바인딩 초기화
          ======================================================================= */
       function initEvents() {
@@ -5987,6 +6730,131 @@
         dom.btnExportPng.addEventListener('click', exportHighResPng);
         dom.btnPrintA4.addEventListener('click', () => window.print());
 
+        // 프로젝트 저장 및 관리 이벤트
+        dom.btnProjectStatus.addEventListener('click', () => openProjectModal(false));
+        dom.btnOpenProjects.addEventListener('click', () => openProjectModal(false));
+        dom.btnQuickSave.addEventListener('click', () => {
+          if (state.currentProjectId) {
+            saveCurrentProject(false);
+          } else {
+            openProjectModal(true);
+          }
+        });
+        dom.btnProjectClose.addEventListener('click', closeProjectModal);
+        dom.btnProjectOverwrite.addEventListener('click', () => saveCurrentProject(false));
+        dom.btnProjectSaveNew.addEventListener('click', () => saveCurrentProject(true));
+        dom.projectNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveCurrentProject(!state.currentProjectId);
+          }
+        });
+        dom.btnProjectNewBlank.addEventListener('click', startNewBlankProject);
+        dom.btnProjectExportJson.addEventListener('click', exportProjectAsJson);
+        dom.btnProjectImportJson.addEventListener('click', () => dom.projectJsonInput.click());
+        dom.projectJsonInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            importProjectFromJsonFile(e.target.files[0]);
+            dom.projectJsonInput.value = '';
+          }
+        });
+        dom.projectSearchInput.addEventListener('input', renderProjectCards);
+
+        dom.projectListContainer.addEventListener('click', async (e) => {
+          const loadBtn = e.target.closest('[data-proj-load]');
+          if (loadBtn) {
+            const target = savedProjectsCache.find(p => p.id === loadBtn.dataset.projLoad);
+            if (!target) return;
+            const doLoad = () => {
+              applyLoadedProjectRecord(target);
+              closeProjectModal();
+              showToast(`'${target.name}' 프로젝트를 불러왔습니다.`);
+            };
+            if (state.isDirty && state.photos.length > 0 && state.currentProjectId !== target.id) {
+              openConfirm('프로젝트 불러오기', '현재 작업 중인 변경사항을 저장하지 않고 선택한 프로젝트를 불러올까요?', doLoad);
+            } else {
+              doLoad();
+            }
+            return;
+          }
+
+          const dupBtn = e.target.closest('[data-proj-dup]');
+          if (dupBtn) {
+            const src = savedProjectsCache.find(p => p.id === dupBtn.dataset.projDup);
+            if (!src) return;
+            const copyRecord = {
+              ...JSON.parse(JSON.stringify(src)),
+              id: 'proj_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+              name: `${src.name} (복사본)`,
+              updatedAt: Date.now()
+            };
+            await dbPutProject(copyRecord);
+            await refreshSavedProjectsList();
+            showToast('프로젝트를 복제했습니다.');
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-proj-del]');
+          if (delBtn) {
+            const target = savedProjectsCache.find(p => p.id === delBtn.dataset.projDel);
+            if (!target) return;
+            openConfirm('프로젝트 삭제', `'${target.name}' 프로젝트를 영구 삭제하시겠습니까?`, async () => {
+              await dbDeleteProject(target.id);
+              if (state.currentProjectId === target.id) {
+                state.currentProjectId = null;
+                state.isDirty = true;
+              }
+              await refreshSavedProjectsList();
+              showToast('저장된 프로젝트를 삭제했습니다.');
+            });
+            return;
+          }
+
+          const renameBtn = e.target.closest('[data-proj-rename]');
+          if (renameBtn) {
+            renamingProjectId = renameBtn.dataset.projRename;
+            renderProjectCards();
+          }
+        });
+
+        async function commitProjectRename(inpEl) {
+          const pid = inpEl.dataset.renameInput;
+          const nextName = inpEl.value.trim();
+          renamingProjectId = null;
+          const target = savedProjectsCache.find(p => p.id === pid);
+          if (target && nextName && nextName !== target.name) {
+            target.name = nextName;
+            target.updatedAt = Date.now();
+            await dbPutProject(target);
+            if (state.currentProjectId === pid) {
+              state.currentProjectName = nextName;
+              if (dom.projectNameInput) dom.projectNameInput.value = nextName;
+            }
+            showToast('프로젝트 이름을 변경했습니다.');
+          }
+          await refreshSavedProjectsList();
+        }
+
+        dom.projectListContainer.addEventListener('keydown', (e) => {
+          const inp = e.target.closest('[data-rename-input]');
+          if (!inp) return;
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitProjectRename(inp);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            renamingProjectId = null;
+            renderProjectCards();
+          }
+        });
+
+        dom.projectListContainer.addEventListener('focusout', (e) => {
+          const inp = e.target.closest('[data-rename-input]');
+          if (inp && renamingProjectId === inp.dataset.renameInput) {
+            commitProjectRename(inp);
+          }
+        });
+
         // 인스펙터 바 이벤트
         ['x', 'y', 'w', 'h'].forEach(field => {
           const inp = dom['insp' + field.toUpperCase()];
@@ -6180,7 +7048,27 @@
             return;
           }
 
-          // 실행취소 / 다시실행
+          if (dom.projectBackdrop.classList.contains('open')) {
+            if (e.key === 'Escape' && !renamingProjectId) {
+              e.preventDefault();
+              closeProjectModal();
+            }
+            return;
+          }
+
+          // 저장 / 실행취소 / 다시실행
+          if (e.ctrlKey || e.metaKey) {
+            if (e.key.toLowerCase() === 's') {
+              e.preventDefault();
+              if (state.currentProjectId) {
+                saveCurrentProject(false);
+              } else {
+                openProjectModal(true);
+              }
+              return;
+            }
+          }
+
           if ((e.ctrlKey || e.metaKey) && !isInputFocused) {
             if (e.key.toLowerCase() === 'z' && !e.shiftKey) {
               e.preventDefault();
@@ -6235,6 +7123,7 @@
         cacheDom();
         initEvents();
         renderAll();
+        refreshSavedProjectsList();
 
         if (typeof ResizeObserver !== 'undefined' && dom.previewScroll) {
           const ro = new ResizeObserver(() => {
