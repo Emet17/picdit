@@ -3081,6 +3081,7 @@
               <span>🖍</span>
               <input type="color" id="txt-hilite" value="#fef08a" />
             </label>
+            <button type="button" class="text-fmt-btn" id="txt-clear-fmt" title="선택 영역 또는 상자 전체의 글자 서식(굵기·색상·형광펜 등) 초기화">서식지움</button>
           </div>
 
           <div class="insp-group">
@@ -3129,8 +3130,8 @@
           <div class="insp-group">
             <div class="insp-field"><label for="insp-x">X</label><input type="number" id="insp-x" step="0.5" min="0" /><span>mm</span></div>
             <div class="insp-field"><label for="insp-y">Y</label><input type="number" id="insp-y" step="0.5" min="0" /><span>mm</span></div>
-            <div class="insp-field"><label for="insp-w">W</label><input type="number" id="insp-w" step="0.5" min="12" /><span>mm</span></div>
-            <div class="insp-field"><label for="insp-h">H</label><input type="number" id="insp-h" step="0.5" min="12" /><span>mm</span></div>
+            <div class="insp-field"><label for="insp-w">W</label><input type="number" id="insp-w" step="0.5" min="5" /><span>mm</span></div>
+            <div class="insp-field"><label for="insp-h">H</label><input type="number" id="insp-h" step="0.5" min="5" /><span>mm</span></div>
           </div>
 
           <div class="insp-group">
@@ -3323,7 +3324,7 @@
          1. 상수 및 단일 상태 객체
          ======================================================================= */
       const BASE_PX_PER_MM = 2.5;
-      const MIN_CARD_MM = 12;
+      const MIN_CARD_MM = 5;
       const SNAP_THRESHOLD_MM = 2.5;
       const MAX_PAGES = 20;
 
@@ -3429,7 +3430,7 @@
           'inspector-bar', 'insp-idle-paste', 'insp-text-active',
           'txt-font-family', 'txt-size-dec', 'txt-font-size', 'txt-size-inc',
           'txt-bold', 'txt-italic', 'txt-underline', 'txt-strike',
-          'txt-color', 'txt-hilite', 'txt-list-ul', 'txt-list-ol', 'txt-line-height',
+          'txt-color', 'txt-hilite', 'txt-clear-fmt', 'txt-list-ul', 'txt-list-ol', 'txt-line-height',
           'txt-box-bg', 'txt-box-border', 'txt-z-front', 'txt-z-back', 'txt-page-select',
           'txt-edit-toggle', 'txt-dup', 'txt-del',
           'insp-x', 'insp-y', 'insp-w', 'insp-h',
@@ -3918,9 +3919,229 @@
         sel.addRange(savedTextRange);
       }
 
+      function sanitizeTextHtml(html, opts = {}) {
+        const {
+          stripFontSize = false,
+          stripFontFamily = false,
+          stripColor = false,
+          stripAlign = false,
+          stripAutoBakedSize = false
+        } = opts;
+        const wrap = document.createElement('div');
+        wrap.innerHTML = html || '';
+
+        wrap.querySelectorAll('*').forEach(el => {
+          const tag = el.tagName.toUpperCase();
+          if (tag === 'FONT') {
+            if (stripFontSize || stripAutoBakedSize) el.removeAttribute('size');
+            if (stripFontFamily) el.removeAttribute('face');
+            if (stripColor) el.removeAttribute('color');
+          }
+          if (el.style) {
+            // 브라우저 execCommand가 몰래 끼워 넣는 line-height는 항상 제거
+            if (el.style.lineHeight) el.style.lineHeight = '';
+
+            if (stripFontSize) {
+              el.style.fontSize = '';
+              el.removeAttribute('data-pt');
+            } else if (stripAutoBakedSize && !el.hasAttribute('data-pt') && el.style.fontSize) {
+              // 사용자가 명시적으로 지정한 data-pt가 없는 브라우저 자동 생성 font-size 제거
+              el.style.fontSize = '';
+            }
+
+            if (stripFontFamily) el.style.fontFamily = '';
+            if (stripColor) el.style.color = '';
+            if (stripAlign) el.style.textAlign = '';
+
+            if (!el.getAttribute('style') || !el.getAttribute('style').trim()) {
+              el.removeAttribute('style');
+            }
+          }
+        });
+
+        return wrap.innerHTML;
+      }
+
+      function hasActiveNonCollapsedTextRange(textId) {
+        if (state.editingTextId !== textId || !savedTextRange || savedTextRange.collapsed) return false;
+        const meta = renderedTextMetaMap.get(textId);
+        if (!meta || !meta.cardEl) return false;
+        const contentEl = meta.cardEl.querySelector('.text-card-content');
+        return !!(contentEl && contentEl.contains(savedTextRange.commonAncestorContainer));
+      }
+
+      function wrapSelectedTextRange(textId, applyStyleFn) {
+        const txt = state.texts.find(t => t.id === textId);
+        const meta = renderedTextMetaMap.get(textId);
+        const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+        if (!txt || !contentEl || !hasActiveNonCollapsedTextRange(textId)) return false;
+
+        contentEl.focus();
+        restoreSavedTextSelection();
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return false;
+
+        pushHistory();
+        const range = sel.getRangeAt(0);
+        const span = document.createElement('span');
+        applyStyleFn(span, txt);
+
+        try {
+          const frag = range.extractContents();
+          // 새로 적용하는 속성과 충돌하는 내부 중첩 스타일 정리
+          if (span.hasAttribute('data-pt')) {
+            frag.querySelectorAll('*').forEach(ch => {
+              if (ch.style && ch.style.fontSize) ch.style.fontSize = '';
+              ch.removeAttribute('data-pt');
+              if (ch.tagName === 'FONT') ch.removeAttribute('size');
+            });
+          }
+          if (span.style.fontFamily) {
+            frag.querySelectorAll('*').forEach(ch => {
+              if (ch.style && ch.style.fontFamily) ch.style.fontFamily = '';
+              if (ch.tagName === 'FONT') ch.removeAttribute('face');
+            });
+          }
+          span.appendChild(frag);
+          range.insertNode(span);
+
+          const nextRange = document.createRange();
+          nextRange.selectNodeContents(span);
+          sel.removeAllRanges();
+          sel.addRange(nextRange);
+          savedTextRange = nextRange.cloneRange();
+        } catch (err) {
+          console.error('부분 서식 적용 오류:', err);
+          return false;
+        }
+
+        txt.html = contentEl.innerHTML;
+        markDirty();
+        syncTextFormatActiveStates();
+        return true;
+      }
+
+      function applyTextFontSize(nextPt) {
+        const txt = state.texts.find(t => t.id === state.selectedTextId);
+        if (!txt) return;
+        const pt = clamp(safeNum(nextPt, 14), 6, 120);
+
+        // 1) 편집 중 특정 글자만 드래그 선택된 경우: 해당 부분만 pt 비율(em)로 크기 변경
+        if (hasActiveNonCollapsedTextRange(txt.id)) {
+          const basePt = Math.max(6, safeNum(txt.fontSizePt, 14));
+          const ratioEm = (pt / basePt).toFixed(4);
+          const ok = wrapSelectedTextRange(txt.id, (span) => {
+            span.setAttribute('data-pt', String(pt));
+            span.style.fontSize = `${ratioEm}em`;
+          });
+          if (ok) {
+            if (dom.txtFontSize) dom.txtFontSize.value = String(pt);
+            return;
+          }
+        }
+
+        // 2) 상자 전체 크기 변경: 내부에 박혀있던 모든 font-size 인라인 스타일을 제거해 확실하게 반영
+        pushHistory();
+        txt.fontSizePt = pt;
+        txt.html = sanitizeTextHtml(txt.html, { stripFontSize: true });
+
+        if (state.editingTextId === txt.id) {
+          const meta = renderedTextMetaMap.get(txt.id);
+          const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+          if (contentEl && meta) {
+            const fontPx = (pt * 0.352778) * meta.pxPerMm;
+            contentEl.style.fontSize = `${fontPx.toFixed(2)}px`;
+            contentEl.innerHTML = txt.html;
+            contentEl.focus();
+            if (dom.txtFontSize) dom.txtFontSize.value = String(pt);
+            markDirty();
+            return;
+          }
+        }
+        renderPreview();
+      }
+
+      function applyTextFontFamily(nextFamily) {
+        const txt = state.texts.find(t => t.id === state.selectedTextId);
+        if (!txt || !nextFamily) return;
+
+        if (hasActiveNonCollapsedTextRange(txt.id)) {
+          const ok = wrapSelectedTextRange(txt.id, (span) => {
+            span.style.fontFamily = nextFamily;
+          });
+          if (ok) return;
+        }
+
+        pushHistory();
+        txt.fontFamily = nextFamily;
+        txt.html = sanitizeTextHtml(txt.html, { stripFontFamily: true });
+
+        if (state.editingTextId === txt.id) {
+          const meta = renderedTextMetaMap.get(txt.id);
+          const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+          if (contentEl) {
+            contentEl.style.fontFamily = nextFamily;
+            contentEl.innerHTML = txt.html;
+            contentEl.focus();
+            markDirty();
+            return;
+          }
+        }
+        renderPreview();
+      }
+
+      function clearTextFormatting() {
+        const txt = state.texts.find(t => t.id === state.selectedTextId);
+        if (!txt) return;
+
+        if (hasActiveNonCollapsedTextRange(txt.id)) {
+          execTextFormatCommand('removeFormat');
+          const meta = renderedTextMetaMap.get(txt.id);
+          const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+          if (contentEl) {
+            txt.html = sanitizeTextHtml(contentEl.innerHTML, { stripAutoBakedSize: true });
+            contentEl.innerHTML = txt.html;
+          }
+          showToast('선택 영역의 서식을 초기화했습니다.');
+          return;
+        }
+
+        pushHistory();
+        const tmp = document.createElement('div');
+        tmp.innerHTML = txt.html || '';
+        const plain = tmp.innerText || tmp.textContent || '';
+        const escaped = plain
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\r?\n/g, '<br>');
+        txt.html = escaped;
+
+        if (state.editingTextId === txt.id) {
+          const meta = renderedTextMetaMap.get(txt.id);
+          const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+          if (contentEl) {
+            contentEl.innerHTML = txt.html;
+            contentEl.focus();
+          }
+          markDirty();
+        } else {
+          renderPreview();
+        }
+        showToast('텍스트 상자의 글자 서식을 초기화했습니다.');
+      }
+
       function execTextFormatCommand(cmd, value = null) {
         const txt = state.texts.find(t => t.id === state.selectedTextId);
         if (!txt) return;
+
+        const runCmd = () => {
+          document.execCommand('styleWithCSS', false, true);
+          let ok = document.execCommand(cmd, false, value);
+          if (!ok && cmd === 'hiliteColor') {
+            document.execCommand('backColor', false, value);
+          }
+        };
 
         if (state.editingTextId === txt.id) {
           const meta = renderedTextMetaMap.get(txt.id);
@@ -3928,8 +4149,13 @@
           if (contentEl) {
             contentEl.focus();
             restoreSavedTextSelection();
-            document.execCommand('styleWithCSS', false, true);
-            document.execCommand(cmd, false, value);
+            pushHistory();
+            runCmd();
+            // 브라우저가 몰래 삽입한 font-size / line-height를 제거해 추후 글자 크기 변경이 정상 작동하도록 보호
+            const cleaned = sanitizeTextHtml(contentEl.innerHTML, { stripAutoBakedSize: true });
+            if (cleaned !== contentEl.innerHTML) {
+              contentEl.innerHTML = cleaned;
+            }
             txt.html = contentEl.innerHTML;
             saveCurrentTextSelection();
             markDirty();
@@ -3942,7 +4168,7 @@
         pushHistory();
         const tmp = document.createElement('div');
         tmp.contentEditable = 'true';
-        tmp.style.cssText = 'position:fixed; left:-9999px; top:-9999px; opacity:0;';
+        tmp.style.cssText = 'position:fixed; left:-9999px; top:-9999px; opacity:0; font-size:inherit; font-family:inherit;';
         tmp.innerHTML = txt.html;
         document.body.appendChild(tmp);
         tmp.focus();
@@ -3951,15 +4177,15 @@
         const sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        document.execCommand('styleWithCSS', false, true);
-        document.execCommand(cmd, false, value);
-        txt.html = tmp.innerHTML;
+        runCmd();
+        txt.html = sanitizeTextHtml(tmp.innerHTML, { stripAutoBakedSize: true });
         tmp.remove();
         renderPreview();
       }
 
       function syncTextFormatActiveStates() {
         if (!state.selectedTextId) return;
+        const txt = state.texts.find(t => t.id === state.selectedTextId);
         const isEditing = state.editingTextId === state.selectedTextId;
         ['bold', 'italic', 'underline', 'strikeThrough'].forEach(cmd => {
           const mapId = { bold: 'txtBold', italic: 'txtItalic', underline: 'txtUnderline', strikeThrough: 'txtStrike' }[cmd];
@@ -3971,6 +4197,18 @@
           }
           btn.classList.toggle('active', active);
         });
+
+        // 편집 중 커서 위치의 data-pt를 읽어 글자 크기 드롭다운에 반영
+        if (isEditing && txt && window.getSelection) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            let node = sel.anchorNode;
+            if (node && node.nodeType === 3) node = node.parentElement;
+            const ptEl = node && node.closest ? node.closest('[data-pt]') : null;
+            const curPt = ptEl ? safeNum(ptEl.getAttribute('data-pt'), txt.fontSizePt) : safeNum(txt.fontSizePt, 14);
+            if (dom.txtFontSize) dom.txtFontSize.value = String(Math.round(curPt));
+          }
+        }
       }
 
       function getCurrentPhotoRect(photo) {
@@ -3981,7 +4219,7 @@
         if (photo.manualRect) {
           return { ...photo.manualRect };
         }
-        const ratio = clamp(safeNum(photo.aspectRatio, 1.33), 0.25, 4.0);
+        const ratio = clamp(safeNum(photo.aspectRatio, 1.33), 0.05, 30);
         return { x: 10, y: 10, w: 60 * ratio, h: 60, freeAspect: false };
       }
 
@@ -4708,6 +4946,52 @@
         const availH = Math.max(20, pageH - margin * 2);
         const mode = pageCfg.layoutMode || 'auto-fit';
 
+        const getPhotoRatio = (p) => clamp(safeNum(p.aspectRatio, 1.33), 0.05, 30);
+        const getPhotoPads = (p) => {
+          const design = { ...state.defaultDesign, ...(p.design || {}) };
+          const fm = getFrameMetricsMm(design);
+          return { padX: fm.left + fm.right, padY: fm.top + fm.bottom };
+        };
+
+        const computeAutoFitRowsMetrics = (rows) => {
+          const rCount = rows.length;
+          const totalGapH = gap * (rCount - 1);
+          const rowSpecs = rows.map(row => {
+            const rowGapW = gap * (row.length - 1);
+            const items = row.map(p => ({ photo: p, ratio: getPhotoRatio(p), ...getPhotoPads(p) }));
+            const sumPadX = items.reduce((acc, it) => acc + it.padX, 0);
+            const sumRatio = items.reduce((acc, it) => acc + it.ratio, 0);
+            const maxPadY = Math.max(...items.map(it => it.padY), 0);
+            const usableRowW = Math.max(4, availW - rowGapW - sumPadX);
+            const idealInnerH = usableRowW / Math.max(0.05, sumRatio);
+            return { items, rowGapW, sumPadX, sumRatio, maxPadY, idealInnerH };
+          });
+
+          const fixedVertOverhead = rowSpecs.reduce((acc, rs) => acc + rs.maxPadY, 0) + totalGapH;
+          const idealInnerHSum = rowSpecs.reduce((acc, rs) => acc + rs.idealInnerH, 0);
+          const usableInnerH = Math.max(4, availH - fixedVertOverhead);
+          const scale = idealInnerHSum > usableInnerH ? (usableInnerH / Math.max(0.01, idealInnerHSum)) : 1.0;
+
+          let usedArea = 0;
+          const finalized = rowSpecs.map(rs => {
+            const innerH = Math.max(2, rs.idealInnerH * scale);
+            const rowOuterH = innerH + rs.maxPadY;
+            const rowItems = rs.items.map(it => {
+              const iw = Math.max(2, innerH * it.ratio);
+              const w = iw + it.padX;
+              const h = innerH + it.padY;
+              usedArea += w * h;
+              return { photo: it.photo, w, h };
+            });
+            const totalRowW = rowItems.reduce((acc, it) => acc + it.w, 0) + rs.rowGapW;
+            return { rowItems, rowOuterH, totalRowW };
+          });
+
+          const actualTotalH = finalized.reduce((acc, r) => acc + r.rowOuterH, 0) + totalGapH;
+          const fillRatio = usedArea / Math.max(1, availW * availH);
+          return { finalized, actualTotalH, fillRatio };
+        };
+
         const maxRows = Math.min(count, 5);
         let bestRows = null;
         let bestScore = -1e9;
@@ -4730,7 +5014,7 @@
             const cellRatio = cellW / Math.max(1, rowH);
             let penalty = 0;
             photos.forEach(p => {
-              const pr = clamp(safeNum(p.aspectRatio, 1.33), 0.3, 3.5);
+              const pr = getPhotoRatio(p);
               penalty += Math.abs(Math.log(pr / cellRatio));
             });
             const score = 100 - penalty * 12;
@@ -4739,20 +5023,9 @@
               bestRows = rows;
             }
           } else {
-            const rowRatios = rows.map(row =>
-              row.reduce((acc, p) => acc + clamp(safeNum(p.aspectRatio, 1.33), 0.35, 3.2), 0)
-            );
-            const invSum = rowRatios.reduce((acc, rr) => acc + 1 / rr, 0);
-            const totalGapH = gap * (rCount - 1);
-            const idealContentH = availW * invSum;
-            const scale = (idealContentH + totalGapH > availH)
-              ? (availH - totalGapH) / Math.max(1, idealContentH)
-              : 1.0;
-            const usedH = idealContentH * scale + totalGapH;
-            const usedW = availW * scale;
-            const fillRatio = (usedW * usedH) / (availW * availH);
-            if (fillRatio > bestScore) {
-              bestScore = fillRatio;
+            const metrics = computeAutoFitRowsMetrics(rows);
+            if (metrics.fillRatio > bestScore) {
+              bestScore = metrics.fillRatio;
               bestRows = rows;
             }
           }
@@ -4776,38 +5049,23 @@
           return result;
         }
 
-        const rowRatios = chosenRows.map(row =>
-          row.reduce((acc, p) => acc + clamp(safeNum(p.aspectRatio, 1.33), 0.35, 3.2), 0)
-        );
-        const invSum = rowRatios.reduce((acc, rr) => acc + 1 / rr, 0);
-        const totalGapH = gap * (rCount - 1);
-        const usableH = Math.max(20, availH - totalGapH);
-
-        const maxRowGapW = Math.max(...chosenRows.map(r => gap * (r.length - 1)));
-        const baseRefW = Math.max(20, availW - maxRowGapW);
-        const naturalTotalH = baseRefW * invSum;
-        const scale = naturalTotalH > usableH ? usableH / naturalTotalH : 1.0;
-
-        const targetRowW = baseRefW * scale;
-        const rowHeights = rowRatios.map(rr => Math.max(MIN_CARD_MM, targetRowW / rr));
-        const actualTotalH = rowHeights.reduce((a, b) => a + b, 0) + totalGapH;
+        const { finalized, actualTotalH } = computeAutoFitRowsMetrics(chosenRows);
         let curY = margin + Math.max(0, (availH - actualTotalH) / 2);
 
-        chosenRows.forEach((row, rIdx) => {
-          const rh = rowHeights[rIdx];
-          const rowGapW = gap * (row.length - 1);
-          const itemsW = row.map(p =>
-            Math.max(MIN_CARD_MM, rh * clamp(safeNum(p.aspectRatio, 1.33), 0.35, 3.2))
-          );
-          const totalRowW = itemsW.reduce((a, b) => a + b, 0) + rowGapW;
-          let curX = margin + Math.max(0, (availW - totalRowW) / 2);
-
-          row.forEach((photo, cIdx) => {
-            const iw = itemsW[cIdx];
-            result.push({ photo, baseX: curX, baseY: curY, baseW: iw, baseH: rh });
-            curX += iw + gap;
+        finalized.forEach(rowObj => {
+          let curX = margin + Math.max(0, (availW - rowObj.totalRowW) / 2);
+          rowObj.rowItems.forEach(it => {
+            const yOff = Math.max(0, (rowObj.rowOuterH - it.h) / 2);
+            result.push({
+              photo: it.photo,
+              baseX: clamp(curX, 0, Math.max(0, pageW - it.w)),
+              baseY: clamp(curY + yOff, 0, Math.max(0, pageH - it.h)),
+              baseW: Math.min(it.w, pageW),
+              baseH: Math.min(it.h, pageH)
+            });
+            curX += it.w + gap;
           });
-          curY += rh + gap;
+          curY += rowObj.rowOuterH + gap;
         });
 
         return result;
@@ -5701,6 +5959,7 @@
               }
 
               const { cardStyle, innerStyle } = getCardFrameInlineStyle(design, pxPerMm);
+              const useContain = !it.freeAspect && ((lp.pageCfg && lp.pageCfg.layoutMode) || 'auto-fit') !== 'equal-grid';
               const cardEl = document.createElement('div');
               cardEl.className = 'photo-card' + (selected ? ' selected' : '') + (isSyncedPeer ? ' synced-peer' : '');
               cardEl.dataset.photoId = p.id;
@@ -5714,8 +5973,8 @@
               `;
 
               cardEl.innerHTML = `
-                <div class="photo-frame-inner" style="${innerStyle}">
-                  <img class="photo-img" src="${p.croppedSrc}" alt="" draggable="false" />
+                <div class="photo-frame-inner" style="${innerStyle}${useContain ? ' background:transparent;' : ''}">
+                  <img class="photo-img" src="${p.croppedSrc}" alt="" draggable="false" style="object-fit:${useContain ? 'contain' : 'cover'};" />
                 </div>
                 ${p.syncGroupId ? `<div class="card-sync-badge" title="${p.syncAxis === 'vertical' ? '너비·수직 동기화 연결됨' : '높이·수평 동기화 연결됨'}">🔗 ${p.syncAxis === 'vertical' ? '너비·수직' : '높이·수평'}</div>` : ''}
                 <div class="card-quick-bar">
@@ -5870,6 +6129,18 @@
                 contentEl.addEventListener('input', () => {
                   t.html = contentEl.innerHTML;
                   markDirty();
+                });
+                contentEl.addEventListener('paste', (e) => {
+                  // 외부 HTML 서식(글자 크기/배경색 등) 오염 방지를 위해 순수 텍스트로 깔끔하게 붙여넣기
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const plain = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
+                  if (plain) {
+                    pushHistory();
+                    document.execCommand('insertText', false, plain);
+                    t.html = contentEl.innerHTML;
+                    markDirty();
+                  }
                 });
                 contentEl.addEventListener('keyup', () => {
                   saveCurrentTextSelection();
@@ -7750,9 +8021,10 @@
         ctx.clip();
 
         const padPx = safeNum(t.paddingMm, 3) * pxPerMm;
-        const fontPx = (safeNum(t.fontSizePt, 14) * 0.352778) * pxPerMm;
-        const lineH = fontPx * safeNum(t.lineHeight, 1.45);
-        const fontFam = t.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif";
+        const basePt = safeNum(t.fontSizePt, 14);
+        const baseFontPx = (basePt * 0.352778) * pxPerMm;
+        const lineHeightRatio = safeNum(t.lineHeight, 1.45);
+        const baseFontFam = t.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif";
         const baseColor = t.color || '#0f172a';
         const align = t.textAlign || 'left';
 
@@ -7787,6 +8059,12 @@
           if (tag === 'U') nextSt.underline = true;
           if (tag === 'S' || tag === 'STRIKE' || tag === 'DEL') nextSt.strike = true;
           if (tag === 'FONT' && node.getAttribute('color')) nextSt.color = node.getAttribute('color');
+          if (tag === 'FONT' && node.getAttribute('face')) nextSt.fontFamily = node.getAttribute('face');
+
+          if (node.hasAttribute && node.hasAttribute('data-pt')) {
+            const dpt = safeNum(node.getAttribute('data-pt'), 0);
+            if (dpt >= 6) nextSt.fontSizePt = dpt;
+          }
 
           const styleAttr = node.style;
           if (styleAttr) {
@@ -7795,6 +8073,17 @@
             if ((styleAttr.textDecoration || '').includes('underline')) nextSt.underline = true;
             if ((styleAttr.textDecoration || '').includes('line-through')) nextSt.strike = true;
             if (styleAttr.color) nextSt.color = styleAttr.color;
+            if (styleAttr.fontFamily) nextSt.fontFamily = styleAttr.fontFamily;
+            if (styleAttr.fontSize && !(node.hasAttribute && node.hasAttribute('data-pt'))) {
+              const fs = styleAttr.fontSize.trim();
+              if (fs.endsWith('em')) {
+                const emVal = safeNum(fs, 1);
+                if (emVal > 0) nextSt.fontSizePt = st.fontSizePt * emVal;
+              } else if (fs.endsWith('pt')) {
+                const ptVal = safeNum(fs, basePt);
+                if (ptVal >= 6) nextSt.fontSizePt = ptVal;
+              }
+            }
             if (styleAttr.backgroundColor && styleAttr.backgroundColor !== 'transparent' && styleAttr.backgroundColor !== 'rgba(0, 0, 0, 0)') {
               nextSt.bg = styleAttr.backgroundColor;
             }
@@ -7816,20 +8105,41 @@
           if (isBlock) pushPara('');
         }
 
-        walk(container, { bold: false, italic: false, underline: false, strike: false, color: baseColor, bg: null });
+        walk(container, {
+          bold: false,
+          italic: false,
+          underline: false,
+          strike: false,
+          color: baseColor,
+          bg: null,
+          fontSizePt: basePt,
+          fontFamily: baseFontFam
+        });
         if (currentRuns.length || !paragraphs.length) pushPara('');
 
         const maxLineW = Math.max(10, bw - padPx * 2);
+        const getRunFontPx = (r) => (safeNum(r.fontSizePt, basePt) * 0.352778) * pxPerMm;
         const setFont = (r) => {
-          ctx.font = `${r.italic ? 'italic ' : ''}${r.bold ? '700 ' : '400 '}${fontPx.toFixed(1)}px ${fontFam}`;
+          const fpx = getRunFontPx(r);
+          ctx.font = `${r.italic ? 'italic ' : ''}${r.bold ? '700 ' : '400 '}${fpx.toFixed(1)}px ${r.fontFamily || baseFontFam}`;
         };
 
-        let curY = by + padPx + fontPx * 0.85;
+        let curTopY = by + padPx;
         ctx.textBaseline = 'alphabetic';
 
         paragraphs.forEach(para => {
           const allRuns = para.prefix
-            ? [{ text: para.prefix, bold: false, italic: false, underline: false, strike: false, color: baseColor, bg: null }, ...para.runs]
+            ? [{
+                text: para.prefix,
+                bold: false,
+                italic: false,
+                underline: false,
+                strike: false,
+                color: baseColor,
+                bg: null,
+                fontSizePt: basePt,
+                fontFamily: baseFontFam
+              }, ...para.runs]
             : para.runs;
 
           // 문자 단위 래핑 (한글/영문 모두 자연스럽게 줄바꿈)
@@ -7846,7 +8156,17 @@
               }
               const line = lines[lines.length - 1];
               const last = line[line.length - 1];
-              if (last && last.bold === r.bold && last.italic === r.italic && last.underline === r.underline && last.strike === r.strike && last.color === r.color && last.bg === r.bg) {
+              if (
+                last &&
+                last.bold === r.bold &&
+                last.italic === r.italic &&
+                last.underline === r.underline &&
+                last.strike === r.strike &&
+                last.color === r.color &&
+                last.bg === r.bg &&
+                last.fontSizePt === r.fontSizePt &&
+                last.fontFamily === r.fontFamily
+              ) {
                 last.text += ch;
                 last.width += cw;
               } else {
@@ -7856,40 +8176,68 @@
             }
           });
 
-          lines.forEach(line => {
+          lines.forEach((line, lineIdx) => {
+            const maxFpx = line.length ? Math.max(...line.map(getRunFontPx)) : baseFontPx;
+            const lineH = maxFpx * lineHeightRatio;
+            const baselineY = curTopY + maxFpx * 0.85;
+
             const totalW = line.reduce((acc, seg) => acc + seg.width, 0);
             let drawX = bx + padPx;
             if (align === 'center') drawX = bx + padPx + Math.max(0, (maxLineW - totalW) / 2);
             else if (align === 'right') drawX = bx + padPx + Math.max(0, maxLineW - totalW);
 
-            line.forEach(seg => {
-              setFont(seg);
-              if (seg.bg) {
-                ctx.fillStyle = seg.bg;
-                ctx.fillRect(drawX, curY - fontPx * 0.84, seg.width, fontPx * 1.08);
+            // 양쪽 맞춤(justify): 마지막 줄이 아니고 공백이 있는 경우 단어 간격 확장
+            let extraSpacePerGap = 0;
+            if (align === 'justify' && lineIdx < lines.length - 1 && totalW < maxLineW) {
+              const spaceCount = line.reduce((acc, seg) => acc + (seg.text.match(/ /g) || []).length, 0);
+              if (spaceCount > 0) {
+                extraSpacePerGap = (maxLineW - totalW) / spaceCount;
               }
-              ctx.fillStyle = seg.color || baseColor;
-              ctx.fillText(seg.text, drawX, curY);
+            }
 
-              if (seg.underline) {
-                ctx.strokeStyle = seg.color || baseColor;
-                ctx.lineWidth = Math.max(1, fontPx * 0.06);
-                ctx.beginPath();
-                ctx.moveTo(drawX, curY + fontPx * 0.12);
-                ctx.lineTo(drawX + seg.width, curY + fontPx * 0.12);
-                ctx.stroke();
-              }
-              if (seg.strike) {
-                ctx.strokeStyle = seg.color || baseColor;
-                ctx.lineWidth = Math.max(1, fontPx * 0.06);
-                ctx.beginPath();
-                ctx.moveTo(drawX, curY - fontPx * 0.28);
-                ctx.lineTo(drawX + seg.width, curY - fontPx * 0.28);
-                ctx.stroke();
-              }
-              drawX += seg.width;
+            line.forEach(seg => {
+              const segFpx = getRunFontPx(seg);
+              setFont(seg);
+              const pieces = extraSpacePerGap > 0 ? seg.text.split(' ') : [seg.text];
+              pieces.forEach((piece, pIdx) => {
+                const pw = ctx.measureText(piece).width;
+                if (seg.bg && pw > 0) {
+                  ctx.fillStyle = seg.bg;
+                  ctx.fillRect(drawX, baselineY - segFpx * 0.84, pw, segFpx * 1.08);
+                }
+                if (piece) {
+                  ctx.fillStyle = seg.color || baseColor;
+                  ctx.fillText(piece, drawX, baselineY);
+
+                  if (seg.underline) {
+                    ctx.strokeStyle = seg.color || baseColor;
+                    ctx.lineWidth = Math.max(1, segFpx * 0.06);
+                    ctx.beginPath();
+                    ctx.moveTo(drawX, baselineY + segFpx * 0.12);
+                    ctx.lineTo(drawX + pw, baselineY + segFpx * 0.12);
+                    ctx.stroke();
+                  }
+                  if (seg.strike) {
+                    ctx.strokeStyle = seg.color || baseColor;
+                    ctx.lineWidth = Math.max(1, segFpx * 0.06);
+                    ctx.beginPath();
+                    ctx.moveTo(drawX, baselineY - segFpx * 0.28);
+                    ctx.lineTo(drawX + pw, baselineY - segFpx * 0.28);
+                    ctx.stroke();
+                  }
+                }
+                drawX += pw;
+                if (pIdx < pieces.length - 1) {
+                  const spW = ctx.measureText(' ').width + extraSpacePerGap;
+                  if (seg.bg) {
+                    ctx.fillStyle = seg.bg;
+                    ctx.fillRect(drawX, baselineY - segFpx * 0.84, spW, segFpx * 1.08);
+                  }
+                  drawX += spW;
+                }
+              });
             });
-            curY += lineH;
+            curTopY += lineH;
           });
         });
 
@@ -8004,23 +8352,33 @@
 
             const img = imgMap.get(p.croppedSrc);
             if (img) {
+              const useContain = !it.freeAspect && ((lp.pageCfg && lp.pageCfg.layoutMode) || 'auto-fit') !== 'equal-grid';
               ctx.save();
               drawRoundedRectPath(ctx, ix, iy, iw, ih, innerRad);
               ctx.clip();
 
-              // object-fit: cover 방식 중앙 크롭 그리기
               const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
               const boxRatio = iw / Math.max(1, ih);
               let drawW = iw;
               let drawH = ih;
               let offsetX = ix;
               let offsetY = iy;
-              if (imgRatio > boxRatio) {
-                drawW = ih * imgRatio;
-                offsetX = ix - (drawW - iw) / 2;
+              if (useContain) {
+                if (imgRatio > boxRatio) {
+                  drawH = iw / imgRatio;
+                  offsetY = iy + (ih - drawH) / 2;
+                } else {
+                  drawW = ih * imgRatio;
+                  offsetX = ix + (iw - drawW) / 2;
+                }
               } else {
-                drawH = iw / imgRatio;
-                offsetY = iy - (drawH - ih) / 2;
+                if (imgRatio > boxRatio) {
+                  drawW = ih * imgRatio;
+                  offsetX = ix - (drawW - iw) / 2;
+                } else {
+                  drawH = iw / imgRatio;
+                  offsetY = iy - (drawH - ih) / 2;
+                }
               }
               ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
               ctx.restore();
@@ -8129,6 +8487,7 @@
               const p = it.photo;
               const design = { ...state.defaultDesign, ...(p.design || {}) };
               const { cardStyle, innerStyle } = getCardFrameInlineStyle(design, 3.7795);
+              const useContain = !it.freeAspect && ((lp.pageCfg && lp.pageCfg.layoutMode) || 'auto-fit') !== 'equal-grid';
 
               const cardDiv = document.createElement('div');
               cardDiv.className = 'print-card';
@@ -8142,7 +8501,7 @@
               `;
               cardDiv.innerHTML = `
                 <div class="print-card-inner" style="${innerStyle}">
-                  <img src="${p.croppedSrc}" alt="" />
+                  <img src="${p.croppedSrc}" alt="" style="object-fit:${useContain ? 'contain' : 'cover'};" />
                 </div>
               `;
               slotDiv.appendChild(cardDiv);
@@ -8572,54 +8931,61 @@
           });
         });
 
+        dom.txtFontFamily.addEventListener('mousedown', saveCurrentTextSelection);
         dom.txtFontFamily.addEventListener('change', () => {
-          const txt = state.texts.find(t => t.id === state.selectedTextId);
-          if (!txt) return;
-          pushHistory();
-          txt.fontFamily = dom.txtFontFamily.value;
-          renderPreview();
+          applyTextFontFamily(dom.txtFontFamily.value);
         });
 
+        dom.txtFontSize.addEventListener('mousedown', saveCurrentTextSelection);
         dom.txtFontSize.addEventListener('change', () => {
-          const txt = state.texts.find(t => t.id === state.selectedTextId);
-          if (!txt) return;
-          pushHistory();
-          txt.fontSizePt = clamp(safeNum(dom.txtFontSize.value, 14), 6, 96);
-          renderPreview();
+          applyTextFontSize(dom.txtFontSize.value);
         });
 
         const STEP_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 44, 54, 64];
-        dom.txtSizeDec.addEventListener('mousedown', e => e.preventDefault());
+        dom.txtSizeDec.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          saveCurrentTextSelection();
+        });
         dom.txtSizeDec.addEventListener('click', () => {
           const txt = state.texts.find(t => t.id === state.selectedTextId);
           if (!txt) return;
-          const cur = safeNum(txt.fontSizePt, 14);
+          const cur = safeNum(dom.txtFontSize.value, safeNum(txt.fontSizePt, 14));
           const prev = [...STEP_SIZES].reverse().find(s => s < cur) || 8;
-          pushHistory();
-          txt.fontSizePt = prev;
-          renderPreview();
+          applyTextFontSize(prev);
         });
-        dom.txtSizeInc.addEventListener('mousedown', e => e.preventDefault());
+        dom.txtSizeInc.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          saveCurrentTextSelection();
+        });
         dom.txtSizeInc.addEventListener('click', () => {
           const txt = state.texts.find(t => t.id === state.selectedTextId);
           if (!txt) return;
-          const cur = safeNum(txt.fontSizePt, 14);
+          const cur = safeNum(dom.txtFontSize.value, safeNum(txt.fontSizePt, 14));
           const next = STEP_SIZES.find(s => s > cur) || 64;
-          pushHistory();
-          txt.fontSizePt = next;
-          renderPreview();
+          applyTextFontSize(next);
         });
 
         dom.txtColor.addEventListener('mousedown', saveCurrentTextSelection);
         dom.txtColor.addEventListener('input', () => {
           const txt = state.texts.find(t => t.id === state.selectedTextId);
           if (!txt) return;
-          if (state.editingTextId === txt.id && savedTextRange && !savedTextRange.collapsed) {
+          if (hasActiveNonCollapsedTextRange(txt.id)) {
             execTextFormatCommand('foreColor', dom.txtColor.value);
           } else {
             txt.color = dom.txtColor.value;
-            markDirty();
-            renderPreview();
+            txt.html = sanitizeTextHtml(txt.html, { stripColor: true });
+            if (state.editingTextId === txt.id) {
+              const meta = renderedTextMetaMap.get(txt.id);
+              const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+              if (contentEl) {
+                contentEl.style.color = txt.color;
+                contentEl.innerHTML = txt.html;
+              }
+              markDirty();
+            } else {
+              markDirty();
+              renderPreview();
+            }
           }
         });
 
@@ -8628,6 +8994,12 @@
           execTextFormatCommand('hiliteColor', dom.txtHilite.value);
         });
 
+        dom.txtClearFmt.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          saveCurrentTextSelection();
+        });
+        dom.txtClearFmt.addEventListener('click', clearTextFormatting);
+
         document.querySelectorAll('[data-txt-align]').forEach(btn => {
           btn.addEventListener('mousedown', e => e.preventDefault());
           btn.addEventListener('click', () => {
@@ -8635,7 +9007,21 @@
             if (!txt) return;
             pushHistory();
             txt.textAlign = btn.dataset.txtAlign;
-            renderPreview();
+            txt.html = sanitizeTextHtml(txt.html, { stripAlign: true });
+            if (state.editingTextId === txt.id) {
+              const meta = renderedTextMetaMap.get(txt.id);
+              const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+              if (contentEl) {
+                contentEl.style.textAlign = txt.textAlign;
+                contentEl.innerHTML = txt.html;
+              }
+              document.querySelectorAll('[data-txt-align]').forEach(b => {
+                b.classList.toggle('active', b.dataset.txtAlign === txt.textAlign);
+              });
+              markDirty();
+            } else {
+              renderPreview();
+            }
           });
         });
 
@@ -8644,7 +9030,14 @@
           if (!txt) return;
           pushHistory();
           txt.lineHeight = clamp(safeNum(dom.txtLineHeight.value, 1.45), 0.9, 3.0);
-          renderPreview();
+          if (state.editingTextId === txt.id) {
+            const meta = renderedTextMetaMap.get(txt.id);
+            const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+            if (contentEl) contentEl.style.lineHeight = String(txt.lineHeight);
+            markDirty();
+          } else {
+            renderPreview();
+          }
         });
 
         dom.txtBoxBg.addEventListener('change', () => {
@@ -9137,8 +9530,9 @@
 
         // OS 클립보드 붙여넣기(이미지 파일) 및 내부 복사본 붙여넣기
         window.addEventListener('paste', (e) => {
-          const tag = document.activeElement ? document.activeElement.tagName : '';
-          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          const activeEl = document.activeElement;
+          const tag = activeEl ? activeEl.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || (activeEl && activeEl.isContentEditable)) return;
 
           const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
           const imageFiles = items
@@ -9226,6 +9620,14 @@
           if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedTextId) {
             e.preventDefault();
             deleteTextBoxById(state.selectedTextId);
+            return;
+          }
+
+          if (e.key === 'Enter' && state.selectedTextId && !state.editingTextId) {
+            e.preventDefault();
+            state.editingTextId = state.selectedTextId;
+            renderPreview();
+            requestAnimationFrame(() => focusTextBoxEditor(state.selectedTextId, false));
             return;
           }
 
