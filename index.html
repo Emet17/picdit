@@ -1312,6 +1312,73 @@
       display: flex;
     }
 
+    .insp-text-active {
+      width: 100%;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-bar.has-text-selection .insp-idle,
+    .inspector-bar.has-text-selection .insp-active {
+      display: none !important;
+    }
+
+    .inspector-bar.has-text-selection .insp-text-active {
+      display: flex;
+    }
+
+    .text-fmt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 25px;
+      min-width: 25px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-fmt-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .text-fmt-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .text-color-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0 5px;
+      height: 25px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .text-color-wrap input[type="color"] {
+      width: 18px;
+      height: 18px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
     .insp-group {
       display: inline-flex;
       align-items: center;
@@ -1707,6 +1774,93 @@
     .resize-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
     .resize-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
     .resize-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    .resize-handle.w { top: 50%; left: -6px; transform: translateY(-50%); cursor: ew-resize; }
+    .resize-handle.e { top: 50%; right: -6px; transform: translateY(-50%); cursor: ew-resize; }
+
+    /* 텍스트 상자 카드 (워드 스타일 인라인 편집 지원) */
+    .text-card {
+      position: absolute;
+      box-sizing: border-box;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      outline: 1px dashed transparent;
+    }
+
+    .text-card:hover {
+      outline: 1.5px dashed rgba(37, 99, 235, 0.55);
+      outline-offset: 1px;
+    }
+
+    .text-card.selected {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+    }
+
+    .text-card.editing {
+      outline: 2px solid #059669;
+      outline-offset: 1px;
+      cursor: text;
+      user-select: text;
+    }
+
+    .text-card.selected .resize-handle {
+      display: block;
+    }
+
+    .text-card.editing .resize-handle {
+      display: none;
+    }
+
+    .text-card-content {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .text-card.editing .text-card-content {
+      overflow-y: auto;
+      cursor: text;
+      user-select: text;
+    }
+
+    .text-card-content p,
+    .text-card-content div {
+      margin: 0;
+    }
+
+    .text-card-content ul,
+    .text-card-content ol {
+      margin: 0;
+      padding-left: 1.35em;
+    }
+
+    .text-card:hover .card-quick-bar,
+    .text-card.selected .card-quick-bar {
+      display: flex;
+    }
+
+    .text-card.editing .card-quick-bar,
+    .text-card.is-dragging .card-quick-bar {
+      display: none !important;
+    }
+
+    .text-card.selected .card-size-pill,
+    .text-card.is-dragging .card-size-pill {
+      display: block;
+    }
+
+    .text-card.editing .card-size-pill {
+      display: none !important;
+    }
+
+    .text-card.is-moving-cross {
+      opacity: 0.25 !important;
+    }
 
     /* 실시간 W x H mm 배지 */
     .card-size-pill {
@@ -1830,6 +1984,13 @@
       background: #64748b;
     }
 
+    .cut-dot-mark {
+      position: absolute;
+      border-radius: 50%;
+      background: #1e293b;
+      transform: translate(-50%, -50%);
+    }
+
     .cut-scissor-badge {
       position: absolute;
       width: 20px;
@@ -1927,7 +2088,7 @@
       padding: 8px 14px;
       background: #fef2f2;
       border-bottom: 1px solid #fecaca;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -1936,8 +2097,39 @@
       color: #991b1b;
     }
 
-    .splice-sub-bar.visible {
+    .splice-chips-list {
       display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .splice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .splice-chip button {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .splice-chip button:hover {
+      color: #7f1d1d;
     }
 
     .ratio-group {
@@ -2350,6 +2542,25 @@
         display: block;
       }
 
+      .print-text-card {
+        position: absolute;
+        box-sizing: border-box;
+        overflow: hidden;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .print-text-card p,
+      .print-text-card div {
+        margin: 0;
+      }
+
+      .print-text-card ul,
+      .print-text-card ol {
+        margin: 0;
+        padding-left: 1.35em;
+      }
+
       .print-cut-overlay {
         position: absolute;
         inset: 0;
@@ -2457,8 +2668,10 @@
               <div class="bulk-action-btns">
                 <button type="button" class="mini-btn primary" id="btn-bulk-up" title="선택 사진 한 번에 위로 이동">▲ 위로</button>
                 <button type="button" class="mini-btn primary" id="btn-bulk-down" title="선택 사진 한 번에 아래로 이동">▼ 아래로</button>
-                <button type="button" class="mini-btn primary" id="btn-bulk-sync-horiz" title="가로 나열 사진의 높이와 수평 위치(Y)를 동일하게 동기화">🔗 높이·수평</button>
-                <button type="button" class="mini-btn primary" id="btn-bulk-sync-vert" title="세로 배치 사진의 너비와 수직 위치(X)를 동일하게 동기화">🔗 너비·수직</button>
+                <button type="button" class="mini-btn primary" id="btn-bulk-sync-horiz" title="가로 나열 사진의 높이·수평 위치(Y)·일정 간격을 동기화">🔗 높이·수평</button>
+                <button type="button" class="mini-btn primary" id="btn-bulk-sync-vert" title="세로 배치 사진의 너비·수직 위치(X)·일정 간격을 동기화">🔗 너비·수직</button>
+                <button type="button" class="mini-btn" id="btn-bulk-dist-horiz" title="가로로 나열된 사진들의 간격을 일정하게 정렬">↔ 수평간격</button>
+                <button type="button" class="mini-btn" id="btn-bulk-dist-vert" title="세로로 나열된 사진들의 간격을 일정하게 정렬">↕ 수직간격</button>
                 <select class="row-page-select" id="bulk-move-page" title="이동할 페이지 선택"></select>
                 <button type="button" class="mini-btn primary" id="btn-bulk-move-page">일괄 이동</button>
                 <button type="button" class="mini-btn danger" id="btn-bulk-del">선택 삭제</button>
@@ -2519,9 +2732,20 @@
             <div class="section-group">
               <span class="section-label">중앙 절취선 (A5 전용)</span>
               <div class="segment cols-3">
-                <button type="button" class="seg-btn active" data-cut="dashed">중앙 점선</button>
-                <button type="button" class="seg-btn" data-cut="ticks">상·하 재단선</button>
-                <button type="button" class="seg-btn" data-cut="none">없음</button>
+                <button type="button" class="seg-btn active" data-cut="dashed">중앙 절취선</button>
+                <button type="button" class="seg-btn" data-cut="dot">끝점 1개</button>
+                <button type="button" class="seg-btn" data-cut="none">표시 안함</button>
+              </div>
+              <div class="slider-block" id="cut-dot-offset-wrap" style="display: none; margin-top: 4px;">
+                <span class="section-label" style="font-size: 11.5px;">끝에서 점 위치</span>
+                <div class="slider-row">
+                  <input type="range" id="range-cut-dot-mm" min="1" max="30" step="0.5" value="5" />
+                  <div class="num-inline">
+                    <input type="number" id="num-cut-dot-mm" min="1" max="30" step="0.5" value="5" />
+                    <span>mm</span>
+                  </div>
+                </div>
+                <p class="helper-text">절단선 시작 끝(상단 또는 좌측)에서 지정한 거리(mm)에 작은 점 1개만 표시합니다.</p>
               </div>
             </div>
           </div>
@@ -2774,40 +2998,131 @@
             자석 스냅 ON
           </button>
 
+          <button type="button" class="btn btn-sm btn-soft" id="btn-add-text" title="현재 페이지에 워드 스타일 텍스트 상자 추가">
+            T+ 텍스트 추가
+          </button>
+
           <button type="button" class="chip-toggle" id="btn-reset-all-pos" title="모든 사진의 수동 위치·크기 초기화">
             전체 수동배치 초기화
           </button>
         </div>
 
         <div class="tb-group">
-          <button type="button" class="project-pill" id="btn-project-status" title="현재 프로젝트 저장 및 관리 열기">
+          <button type="button" class="project-pill" id="btn-project-status" title="현재 프로젝트 저장·관리 열기">
             <span class="dirty-dot" id="project-dirty-dot"></span>
             <span class="project-pill-name" id="current-project-label">제목 없는 유인물</span>
           </button>
-          <button type="button" class="btn btn-sm btn-soft" id="btn-quick-save" title="현재 프로젝트 저장 (Ctrl+S)">
-            저장
-          </button>
-          <button type="button" class="btn btn-sm" id="btn-open-projects" title="저장된 프로젝트 목록 관리">
+          <button type="button" class="btn btn-sm" id="btn-quick-save" title="현재 프로젝트 저장 (Ctrl+S)">저장</button>
+          <button type="button" class="btn btn-sm" id="btn-open-projects">
             프로젝트 관리 <span class="proj-count-badge" id="saved-project-count">0</span>
           </button>
           <div class="summary-pill">
             <span class="summary-dot"></span>
-            <span id="summary-text">A4 가로 · 1p (A4 1장)</span>
+            <span id="summary-text">A4 유인물 · 1p (A4 1장 출력)</span>
           </div>
-          <button type="button" class="btn btn-sm" id="btn-export-png" title="200 DPI 고화질 PNG 저장">
-            고화질 PNG 저장
-          </button>
-          <button type="button" class="btn-print-main" id="btn-print-a4">
-            A4 인쇄 / PDF
-          </button>
+          <button type="button" class="btn btn-sm" id="btn-export-png" title="200 DPI 고화질 A4 PNG 이미지로 저장">고화질 PNG</button>
+          <button type="button" class="btn-print-main" id="btn-print-a4">🖨 A4 인쇄 / PDF</button>
         </div>
       </div>
 
-      <!-- 선택 사진 컨텍스트 인스펙터 바 -->
+      <!-- 선택 사진 / 텍스트 컨텍스트 인스펙터 바 -->
       <div class="inspector-bar" id="inspector-bar">
         <div class="insp-idle" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span>사진을 클릭해 드래그 이동(다른 페이지로 끌어 이동 가능)·모서리 크기 조절(자석 스냅 지원), 더블클릭으로 자르기 · Ctrl+C/V 복사·붙여넣기</span>
+          <span>사진을 클릭해 이동·크기 조절, 더블클릭 자르기 · 상단 <strong>[T+ 텍스트 추가]</strong>로 워드처럼 글자 서식 편집 가능 · Ctrl+C/V 복사·붙여넣기</span>
           <button type="button" class="insp-btn primary" id="insp-idle-paste" style="display:none;">붙여넣기 (Ctrl+V)</button>
+        </div>
+
+        <!-- 워드 스타일 텍스트 편집 툴바 (텍스트 상자 선택/편집 시 표시) -->
+        <div class="insp-text-active" id="insp-text-active">
+          <div class="insp-group">
+            <select class="insp-select" id="txt-font-family" title="글꼴 선택" style="max-width:112px;">
+              <option value="'Pretendard', 'Malgun Gothic', sans-serif">맑은 고딕</option>
+              <option value="'Batang', 'Noto Serif KR', Georgia, serif">바탕체 (명조)</option>
+              <option value="'Gungsuh', '궁서', serif">궁서체</option>
+              <option value="'Dotum', '돋움', sans-serif">돋움체</option>
+              <option value="'Gulim', '굴림', sans-serif">굴림체</option>
+              <option value="'Consolas', 'Courier New', monospace">고정폭 (코드)</option>
+            </select>
+            <button type="button" class="text-fmt-btn" id="txt-size-dec" title="글자 작게">−</button>
+            <select class="insp-select" id="txt-font-size" title="글자 크기 (pt)" style="width:62px;">
+              <option value="8">8pt</option>
+              <option value="9">9pt</option>
+              <option value="10">10pt</option>
+              <option value="11">11pt</option>
+              <option value="12">12pt</option>
+              <option value="14" selected>14pt</option>
+              <option value="16">16pt</option>
+              <option value="18">18pt</option>
+              <option value="20">20pt</option>
+              <option value="24">24pt</option>
+              <option value="28">28pt</option>
+              <option value="32">32pt</option>
+              <option value="36">36pt</option>
+              <option value="44">44pt</option>
+              <option value="54">54pt</option>
+              <option value="64">64pt</option>
+            </select>
+            <button type="button" class="text-fmt-btn" id="txt-size-inc" title="글자 크게">+</button>
+          </div>
+
+          <div class="insp-group">
+            <button type="button" class="text-fmt-btn" id="txt-bold" data-cmd="bold" title="굵게 (Ctrl+B)"><b>B</b></button>
+            <button type="button" class="text-fmt-btn" id="txt-italic" data-cmd="italic" title="기울임 (Ctrl+I)"><i>I</i></button>
+            <button type="button" class="text-fmt-btn" id="txt-underline" data-cmd="underline" title="밑줄 (Ctrl+U)"><u>U</u></button>
+            <button type="button" class="text-fmt-btn" id="txt-strike" data-cmd="strikeThrough" title="취소선"><s>S</s></button>
+          </div>
+
+          <div class="insp-group">
+            <label class="text-color-wrap" title="글자 색상">
+              <span>A</span>
+              <input type="color" id="txt-color" value="#0f172a" />
+            </label>
+            <label class="text-color-wrap" title="글자 형광펜 (강조 배경색)">
+              <span>🖍</span>
+              <input type="color" id="txt-hilite" value="#fef08a" />
+            </label>
+          </div>
+
+          <div class="insp-group">
+            <button type="button" class="text-fmt-btn" data-txt-align="left" title="왼쪽 정렬">좌</button>
+            <button type="button" class="text-fmt-btn" data-txt-align="center" title="가운데 정렬">중</button>
+            <button type="button" class="text-fmt-btn" data-txt-align="right" title="오른쪽 정렬">우</button>
+            <button type="button" class="text-fmt-btn" data-txt-align="justify" title="양쪽 맞춤">양쪽</button>
+            <button type="button" class="text-fmt-btn" id="txt-list-ul" data-cmd="insertUnorderedList" title="글머리 기호 목록">• 목록</button>
+            <button type="button" class="text-fmt-btn" id="txt-list-ol" data-cmd="insertOrderedList" title="번호 매기기 목록">1. 목록</button>
+            <select class="insp-select" id="txt-line-height" title="줄 간격" style="width:66px;">
+              <option value="1.0">줄 1.0</option>
+              <option value="1.2">줄 1.2</option>
+              <option value="1.45" selected>줄 1.45</option>
+              <option value="1.7">줄 1.7</option>
+              <option value="2.0">줄 2.0</option>
+            </select>
+          </div>
+
+          <div class="insp-group">
+            <select class="insp-select" id="txt-box-bg" title="텍스트 상자 배경색" style="width:76px;">
+              <option value="transparent">배경 투명</option>
+              <option value="#ffffff">배경 흰색</option>
+              <option value="#fef9c3">배경 노랑</option>
+              <option value="#eff6ff">배경 하늘</option>
+              <option value="#f1f5f9">배경 회색</option>
+              <option value="#0f172a">배경 검정</option>
+            </select>
+            <select class="insp-select" id="txt-box-border" title="텍스트 상자 테두리" style="width:78px;">
+              <option value="none">테두리 없음</option>
+              <option value="solid">실선 테두리</option>
+              <option value="dashed">점선 테두리</option>
+            </select>
+          </div>
+
+          <div class="insp-group">
+            <button type="button" class="insp-btn" id="txt-z-front">맨앞</button>
+            <button type="button" class="insp-btn" id="txt-z-back">맨뒤</button>
+            <select class="insp-select" id="txt-page-select" style="display:none;" title="다른 페이지로 이동"></select>
+            <button type="button" class="insp-btn primary" id="txt-edit-toggle">편집</button>
+            <button type="button" class="insp-btn" id="txt-dup">복제</button>
+            <button type="button" class="insp-btn" id="txt-del" style="color:var(--danger);">삭제</button>
+          </div>
         </div>
 
         <div class="insp-active">
@@ -2842,8 +3157,15 @@
           <div class="insp-group">
             <button type="button" class="insp-btn" id="insp-copy" title="선택 사진 복사 (Ctrl+C)">복사</button>
             <button type="button" class="insp-btn" id="insp-paste" title="복사한 사진 붙여넣기 (Ctrl+V)" style="display:none;">붙여넣기</button>
-            <button type="button" class="insp-btn primary" id="insp-sync-horiz" title="가로 배치 사진의 높이(H)와 수평 위치(Y)를 동일하게 동기화" style="display:none;">🔗 높이·수평 동기화</button>
-            <button type="button" class="insp-btn primary" id="insp-sync-vert" title="세로 배치 사진의 너비(W)와 수직 위치(X)를 동일하게 동기화" style="display:none;">🔗 너비·수직 동기화</button>
+            <button type="button" class="insp-btn primary" id="insp-sync-horiz" title="가로 배치 사진의 높이(H)·수평 위치(Y)·일정 간격을 동기화" style="display:none;">🔗 높이·수평 동기화</button>
+            <button type="button" class="insp-btn primary" id="insp-sync-vert" title="세로 배치 사진의 너비(W)·수직 위치(X)·일정 간격을 동기화" style="display:none;">🔗 너비·수직 동기화</button>
+            <button type="button" class="insp-btn" id="insp-dist-horiz" title="수평으로 나열된 선택 사진들의 간격을 일정하게 정렬" style="display:none;">↔ 수평간격</button>
+            <button type="button" class="insp-btn" id="insp-dist-vert" title="수직으로 나열된 선택 사진들의 간격을 일정하게 정렬" style="display:none;">↕ 수직간격</button>
+            <div class="insp-field" id="insp-sync-gap-wrap" style="display:none;" title="동기화 그룹 사진 간 유지 간격(mm)">
+              <label for="insp-sync-gap">간격</label>
+              <input type="number" id="insp-sync-gap" step="0.5" min="0" max="50" style="width:36px;" />
+              <span>mm</span>
+            </div>
             <button type="button" class="insp-btn" id="insp-unsync" title="동기화 구속 해제" style="display:none;">동기화 해제</button>
           </div>
 
@@ -2883,18 +3205,6 @@
       </div>
 
       <div class="crop-mode-bar">
-        <div class="ratio-group" id="crop-mode-group">
-          <button type="button" class="ratio-btn active" data-crop-mode="crop">일반 자르기</button>
-          <button type="button" class="ratio-btn" data-crop-mode="splice">중간 도려내기 (이어붙이기)</button>
-        </div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-sm" id="btn-crop-rot-l">↺ 90° 회전</button>
-          <button type="button" class="btn btn-sm" id="btn-crop-rot-r">↻ 90° 회전</button>
-          <button type="button" class="btn btn-sm" id="btn-crop-reset">원본 복원</button>
-        </div>
-      </div>
-
-      <div class="crop-controls-bar" id="crop-normal-bar">
         <div class="ratio-group" id="crop-ratio-group">
           <button type="button" class="ratio-btn active" data-ratio="free">자유</button>
           <button type="button" class="ratio-btn" data-ratio="1">1:1</button>
@@ -2910,13 +3220,18 @@
             <option value="52">여백 감도: 넓게</option>
           </select>
           <button type="button" class="btn btn-sm btn-soft" id="btn-crop-auto-trim" title="상하좌우 단색·투명 여백 자동 감지 및 자르기">✂ 여백 자동 자르기</button>
+          <button type="button" class="btn btn-sm" id="btn-crop-rot-l">↺ 90°</button>
+          <button type="button" class="btn btn-sm" id="btn-crop-rot-r">↻ 90°</button>
+          <button type="button" class="btn btn-sm" id="btn-crop-reset">원본 복원</button>
         </div>
       </div>
 
       <div class="splice-sub-bar" id="crop-splice-bar">
-        <div class="ratio-group" id="splice-axis-group">
-          <button type="button" class="ratio-btn active" data-splice-axis="horizontal">상·하 이어붙이기 (가로띠 제거)</button>
-          <button type="button" class="ratio-btn" data-splice-axis="vertical">좌·우 이어붙이기 (세로띠 제거)</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-weight:800;">중간 도려내기 (테두리 자르기와 동시 적용 · 다중 추가 가능):</span>
+          <button type="button" class="btn btn-sm" id="btn-splice-add-h" style="border-color:#fca5a5; color:#b91c1c;">+ 가로띠 제거 (상·하 이어붙임)</button>
+          <button type="button" class="btn btn-sm" id="btn-splice-add-v" style="border-color:#fca5a5; color:#b91c1c;">+ 세로띠 제거 (좌·우 이어붙임)</button>
+          <button type="button" class="btn btn-sm" id="btn-splice-clear" style="display:none;">도려내기 모두 지우기</button>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="font-weight:700;">이음새:</span>
@@ -2925,6 +3240,7 @@
             <option value="dashed">절취 점선 표시</option>
           </select>
         </div>
+        <div class="splice-chips-list" id="splice-chips-list" style="display:none;"></div>
       </div>
 
       <div class="crop-stage" id="crop-stage">
@@ -2932,7 +3248,7 @@
       </div>
 
       <div class="modal-foot">
-        <span class="helper-text">핸들로 영역 조절 · 내부 드래그 이동 · <span class="kbd">Enter</span> 적용 / <span class="kbd">Esc</span> 취소</span>
+        <span class="helper-text">파란 핸들: 테두리 자르기 · 빨간 띠: 중간 도려내기(다중 추가 가능) · <span class="kbd">Enter</span> 적용 / <span class="kbd">Esc</span> 취소</span>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn" id="btn-crop-cancel">취소</button>
           <button type="button" class="btn btn-primary" id="btn-crop-apply">적용</button>
@@ -2966,14 +3282,22 @@
 
       <div class="project-save-panel">
         <div class="project-save-row">
-          <input type="text" id="project-name-input" class="project-input" placeholder="프로젝트 이름을 입력하세요 (예: 12월 안내 유인물 A5)" maxlength="60" />
-          <button type="button" class="btn btn-soft" id="btn-project-overwrite" style="display:none;">현재 프로젝트 덮어쓰기</button>
-          <button type="button" class="btn btn-primary" id="btn-project-save-new">새 프로젝트로 저장</button>
+          <input type="text" id="project-new-name-input" class="project-input" placeholder="새 프로젝트 이름을 입력하세요 (예: 12월 안내 유인물 A5)" maxlength="60" />
+          <button type="button" class="btn btn-primary" id="btn-project-create-new">+ 새 프로젝트 생성</button>
+        </div>
+
+        <div class="project-save-row" id="project-current-strip" style="display:none; padding-top:8px; border-top:1px dashed var(--border-strong); justify-content:space-between;">
+          <span class="helper-text" style="font-size:12px; color:var(--text);">
+            현재 작업 중: <strong id="project-current-strip-name">제목 없는 유인물</strong>
+          </span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-soft" id="btn-project-overwrite">현재 프로젝트 저장</button>
+            <button type="button" class="btn btn-sm" id="btn-project-save-as">현재 내용을 복사본으로 저장</button>
+          </div>
         </div>
 
         <div class="project-sub-bar">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="btn-project-new-blank">+ 새 빈 프로젝트 시작</button>
             <button type="button" class="btn btn-sm" id="btn-project-export-json">파일로 백업 (.json)</button>
             <button type="button" class="btn btn-sm" id="btn-project-import-json">백업 파일 열기 (.json)</button>
             <input type="file" id="project-json-input" accept=".json,application/json" hidden />
@@ -3026,16 +3350,20 @@
 
       const state = {
         photos: [],
+        texts: [],
         pages: [createPage({ orientation: 'landscape' })],
         selectedPhotoId: null,
         selectedPhotoIds: [],
+        selectedTextId: null,
+        editingTextId: null,
         lastClickedPhotoId: null,
         nextZIndex: 10,
 
         paperSize: 'A4',           // 'A4' | 'A5'
         orientation: 'landscape',  // 기본/A5 공용 방향
         a5Mode: 'pair-dup',        // 'pair-dup' | 'pair-single' | 'pair-dup-flip'
-        cutLine: 'dashed',         // 'dashed' | 'ticks' | 'none'
+        cutLine: 'dashed',         // 'dashed' | 'dot' | 'none'
+        cutDotOffsetMm: 5,         // 끝점 1개 표시 시 끝에서 떨어진 거리(mm)
 
         activeLayoutTarget: 'all', // 'all' | pageIndex
         defaultPageCfg: {
@@ -3063,10 +3391,12 @@
 
       const historyStack = { past: [], future: [], limit: 40 };
       const renderedMetaMap = new Map();
+      const renderedTextMetaMap = new Map();
       let confirmCallback = null;
       let activeManip = null;
       let listDragPhotoIds = [];
       let listDragPageIdx = null;
+      let savedTextRange = null;
 
       /* =======================================================================
          2. 안전한 DOM 참조 및 기본 유틸리티
@@ -3078,9 +3408,11 @@
         const ids = [
           'dynamic-print-page', 'tab-photo-count', 'photo-list-count', 'photo-list',
           'bulk-action-bar', 'bulk-sel-count', 'btn-bulk-select-all', 'btn-bulk-deselect',
-          'btn-bulk-up', 'btn-bulk-down', 'btn-bulk-sync-horiz', 'btn-bulk-sync-vert', 'bulk-move-page', 'btn-bulk-move-page', 'btn-bulk-del',
+          'btn-bulk-up', 'btn-bulk-down', 'btn-bulk-sync-horiz', 'btn-bulk-sync-vert',
+          'btn-bulk-dist-horiz', 'btn-bulk-dist-vert', 'bulk-move-page', 'btn-bulk-move-page', 'btn-bulk-del',
           'upload-dropzone', 'file-input', 'btn-load-samples', 'btn-clear-all', 'btn-add-page-photos',
           'paper-calc-info', 'a5-settings-panel', 'duplex-hint-box',
+          'cut-dot-offset-wrap', 'range-cut-dot-mm', 'num-cut-dot-mm',
           'layout-page-count-badge', 'layout-page-chips', 'layout-target-banner', 'layout-target-label',
           'btn-page-move-prev', 'btn-page-move-next', 'btn-apply-layout-all', 'btn-delete-active-page',
           'page-dist-summary', 'page-orient-note',
@@ -3090,26 +3422,35 @@
           'range-border-mm', 'num-border-mm', 'range-radius-px', 'num-radius-px',
           'range-shadow', 'num-shadow', 'frame-color-row', 'input-frame-color',
           'btn-zoom-out', 'zoom-readout', 'btn-zoom-in', 'btn-zoom-fit',
-          'btn-undo', 'btn-redo', 'btn-snap-toggle', 'btn-reset-all-pos',
+          'btn-undo', 'btn-redo', 'btn-snap-toggle', 'btn-add-text', 'btn-reset-all-pos',
           'btn-project-status', 'project-dirty-dot', 'current-project-label',
           'btn-quick-save', 'btn-open-projects', 'saved-project-count',
           'summary-text', 'btn-export-png', 'btn-print-a4',
-          'inspector-bar', 'insp-idle-paste', 'insp-x', 'insp-y', 'insp-w', 'insp-h',
+          'inspector-bar', 'insp-idle-paste', 'insp-text-active',
+          'txt-font-family', 'txt-size-dec', 'txt-font-size', 'txt-size-inc',
+          'txt-bold', 'txt-italic', 'txt-underline', 'txt-strike',
+          'txt-color', 'txt-hilite', 'txt-list-ul', 'txt-list-ol', 'txt-line-height',
+          'txt-box-bg', 'txt-box-border', 'txt-z-front', 'txt-z-back', 'txt-page-select',
+          'txt-edit-toggle', 'txt-dup', 'txt-del',
+          'insp-x', 'insp-y', 'insp-w', 'insp-h',
           'insp-scale', 'insp-scale-val', 'chk-aspect-lock',
-          'insp-copy', 'insp-paste', 'insp-sync-horiz', 'insp-sync-vert', 'insp-unsync',
+          'insp-copy', 'insp-paste', 'insp-sync-horiz', 'insp-sync-vert',
+          'insp-dist-horiz', 'insp-dist-vert', 'insp-sync-gap-wrap', 'insp-sync-gap', 'insp-unsync',
           'insp-z-front', 'insp-z-back', 'insp-page-select',
           'insp-design-btn', 'insp-crop', 'insp-reset-one',
           'preview-scroll', 'sheets-stack', 'print-root',
           'crop-backdrop', 'crop-px-badge', 'btn-crop-close',
-          'crop-mode-group', 'crop-normal-bar', 'crop-splice-bar',
-          'splice-axis-group', 'splice-seam-select', 'crop-ratio-group',
+          'crop-splice-bar', 'btn-splice-add-h', 'btn-splice-add-v', 'btn-splice-clear',
+          'splice-seam-select', 'splice-chips-list', 'crop-ratio-group',
           'crop-trim-tolerance', 'btn-crop-auto-trim',
           'btn-crop-rot-l', 'btn-crop-rot-r', 'btn-crop-reset', 'crop-stage', 'crop-canvas',
           'btn-crop-cancel', 'btn-crop-apply',
           'confirm-backdrop', 'confirm-title', 'confirm-message', 'btn-confirm-cancel', 'btn-confirm-ok',
           'project-backdrop', 'project-modal-badge', 'btn-project-close',
-          'project-name-input', 'btn-project-overwrite', 'btn-project-save-new',
-          'btn-project-new-blank', 'btn-project-export-json', 'project-json-input',
+          'project-new-name-input', 'btn-project-create-new',
+          'project-current-strip', 'project-current-strip-name',
+          'btn-project-overwrite', 'btn-project-save-as',
+          'btn-project-export-json', 'project-json-input',
           'btn-project-import-json', 'project-search-input', 'project-list-container',
           'toast-stack'
         ];
@@ -3169,12 +3510,14 @@
       function snapshotState() {
         return JSON.stringify({
           photos: state.photos,
+          texts: state.texts,
           pages: state.pages,
           nextZIndex: state.nextZIndex,
           paperSize: state.paperSize,
           orientation: state.orientation,
           a5Mode: state.a5Mode,
           cutLine: state.cutLine,
+          cutDotOffsetMm: state.cutDotOffsetMm,
           defaultPageCfg: state.defaultPageCfg,
           defaultDesign: state.defaultDesign
         });
@@ -3184,12 +3527,14 @@
         try {
           const snap = JSON.parse(raw);
           state.photos = Array.isArray(snap.photos) ? snap.photos : [];
+          state.texts = Array.isArray(snap.texts) ? snap.texts : [];
           state.pages = (Array.isArray(snap.pages) && snap.pages.length) ? snap.pages : [createPage()];
           state.nextZIndex = snap.nextZIndex || 10;
           state.paperSize = snap.paperSize || 'A4';
           state.orientation = snap.orientation || 'landscape';
           state.a5Mode = snap.a5Mode || 'pair-dup';
-          state.cutLine = snap.cutLine || 'dashed';
+          state.cutLine = snap.cutLine === 'ticks' ? 'dot' : (snap.cutLine || 'dashed');
+          state.cutDotOffsetMm = clamp(safeNum(snap.cutDotOffsetMm, 5), 1, 30);
           state.defaultPageCfg = { ...state.defaultPageCfg, ...(snap.defaultPageCfg || {}) };
           state.defaultDesign = { ...createDefaultDesign(), ...(snap.defaultDesign || {}) };
 
@@ -3201,6 +3546,11 @@
           if (state.selectedPhotoId && !validIds.has(state.selectedPhotoId)) {
             state.selectedPhotoId = state.selectedPhotoIds[0] || null;
           }
+          const validTextIds = new Set(state.texts.map(t => t.id));
+          if (state.selectedTextId && !validTextIds.has(state.selectedTextId)) {
+            state.selectedTextId = null;
+          }
+          state.editingTextId = null;
           markDirty();
           renderAll();
         } catch (err) {
@@ -3248,6 +3598,10 @@
         state.selectedPhotoId = photoId || null;
         state.selectedPhotoIds = photoId ? [photoId] : [];
         state.lastClickedPhotoId = photoId || null;
+        if (photoId) {
+          state.selectedTextId = null;
+          state.editingTextId = null;
+        }
       }
 
       function isPhotoSelected(photoId) {
@@ -3255,6 +3609,9 @@
       }
 
       function togglePhotoSelection(photoId) {
+        if (!photoId) return;
+        state.selectedTextId = null;
+        state.editingTextId = null;
         const idx = state.selectedPhotoIds.indexOf(photoId);
         if (idx >= 0) {
           state.selectedPhotoIds.splice(idx, 1);
@@ -3268,43 +3625,58 @@
         }
       }
 
-      function getVisualPhotoOrder() {
-        const ordered = [];
-        for (let pIdx = 0; pIdx < state.pages.length; pIdx++) {
+      function selectPhotoRange(targetId) {
+        state.selectedTextId = null;
+        state.editingTextId = null;
+        const orderedIds = [];
+        for (let pi = 0; pi < state.pages.length; pi++) {
           state.photos.forEach(p => {
-            if (clamp(p.pageIndex, 0, state.pages.length - 1) === pIdx) {
-              ordered.push(p);
+            if (clamp(p.pageIndex, 0, state.pages.length - 1) === pi) {
+              orderedIds.push(p.id);
             }
           });
         }
-        return ordered;
-      }
-
-      function selectPhotoRange(targetPhotoId) {
-        const ordered = getVisualPhotoOrder();
-        const anchorId = state.lastClickedPhotoId || state.selectedPhotoId || targetPhotoId;
-        const idxA = ordered.findIndex(p => p.id === anchorId);
-        const idxB = ordered.findIndex(p => p.id === targetPhotoId);
-        if (idxA < 0 || idxB < 0) {
-          setSingleSelection(targetPhotoId);
+        const anchor = state.lastClickedPhotoId || state.selectedPhotoId || targetId;
+        const a = orderedIds.indexOf(anchor);
+        const b = orderedIds.indexOf(targetId);
+        if (a < 0 || b < 0) {
+          setSingleSelection(targetId);
           return;
         }
-        const start = Math.min(idxA, idxB);
-        const end = Math.max(idxA, idxB);
-        state.selectedPhotoIds = ordered.slice(start, end + 1).map(p => p.id);
-        state.selectedPhotoId = targetPhotoId;
+        const s = Math.min(a, b);
+        const e = Math.max(a, b);
+        state.selectedPhotoIds = orderedIds.slice(s, e + 1);
+        state.selectedPhotoId = targetId;
+      }
+
+      function cleanupOrphanSyncGroups() {
+        const counts = new Map();
+        state.photos.forEach(p => {
+          if (p.syncGroupId) {
+            counts.set(p.syncGroupId, (counts.get(p.syncGroupId) || 0) + 1);
+          }
+        });
+        state.photos.forEach(p => {
+          if (p.syncGroupId && (counts.get(p.syncGroupId) || 0) < 2) {
+            p.syncGroupId = null;
+            p.syncAxis = null;
+            p.syncGapMm = null;
+          }
+        });
       }
 
       function moveSelectedPhotosStep(dir) {
         if (!state.selectedPhotoIds.length) return;
-        const selectedSet = new Set(state.selectedPhotoIds);
-        const arr = state.photos.slice();
+        const selSet = new Set(state.selectedPhotoIds);
+        const arr = [...state.photos];
         let moved = false;
 
         if (dir < 0) {
           for (let i = 1; i < arr.length; i++) {
-            if (selectedSet.has(arr[i].id) && !selectedSet.has(arr[i - 1].id) && arr[i].pageIndex === arr[i - 1].pageIndex) {
-              [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            if (selSet.has(arr[i].id) && !selSet.has(arr[i - 1].id) && arr[i].pageIndex === arr[i - 1].pageIndex) {
+              const tmp = arr[i - 1];
+              arr[i - 1] = arr[i];
+              arr[i] = tmp;
               arr[i - 1].manualRect = null;
               arr[i].manualRect = null;
               moved = true;
@@ -3312,8 +3684,10 @@
           }
         } else {
           for (let i = arr.length - 2; i >= 0; i--) {
-            if (selectedSet.has(arr[i].id) && !selectedSet.has(arr[i + 1].id) && arr[i].pageIndex === arr[i + 1].pageIndex) {
-              [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+            if (selSet.has(arr[i].id) && !selSet.has(arr[i + 1].id) && arr[i].pageIndex === arr[i + 1].pageIndex) {
+              const tmp = arr[i + 1];
+              arr[i + 1] = arr[i];
+              arr[i] = tmp;
               arr[i + 1].manualRect = null;
               arr[i].manualRect = null;
               moved = true;
@@ -3328,155 +3702,409 @@
         }
       }
 
-      function moveSelectedPhotosToPage(targetPageIdx) {
-        if (!state.selectedPhotoIds.length) return;
-        const dest = clamp(targetPageIdx, 0, state.pages.length - 1);
-        const selectedSet = new Set(state.selectedPhotoIds);
-        const moving = state.photos.filter(p => selectedSet.has(p.id));
+      function moveSelectedPhotosToPage(destIdx) {
+        const selSet = new Set(state.selectedPhotoIds);
+        const moving = state.photos.filter(p => selSet.has(p.id));
         if (!moving.length) return;
-
+        const targetPg = clamp(destIdx, 0, state.pages.length - 1);
         pushHistory();
-        state.photos = state.photos.filter(p => !selectedSet.has(p.id));
+        state.photos = state.photos.filter(p => !selSet.has(p.id));
         moving.forEach(p => {
-          p.pageIndex = dest;
+          p.pageIndex = targetPg;
           p.manualRect = null;
         });
         state.photos.push(...moving);
         renderAll();
-        showToast(`${moving.length}장의 사진을 ${dest + 1}페이지로 이동했습니다.`);
+        showToast(`${moving.length}장의 사진을 ${targetPg + 1}페이지로 이동했습니다.`);
       }
 
       function deleteSelectedPhotos() {
-        if (!state.selectedPhotoIds.length) return;
-        const selectedSet = new Set(state.selectedPhotoIds);
-        const count = selectedSet.size;
+        const selSet = new Set(state.selectedPhotoIds);
+        if (!selSet.size) return;
         pushHistory();
-        state.photos = state.photos.filter(p => !selectedSet.has(p.id));
-        cleanupOrphanSyncGroups();
+        state.photos = state.photos.filter(p => !selSet.has(p.id));
         setSingleSelection(null);
+        cleanupOrphanSyncGroups();
         renderAll();
-        showToast(`${count}장의 사진을 삭제했습니다.`);
+        showToast(`${selSet.size}장의 사진을 삭제했습니다.`);
       }
 
       function deletePhotoById(photoId) {
-        const idx = state.photos.findIndex(p => p.id === photoId);
-        if (idx < 0) return;
+        if (!photoId) return;
         pushHistory();
-        state.photos.splice(idx, 1);
-        cleanupOrphanSyncGroups();
+        state.photos = state.photos.filter(p => p.id !== photoId);
         state.selectedPhotoIds = state.selectedPhotoIds.filter(id => id !== photoId);
         if (state.selectedPhotoId === photoId) {
           state.selectedPhotoId = state.selectedPhotoIds[0] || null;
         }
+        cleanupOrphanSyncGroups();
         renderAll();
         showToast('사진을 삭제했습니다.');
       }
 
-      /* =======================================================================
-         4-1. 편집 중인 사진 복사/붙여넣기 및 다중 사진 가로(높이·수평)/세로(너비·수직) 동기화
-         ======================================================================= */
       function copySelectedPhotos() {
-        const ids = state.selectedPhotoIds.length > 0
-          ? state.selectedPhotoIds
-          : (state.selectedPhotoId ? [state.selectedPhotoId] : []);
-        if (!ids.length) {
-          showToast('복사할 사진을 먼저 선택해 주세요.');
-          return;
-        }
-
-        const selectedSet = new Set(ids);
-        const targets = state.photos.filter(p => selectedSet.has(p.id));
-        if (!targets.length) return;
-
-        state.copiedPhotos = targets.map(p => {
-          const meta = renderedMetaMap.get(p.id);
-          const curRect = meta
-            ? { x: meta.item.x, y: meta.item.y, w: meta.item.w, h: meta.item.h, freeAspect: !!meta.item.freeAspect }
-            : (p.manualRect ? { ...p.manualRect } : null);
-          return {
-            photo: JSON.parse(JSON.stringify(p)),
-            curRect
-          };
-        });
-
+        if (!state.selectedPhotoIds.length) return;
+        const selSet = new Set(state.selectedPhotoIds);
+        const picked = state.photos.filter(p => selSet.has(p.id));
+        if (!picked.length) return;
+        state.copiedPhotos = picked.map(p => ({
+          data: JSON.parse(JSON.stringify(p)),
+          rect: getCurrentPhotoRect(p)
+        }));
         syncInspectorBar();
-        showToast(state.copiedPhotos.length === 1
-          ? '사진을 복사했습니다. Ctrl+V로 붙여넣으세요.'
-          : `사진 ${state.copiedPhotos.length}장을 복사했습니다. Ctrl+V로 붙여넣으세요.`);
+        showToast(`사진 ${picked.length}장을 복사했습니다. (Ctrl+V로 붙여넣기)`);
       }
 
       function pasteCopiedPhotos() {
-        if (!Array.isArray(state.copiedPhotos) || !state.copiedPhotos.length) {
-          return false;
-        }
-
-        const selPhoto = state.selectedPhotoId ? state.photos.find(p => p.id === state.selectedPhotoId) : null;
-        const targetPage = selPhoto
-          ? clamp(selPhoto.pageIndex, 0, state.pages.length - 1)
-          : (state.activeLayoutTarget !== 'all'
-              ? clamp(state.activeLayoutTarget, 0, state.pages.length - 1)
-              : 0);
-
-        const targetCfg = state.pages[targetPage] || state.defaultPageCfg;
-        const { pageW, pageH } = getLogicalPageDimensionsMm(targetCfg);
+        if (!state.copiedPhotos || !state.copiedPhotos.length) return;
+        const targetPg = state.activeLayoutTarget !== 'all'
+          ? clamp(state.activeLayoutTarget, 0, state.pages.length - 1)
+          : clamp(state.copiedPhotos[0].data.pageIndex || 0, 0, state.pages.length - 1);
+        const pgCfg = state.pages[targetPg] || state.defaultPageCfg;
+        const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
 
         pushHistory();
         const newIds = [];
-
         state.copiedPhotos.forEach((entry, idx) => {
-          const clone = JSON.parse(JSON.stringify(entry.photo));
+          const clone = JSON.parse(JSON.stringify(entry.data));
           clone.id = 'ph_' + Date.now().toString(36) + '_' + idx + '_' + Math.random().toString(36).slice(2, 6);
-          clone.pageIndex = targetPage;
-          clone.zIndex = state.nextZIndex++;
+          clone.pageIndex = targetPg;
           clone.syncGroupId = null;
           clone.syncAxis = null;
-
-          if (entry.curRect) {
-            const nw = Math.min(entry.curRect.w, pageW);
-            const nh = Math.min(entry.curRect.h, pageH);
-            const offset = 8 + idx * 4;
-            const nx = clamp(entry.curRect.x + offset, 0, Math.max(0, pageW - nw));
-            const ny = clamp(entry.curRect.y + offset, 0, Math.max(0, pageH - nh));
-            clone.manualRect = {
-              x: nx,
-              y: ny,
-              w: nw,
-              h: nh,
-              freeAspect: !!entry.curRect.freeAspect
-            };
-            entry.curRect = { ...clone.manualRect };
-          } else {
-            clone.manualRect = null;
-          }
-
+          clone.syncGapMm = null;
+          clone.zIndex = state.nextZIndex++;
+          const r = entry.rect || { x: 10, y: 10, w: 60, h: 45, freeAspect: false };
+          const nw = Math.min(r.w, pageW);
+          const nh = Math.min(r.h, pageH);
+          const nextX = clamp(r.x + 8, 0, Math.max(0, pageW - nw));
+          const nextY = clamp(r.y + 8, 0, Math.max(0, pageH - nh));
+          clone.manualRect = { x: nextX, y: nextY, w: nw, h: nh, freeAspect: !!r.freeAspect };
+          entry.rect = { ...clone.manualRect };
           state.photos.push(clone);
           newIds.push(clone.id);
         });
 
         state.selectedPhotoIds = newIds;
         state.selectedPhotoId = newIds[newIds.length - 1] || null;
-        state.lastClickedPhotoId = state.selectedPhotoId;
-
+        state.selectedTextId = null;
+        state.editingTextId = null;
         renderAll();
-        showToast(newIds.length === 1
-          ? `${targetPage + 1}페이지에 사진을 붙여넣었습니다.`
-          : `${targetPage + 1}페이지에 사진 ${newIds.length}장을 붙여넣었습니다.`);
-        return true;
+        showToast(`복사한 사진 ${newIds.length}장을 붙여넣었습니다.`);
       }
 
-      function cleanupOrphanSyncGroups() {
-        const counts = new Map();
+      function selectTextBox(textId, startEdit = false) {
+        state.selectedPhotoId = null;
+        state.selectedPhotoIds = [];
+        state.selectedTextId = textId || null;
+        state.editingTextId = (textId && startEdit) ? textId : null;
+      }
+
+      function addTextBox() {
+        const targetPage = state.activeLayoutTarget !== 'all'
+          ? clamp(state.activeLayoutTarget, 0, state.pages.length - 1)
+          : 0;
+        const pageCfg = state.pages[targetPage] || state.defaultPageCfg;
+        const { pageW, pageH } = getLogicalPageDimensionsMm(pageCfg);
+
+        const defaultW = Math.min(120, Math.max(50, pageW * 0.52));
+        const defaultH = 34;
+        const existingOnPage = state.texts.filter(t => clamp(t.pageIndex, 0, state.pages.length - 1) === targetPage).length;
+        const offset = (existingOnPage % 5) * 6;
+
+        const newText = {
+          id: 'txt_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          pageIndex: targetPage,
+          x: clamp((pageW - defaultW) / 2 + offset, 4, Math.max(4, pageW - defaultW)),
+          y: clamp(14 + offset, 4, Math.max(4, pageH - defaultH)),
+          w: defaultW,
+          h: defaultH,
+          zIndex: state.nextZIndex++,
+          html: '여기에 텍스트를 입력하세요',
+          fontFamily: "'Pretendard', 'Malgun Gothic', sans-serif",
+          fontSizePt: 16,
+          color: '#0f172a',
+          bgColor: 'transparent',
+          borderStyle: 'none',
+          paddingMm: 3,
+          borderRadiusPx: 4,
+          lineHeight: 1.45,
+          textAlign: 'left'
+        };
+
+        pushHistory();
+        state.texts.push(newText);
+        selectTextBox(newText.id, true);
+        renderAll();
+
+        requestAnimationFrame(() => {
+          focusTextBoxEditor(newText.id, true);
+        });
+        showToast(`${targetPage + 1}페이지에 텍스트 상자를 추가했습니다.`);
+      }
+
+      function focusTextBoxEditor(textId, selectAll = false) {
+        const meta = renderedTextMetaMap.get(textId);
+        if (!meta || !meta.cardEl) return;
+        const contentEl = meta.cardEl.querySelector('.text-card-content');
+        if (!contentEl) return;
+        contentEl.focus();
+        if (selectAll && window.getSelection && document.createRange) {
+          const range = document.createRange();
+          range.selectNodeContents(contentEl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+
+      function commitActiveTextEdit(rerender = true) {
+        if (!state.editingTextId) return;
+        const textObj = state.texts.find(t => t.id === state.editingTextId);
+        const meta = renderedTextMetaMap.get(state.editingTextId);
+        if (textObj && meta && meta.cardEl) {
+          const contentEl = meta.cardEl.querySelector('.text-card-content');
+          if (contentEl && contentEl.innerHTML !== textObj.html) {
+            pushHistory();
+            textObj.html = contentEl.innerHTML;
+          }
+        }
+        state.editingTextId = null;
+        if (rerender) renderPreview();
+      }
+
+      function duplicateTextBox(textId) {
+        const src = state.texts.find(t => t.id === textId);
+        if (!src) return;
+        const pgCfg = state.pages[clamp(src.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+        const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
+
+        pushHistory();
+        const clone = JSON.parse(JSON.stringify(src));
+        clone.id = 'txt_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        clone.x = clamp(src.x + 8, 0, Math.max(0, pageW - src.w));
+        clone.y = clamp(src.y + 8, 0, Math.max(0, pageH - src.h));
+        clone.zIndex = state.nextZIndex++;
+        state.texts.push(clone);
+        selectTextBox(clone.id, false);
+        renderAll();
+        showToast('텍스트 상자를 복제했습니다.');
+      }
+
+      function deleteTextBoxById(textId) {
+        const idx = state.texts.findIndex(t => t.id === textId);
+        if (idx < 0) return;
+        pushHistory();
+        state.texts.splice(idx, 1);
+        if (state.selectedTextId === textId) state.selectedTextId = null;
+        if (state.editingTextId === textId) state.editingTextId = null;
+        renderAll();
+        showToast('텍스트 상자를 삭제했습니다.');
+      }
+
+      function saveCurrentTextSelection() {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.rangeCount === 0) return;
+        const range = sel.getRangeAt(0);
+        const activeMeta = state.editingTextId ? renderedTextMetaMap.get(state.editingTextId) : null;
+        if (activeMeta && activeMeta.cardEl && activeMeta.cardEl.contains(range.commonAncestorContainer)) {
+          savedTextRange = range.cloneRange();
+        }
+      }
+
+      function restoreSavedTextSelection() {
+        if (!savedTextRange || !window.getSelection) return;
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(savedTextRange);
+      }
+
+      function execTextFormatCommand(cmd, value = null) {
+        const txt = state.texts.find(t => t.id === state.selectedTextId);
+        if (!txt) return;
+
+        if (state.editingTextId === txt.id) {
+          const meta = renderedTextMetaMap.get(txt.id);
+          const contentEl = meta && meta.cardEl ? meta.cardEl.querySelector('.text-card-content') : null;
+          if (contentEl) {
+            contentEl.focus();
+            restoreSavedTextSelection();
+            document.execCommand('styleWithCSS', false, true);
+            document.execCommand(cmd, false, value);
+            txt.html = contentEl.innerHTML;
+            saveCurrentTextSelection();
+            markDirty();
+            syncTextFormatActiveStates();
+            return;
+          }
+        }
+
+        // 편집 모드가 아닐 때는 텍스트 상자 전체 내용에 서식 적용
+        pushHistory();
+        const tmp = document.createElement('div');
+        tmp.contentEditable = 'true';
+        tmp.style.cssText = 'position:fixed; left:-9999px; top:-9999px; opacity:0;';
+        tmp.innerHTML = txt.html;
+        document.body.appendChild(tmp);
+        tmp.focus();
+        const range = document.createRange();
+        range.selectNodeContents(tmp);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('styleWithCSS', false, true);
+        document.execCommand(cmd, false, value);
+        txt.html = tmp.innerHTML;
+        tmp.remove();
+        renderPreview();
+      }
+
+      function syncTextFormatActiveStates() {
+        if (!state.selectedTextId) return;
+        const isEditing = state.editingTextId === state.selectedTextId;
+        ['bold', 'italic', 'underline', 'strikeThrough'].forEach(cmd => {
+          const mapId = { bold: 'txtBold', italic: 'txtItalic', underline: 'txtUnderline', strikeThrough: 'txtStrike' }[cmd];
+          const btn = dom[mapId];
+          if (!btn) return;
+          let active = false;
+          if (isEditing) {
+            try { active = document.queryCommandState(cmd); } catch {}
+          }
+          btn.classList.toggle('active', active);
+        });
+      }
+
+      function getCurrentPhotoRect(photo) {
+        const meta = renderedMetaMap.get(photo.id);
+        if (meta) {
+          return { x: meta.item.x, y: meta.item.y, w: meta.item.w, h: meta.item.h, freeAspect: !!meta.item.freeAspect };
+        }
+        if (photo.manualRect) {
+          return { ...photo.manualRect };
+        }
+        const ratio = clamp(safeNum(photo.aspectRatio, 1.33), 0.25, 4.0);
+        return { x: 10, y: 10, w: 60 * ratio, h: 60, freeAspect: false };
+      }
+
+      function distributeSelectedPhotos(axis) {
+        if (state.selectedPhotoIds.length < 2) {
+          showToast('간격을 맞출 사진을 2장 이상 선택해 주세요.');
+          return;
+        }
+        const selectedSet = new Set(state.selectedPhotoIds);
+        const anchorPhoto = state.photos.find(p => p.id === state.selectedPhotoId) || state.photos.find(p => selectedSet.has(p.id));
+        if (!anchorPhoto) return;
+
+        const pageIdx = clamp(anchorPhoto.pageIndex, 0, state.pages.length - 1);
+        const pageCfg = state.pages[pageIdx] || state.defaultPageCfg;
+        const { pageW, pageH } = getLogicalPageDimensionsMm(pageCfg);
+        const defaultGap = clamp(safeNum(pageCfg.gapMm, 7), 0, 40);
+
+        const targets = state.photos.filter(
+          p => selectedSet.has(p.id) && clamp(p.pageIndex, 0, state.pages.length - 1) === pageIdx
+        );
+        if (targets.length < 2) {
+          showToast('같은 페이지에 있는 사진을 2장 이상 선택해 주세요.');
+          return;
+        }
+
+        const entries = targets.map(p => ({ photo: p, rect: getCurrentPhotoRect(p) }));
+        pushHistory();
+
+        if (axis === 'vertical') {
+          entries.sort((a, b) => a.rect.y - b.rect.y || a.rect.x - b.rect.x);
+          const first = entries[0];
+          const last = entries[entries.length - 1];
+          const sumH = entries.reduce((acc, e) => acc + e.rect.h, 0);
+
+          let gap = defaultGap;
+          if (entries.length >= 3) {
+            const span = (last.rect.y + last.rect.h) - first.rect.y;
+            const calcGap = (span - sumH) / (entries.length - 1);
+            gap = calcGap >= 0 ? calcGap : defaultGap;
+          }
+
+          const totalH = sumH + gap * (entries.length - 1);
+          let curY = clamp(first.rect.y, 0, Math.max(0, pageH - totalH));
+
+          entries.forEach(e => {
+            const ny = clamp(curY, 0, Math.max(0, pageH - e.rect.h));
+            e.photo.manualRect = {
+              x: e.rect.x,
+              y: ny,
+              w: e.rect.w,
+              h: e.rect.h,
+              freeAspect: e.rect.freeAspect
+            };
+            curY = ny + e.rect.h + gap;
+          });
+
+          const firstGid = entries[0].photo.syncGroupId;
+          if (firstGid && entries.every(e => e.photo.syncGroupId === firstGid && e.photo.syncAxis === 'vertical')) {
+            const roundedGap = round1(Math.max(0, gap));
+            entries.forEach(e => { e.photo.syncGapMm = roundedGap; });
+          }
+
+          renderAll();
+          showToast(`${entries.length}장의 수직 간격을 ${round1(gap)}mm로 일정하게 맞췄습니다.`);
+          return;
+        }
+
+        // horizontal
+        entries.sort((a, b) => a.rect.x - b.rect.x || a.rect.y - b.rect.y);
+        const first = entries[0];
+        const last = entries[entries.length - 1];
+        const sumW = entries.reduce((acc, e) => acc + e.rect.w, 0);
+
+        let gap = defaultGap;
+        if (entries.length >= 3) {
+          const span = (last.rect.x + last.rect.w) - first.rect.x;
+          const calcGap = (span - sumW) / (entries.length - 1);
+          gap = calcGap >= 0 ? calcGap : defaultGap;
+        }
+
+        const totalW = sumW + gap * (entries.length - 1);
+        let curX = clamp(first.rect.x, 0, Math.max(0, pageW - totalW));
+
+        entries.forEach(e => {
+          const nx = clamp(curX, 0, Math.max(0, pageW - e.rect.w));
+          e.photo.manualRect = {
+            x: nx,
+            y: e.rect.y,
+            w: e.rect.w,
+            h: e.rect.h,
+            freeAspect: e.rect.freeAspect
+          };
+          curX = nx + e.rect.w + gap;
+        });
+
+        const firstGid = entries[0].photo.syncGroupId;
+        if (firstGid && entries.every(e => e.photo.syncGroupId === firstGid && e.photo.syncAxis !== 'vertical')) {
+          const roundedGap = round1(Math.max(0, gap));
+          entries.forEach(e => { e.photo.syncGapMm = roundedGap; });
+        }
+
+        renderAll();
+        showToast(`${entries.length}장의 수평 간격을 ${round1(gap)}mm로 일정하게 맞췄습니다.`);
+      }
+
+      function applySyncGroupGap(photoId, nextGapMm) {
+        const photo = state.photos.find(p => p.id === photoId);
+        if (!photo || !photo.syncGroupId) return;
+        const gap = clamp(safeNum(nextGapMm, 7), 0, 50);
+        const gid = photo.syncGroupId;
+
+        pushHistory();
         state.photos.forEach(p => {
-          if (p.syncGroupId) {
-            counts.set(p.syncGroupId, (counts.get(p.syncGroupId) || 0) + 1);
+          if (p.syncGroupId === gid) {
+            p.syncGapMm = gap;
           }
         });
-        state.photos.forEach(p => {
-          if (p.syncGroupId && (counts.get(p.syncGroupId) || 0) < 2) {
-            p.syncGroupId = null;
-            p.syncAxis = null;
-          }
-        });
+
+        const srcRect = getCurrentPhotoRect(photo);
+        const peers = computeSyncedPeerUpdates(photo, srcRect);
+        peers.forEach(up => { up.photo.manualRect = up.rect; });
+
+        renderAll();
       }
 
       function linkSelectedPhotos(axis) {
@@ -3489,112 +4117,151 @@
         if (targets.length < 2) return;
 
         const groupId = 'sync_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        const firstPgCfg = state.pages[clamp(targets[0].pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+        const syncGap = clamp(safeNum(firstPgCfg.gapMm, 7), 0, 40);
         pushHistory();
 
         if (axis === 'vertical') {
-          // 세로 배치 사진: 너비(W)와 수직 위치(X) 동일화 + 각자 비율대로 높이(H) 조절
+          // 세로 배치 사진: 너비(W), 수직 위치(X), 그리고 사진 간 일정 간격(syncGapMm) 동기화
+          const items = targets.map(p => {
+            const rect = getCurrentPhotoRect(p);
+            const ratio = rect.w / Math.max(1, rect.h);
+            return { photo: p, rect, ratio };
+          });
+          items.sort((a, b) => a.rect.y - b.rect.y || a.rect.x - b.rect.x);
+
           let sumW = 0;
           let sumX = 0;
           let maxAllowedW = Infinity;
           let minPageW = Infinity;
 
-          targets.forEach(p => {
-            const meta = renderedMetaMap.get(p.id);
-            const pgCfg = state.pages[clamp(p.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+          items.forEach(it => {
+            const pgCfg = state.pages[clamp(it.photo.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
             const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
-            const ratio = meta
-              ? (meta.item.w / Math.max(1, meta.item.h))
-              : clamp(safeNum(p.aspectRatio, 1.33), 0.25, 4.0);
-            const curW = meta ? meta.item.w : (p.manualRect ? p.manualRect.w : 75);
-            const curX = meta ? meta.item.x : (p.manualRect ? p.manualRect.x : 10);
-
-            sumW += curW;
-            sumX += curX;
-            maxAllowedW = Math.min(maxAllowedW, pageW, pageH * ratio);
+            sumW += it.rect.w;
+            sumX += it.rect.x;
+            maxAllowedW = Math.min(maxAllowedW, pageW, pageH * it.ratio);
             minPageW = Math.min(minPageW, pageW);
           });
 
-          const targetW = clamp(sumW / targets.length, MIN_CARD_MM, Math.max(MIN_CARD_MM, maxAllowedW));
-          const targetX = clamp(sumX / targets.length, 0, Math.max(0, minPageW - targetW));
+          let targetW = clamp(sumW / items.length, MIN_CARD_MM, Math.max(MIN_CARD_MM, maxAllowedW));
 
-          targets.forEach(p => {
-            const meta = renderedMetaMap.get(p.id);
-            const pgCfg = state.pages[clamp(p.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+          // 같은 페이지에 있는 묶음의 총 높이가 페이지 높이를 넘지 않도록 자동 스케일 보정
+          const byPage = new Map();
+          items.forEach(it => {
+            const pi = clamp(it.photo.pageIndex, 0, state.pages.length - 1);
+            if (!byPage.has(pi)) byPage.set(pi, []);
+            byPage.get(pi).push(it);
+          });
+          byPage.forEach((pgItems, pi) => {
+            const pgCfg = state.pages[pi] || state.defaultPageCfg;
+            const { pageH } = getLogicalPageDimensionsMm(pgCfg);
+            const margin = clamp(safeNum(pgCfg.marginMm, 10), 0, 30);
+            const availH = Math.max(MIN_CARD_MM * pgItems.length, pageH - margin * 2);
+            const invRatioSum = pgItems.reduce((acc, it) => acc + (1 / it.ratio), 0);
+            const gapsTotal = syncGap * (pgItems.length - 1);
+            if (targetW * invRatioSum + gapsTotal > availH && availH > gapsTotal) {
+              targetW = Math.max(MIN_CARD_MM, (availH - gapsTotal) / invRatioSum);
+            }
+          });
+
+          const targetX = clamp(sumX / items.length, 0, Math.max(0, minPageW - targetW));
+
+          byPage.forEach((pgItems, pi) => {
+            const pgCfg = state.pages[pi] || state.defaultPageCfg;
             const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
-            const ratio = meta
-              ? (meta.item.w / Math.max(1, meta.item.h))
-              : clamp(safeNum(p.aspectRatio, 1.33), 0.25, 4.0);
+            const heights = pgItems.map(it => clamp(targetW / it.ratio, MIN_CARD_MM, pageH));
+            const totalH = heights.reduce((a, b) => a + b, 0) + syncGap * (pgItems.length - 1);
+            const oldCenterY = (pgItems[0].rect.y + (pgItems[pgItems.length - 1].rect.y + pgItems[pgItems.length - 1].rect.h)) / 2;
+            let curY = clamp(oldCenterY - totalH / 2, 0, Math.max(0, pageH - totalH));
 
-            const curY = meta ? meta.item.y : (p.manualRect ? p.manualRect.y : 10);
-            const curH = meta ? meta.item.h : (p.manualRect ? p.manualRect.h : targetW / ratio);
-
-            const nw = clamp(targetW, MIN_CARD_MM, pageW);
-            const nh = clamp(nw / ratio, MIN_CARD_MM, pageH);
-            const cy = curY + curH / 2;
-            const nx = clamp(targetX, 0, Math.max(0, pageW - nw));
-            const ny = clamp(cy - nh / 2, 0, Math.max(0, pageH - nh));
-
-            p.syncGroupId = groupId;
-            p.syncAxis = 'vertical';
-            p.manualRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: false };
+            pgItems.forEach((it, idx) => {
+              const nw = clamp(targetW, MIN_CARD_MM, pageW);
+              const nh = heights[idx];
+              const nx = clamp(targetX, 0, Math.max(0, pageW - nw));
+              const ny = clamp(curY, 0, Math.max(0, pageH - nh));
+              it.photo.syncGroupId = groupId;
+              it.photo.syncAxis = 'vertical';
+              it.photo.syncGapMm = syncGap;
+              it.photo.manualRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: false };
+              curY = ny + nh + syncGap;
+            });
           });
 
           cleanupOrphanSyncGroups();
           renderAll();
-          showToast(`${targets.length}장의 너비와 수직 위치(X)를 동기화했습니다.`);
+          showToast(`${targets.length}장의 너비·수직 위치(X)·일정 간격(${syncGap}mm)을 동기화했습니다.`);
           return;
         }
 
-        // 가로 배치 사진: 높이(H)와 수평 위치(Y) 동일화 + 각자 비율대로 너비(W) 조절
+        // 가로 배치 사진: 높이(H), 수평 위치(Y), 그리고 사진 간 일정 간격(syncGapMm) 동기화
+        const items = targets.map(p => {
+          const rect = getCurrentPhotoRect(p);
+          const ratio = rect.w / Math.max(1, rect.h);
+          return { photo: p, rect, ratio };
+        });
+        items.sort((a, b) => a.rect.x - b.rect.x || a.rect.y - b.rect.y);
+
         let sumH = 0;
         let sumY = 0;
         let maxAllowedH = Infinity;
         let minPageH = Infinity;
 
-        targets.forEach(p => {
-          const meta = renderedMetaMap.get(p.id);
-          const pgCfg = state.pages[clamp(p.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+        items.forEach(it => {
+          const pgCfg = state.pages[clamp(it.photo.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
           const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
-          const ratio = meta
-            ? (meta.item.w / Math.max(1, meta.item.h))
-            : clamp(safeNum(p.aspectRatio, 1.33), 0.25, 4.0);
-          const curH = meta ? meta.item.h : (p.manualRect ? p.manualRect.h : 55);
-          const curY = meta ? meta.item.y : (p.manualRect ? p.manualRect.y : 10);
-
-          sumH += curH;
-          sumY += curY;
-          maxAllowedH = Math.min(maxAllowedH, pageH, pageW / ratio);
+          sumH += it.rect.h;
+          sumY += it.rect.y;
+          maxAllowedH = Math.min(maxAllowedH, pageH, pageW / it.ratio);
           minPageH = Math.min(minPageH, pageH);
         });
 
-        const targetH = clamp(sumH / targets.length, MIN_CARD_MM, Math.max(MIN_CARD_MM, maxAllowedH));
-        const targetY = clamp(sumY / targets.length, 0, Math.max(0, minPageH - targetH));
+        let targetH = clamp(sumH / items.length, MIN_CARD_MM, Math.max(MIN_CARD_MM, maxAllowedH));
 
-        targets.forEach(p => {
-          const meta = renderedMetaMap.get(p.id);
-          const pgCfg = state.pages[clamp(p.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
+        const byPage = new Map();
+        items.forEach(it => {
+          const pi = clamp(it.photo.pageIndex, 0, state.pages.length - 1);
+          if (!byPage.has(pi)) byPage.set(pi, []);
+          byPage.get(pi).push(it);
+        });
+        byPage.forEach((pgItems, pi) => {
+          const pgCfg = state.pages[pi] || state.defaultPageCfg;
+          const { pageW } = getLogicalPageDimensionsMm(pgCfg);
+          const margin = clamp(safeNum(pgCfg.marginMm, 10), 0, 30);
+          const availW = Math.max(MIN_CARD_MM * pgItems.length, pageW - margin * 2);
+          const ratioSum = pgItems.reduce((acc, it) => acc + it.ratio, 0);
+          const gapsTotal = syncGap * (pgItems.length - 1);
+          if (targetH * ratioSum + gapsTotal > availW && availW > gapsTotal) {
+            targetH = Math.max(MIN_CARD_MM, (availW - gapsTotal) / ratioSum);
+          }
+        });
+
+        const targetY = clamp(sumY / items.length, 0, Math.max(0, minPageH - targetH));
+
+        byPage.forEach((pgItems, pi) => {
+          const pgCfg = state.pages[pi] || state.defaultPageCfg;
           const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
-          const ratio = meta
-            ? (meta.item.w / Math.max(1, meta.item.h))
-            : clamp(safeNum(p.aspectRatio, 1.33), 0.25, 4.0);
+          const widths = pgItems.map(it => clamp(targetH * it.ratio, MIN_CARD_MM, pageW));
+          const totalW = widths.reduce((a, b) => a + b, 0) + syncGap * (pgItems.length - 1);
+          const oldCenterX = (pgItems[0].rect.x + (pgItems[pgItems.length - 1].rect.x + pgItems[pgItems.length - 1].rect.w)) / 2;
+          let curX = clamp(oldCenterX - totalW / 2, 0, Math.max(0, pageW - totalW));
 
-          const curX = meta ? meta.item.x : (p.manualRect ? p.manualRect.x : 10);
-          const curW = meta ? meta.item.w : (p.manualRect ? p.manualRect.w : targetH * ratio);
-
-          const nh = clamp(targetH, MIN_CARD_MM, pageH);
-          const nw = clamp(nh * ratio, MIN_CARD_MM, pageW);
-          const cx = curX + curW / 2;
-          const nx = clamp(cx - nw / 2, 0, Math.max(0, pageW - nw));
-          const ny = clamp(targetY, 0, Math.max(0, pageH - nh));
-
-          p.syncGroupId = groupId;
-          p.syncAxis = 'horizontal';
-          p.manualRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: false };
+          pgItems.forEach((it, idx) => {
+            const nh = clamp(targetH, MIN_CARD_MM, pageH);
+            const nw = widths[idx];
+            const nx = clamp(curX, 0, Math.max(0, pageW - nw));
+            const ny = clamp(targetY, 0, Math.max(0, pageH - nh));
+            it.photo.syncGroupId = groupId;
+            it.photo.syncAxis = 'horizontal';
+            it.photo.syncGapMm = syncGap;
+            it.photo.manualRect = { x: nx, y: ny, w: nw, h: nh, freeAspect: false };
+            curX = nx + nw + syncGap;
+          });
         });
 
         cleanupOrphanSyncGroups();
         renderAll();
-        showToast(`${targets.length}장의 높이와 수평 위치(Y)를 동기화했습니다.`);
+        showToast(`${targets.length}장의 높이·수평 위치(Y)·일정 간격(${syncGap}mm)을 동기화했습니다.`);
       }
 
       function unlinkPhotoSync(photoId) {
@@ -3606,6 +4273,7 @@
           if (p.syncGroupId === gid) {
             p.syncGroupId = null;
             p.syncAxis = null;
+            p.syncGapMm = null;
           }
         });
         renderAll();
@@ -3616,49 +4284,138 @@
         if (!sourcePhoto || !sourcePhoto.syncGroupId) return [];
         const gid = sourcePhoto.syncGroupId;
         const axis = sourcePhoto.syncAxis || 'horizontal';
+        const srcPageIdx = clamp(sourcePhoto.pageIndex, 0, state.pages.length - 1);
+        const srcPgCfg = state.pages[srcPageIdx] || state.defaultPageCfg;
+        const gap = Number.isFinite(sourcePhoto.syncGapMm)
+          ? clamp(sourcePhoto.syncGapMm, 0, 50)
+          : clamp(safeNum(srcPgCfg.gapMm, 7), 0, 40);
+
+        const samePageMembers = [];
+        const otherPagePeers = [];
+
+        state.photos.forEach(p => {
+          if (p.syncGroupId !== gid) return;
+          const pIdx = clamp(p.pageIndex, 0, state.pages.length - 1);
+          const rect = p.id === sourcePhoto.id ? { ...nextRect } : getCurrentPhotoRect(p);
+          const ratio = rect.w / Math.max(1, rect.h);
+          if (pIdx === srcPageIdx) {
+            samePageMembers.push({ photo: p, rect, ratio });
+          } else {
+            otherPagePeers.push({ photo: p, rect, ratio });
+          }
+        });
+
         const updates = [];
 
-        state.photos.forEach(peer => {
-          if (peer.id === sourcePhoto.id || peer.syncGroupId !== gid) return;
-          const meta = renderedMetaMap.get(peer.id);
+        // 1) 같은 페이지 내 동기화 그룹: 기준 사진(sourcePhoto)으로부터 일정 간격(gap) 유지하며 연쇄 배치
+        if (samePageMembers.length >= 2) {
+          const { pageW, pageH } = getLogicalPageDimensionsMm(srcPgCfg);
+          if (axis === 'vertical') {
+            samePageMembers.sort((a, b) => a.rect.y - b.rect.y || a.rect.x - b.rect.x);
+          } else {
+            samePageMembers.sort((a, b) => a.rect.x - b.rect.x || a.rect.y - b.rect.y);
+          }
+
+          const srcIdx = samePageMembers.findIndex(m => m.photo.id === sourcePhoto.id);
+          if (srcIdx >= 0) {
+            const computed = samePageMembers.map(m => {
+              if (m.photo.id === sourcePhoto.id) {
+                return { photo: m.photo, x: nextRect.x, y: nextRect.y, w: nextRect.w, h: nextRect.h };
+              }
+              if (axis === 'vertical') {
+                let nw = clamp(nextRect.w, MIN_CARD_MM, pageW);
+                let nh = nw / m.ratio;
+                if (nh > pageH) {
+                  nh = pageH;
+                  nw = clamp(nh * m.ratio, MIN_CARD_MM, pageW);
+                }
+                return { photo: m.photo, x: clamp(nextRect.x, 0, Math.max(0, pageW - nw)), y: m.rect.y, w: nw, h: nh };
+              } else {
+                let nh = clamp(nextRect.h, MIN_CARD_MM, pageH);
+                let nw = nh * m.ratio;
+                if (nw > pageW) {
+                  nw = pageW;
+                  nh = clamp(nw / m.ratio, MIN_CARD_MM, pageH);
+                }
+                return { photo: m.photo, x: m.rect.x, y: clamp(nextRect.y, 0, Math.max(0, pageH - nh)), w: nw, h: nh };
+              }
+            });
+
+            if (axis === 'vertical') {
+              // 기준 사진 아래쪽 연쇄 배치
+              for (let i = srcIdx + 1; i < computed.length; i++) {
+                const prev = computed[i - 1];
+                computed[i].y = clamp(prev.y + prev.h + gap, 0, Math.max(0, pageH - computed[i].h));
+              }
+              // 기준 사진 위쪽 연쇄 배치
+              for (let i = srcIdx - 1; i >= 0; i--) {
+                const next = computed[i + 1];
+                computed[i].y = clamp(next.y - gap - computed[i].h, 0, Math.max(0, pageH - computed[i].h));
+              }
+            } else {
+              // 기준 사진 오른쪽 연쇄 배치
+              for (let i = srcIdx + 1; i < computed.length; i++) {
+                const prev = computed[i - 1];
+                computed[i].x = clamp(prev.x + prev.w + gap, 0, Math.max(0, pageW - computed[i].w));
+              }
+              // 기준 사진 왼쪽 연쇄 배치
+              for (let i = srcIdx - 1; i >= 0; i--) {
+                const next = computed[i + 1];
+                computed[i].x = clamp(next.x - gap - computed[i].w, 0, Math.max(0, pageW - computed[i].w));
+              }
+            }
+
+            computed.forEach(c => {
+              if (c.photo.id !== sourcePhoto.id) {
+                updates.push({
+                  photo: c.photo,
+                  rect: { x: c.x, y: c.y, w: c.w, h: c.h, freeAspect: false }
+                });
+              }
+            });
+          }
+        }
+
+        // 2) 다른 페이지에 있는 동기화 사진: 크기·축 위치 동기화
+        otherPagePeers.forEach(m => {
+          const peer = m.photo;
           const pgCfg = state.pages[clamp(peer.pageIndex, 0, state.pages.length - 1)] || state.defaultPageCfg;
           const { pageW, pageH } = getLogicalPageDimensionsMm(pgCfg);
-          const ratio = meta
-            ? (meta.item.w / Math.max(1, meta.item.h))
-            : clamp(safeNum(peer.aspectRatio, 1.33), 0.25, 4.0);
-
-          const curX = meta ? meta.item.x : (peer.manualRect ? peer.manualRect.x : 10);
-          const curY = meta ? meta.item.y : (peer.manualRect ? peer.manualRect.y : 10);
-          const curW = meta ? meta.item.w : (peer.manualRect ? peer.manualRect.w : 60);
-          const curH = meta ? meta.item.h : (peer.manualRect ? peer.manualRect.h : 60);
-
           if (axis === 'vertical') {
             let nw = clamp(nextRect.w, MIN_CARD_MM, pageW);
-            let nh = nw / ratio;
+            let nh = nw / m.ratio;
             if (nh > pageH) {
               nh = pageH;
-              nw = clamp(nh * ratio, MIN_CARD_MM, pageW);
+              nw = clamp(nh * m.ratio, MIN_CARD_MM, pageW);
             }
-            const cy = curY + curH / 2;
-            const nx = clamp(nextRect.x, 0, Math.max(0, pageW - nw));
-            const ny = clamp(cy - nh / 2, 0, Math.max(0, pageH - nh));
+            const cy = m.rect.y + m.rect.h / 2;
             updates.push({
               photo: peer,
-              rect: { x: nx, y: ny, w: nw, h: nh, freeAspect: false }
+              rect: {
+                x: clamp(nextRect.x, 0, Math.max(0, pageW - nw)),
+                y: clamp(cy - nh / 2, 0, Math.max(0, pageH - nh)),
+                w: nw,
+                h: nh,
+                freeAspect: false
+              }
             });
           } else {
             let nh = clamp(nextRect.h, MIN_CARD_MM, pageH);
-            let nw = nh * ratio;
+            let nw = nh * m.ratio;
             if (nw > pageW) {
               nw = pageW;
-              nh = clamp(nw / ratio, MIN_CARD_MM, pageH);
+              nh = clamp(nw / m.ratio, MIN_CARD_MM, pageH);
             }
-            const cx = curX + curW / 2;
-            const nx = clamp(cx - nw / 2, 0, Math.max(0, pageW - nw));
-            const ny = clamp(nextRect.y, 0, Math.max(0, pageH - nh));
+            const cx = m.rect.x + m.rect.w / 2;
             updates.push({
               photo: peer,
-              rect: { x: nx, y: ny, w: nw, h: nh, freeAspect: false }
+              rect: {
+                x: clamp(cx - nw / 2, 0, Math.max(0, pageW - nw)),
+                y: clamp(nextRect.y, 0, Math.max(0, pageH - nh)),
+                w: nw,
+                h: nh,
+                freeAspect: false
+              }
             });
           }
         });
@@ -3704,6 +4461,13 @@
               p.pageIndex -= 1;
             }
           });
+          state.texts.forEach(t => {
+            if (t.pageIndex === target) {
+              t.pageIndex = clamp(target, 0, nextMax);
+            } else if (t.pageIndex > target) {
+              t.pageIndex -= 1;
+            }
+          });
           if (state.activeLayoutTarget !== 'all') {
             if (state.activeLayoutTarget === target) {
               state.activeLayoutTarget = 'all';
@@ -3745,6 +4509,16 @@
             p.pageIndex -= 1;
           } else if (src > dst && pi >= dst && pi < src) {
             p.pageIndex += 1;
+          }
+        });
+        state.texts.forEach(t => {
+          const pi = t.pageIndex;
+          if (pi === src) {
+            t.pageIndex = dst;
+          } else if (src < dst && pi > src && pi <= dst) {
+            t.pageIndex -= 1;
+          } else if (src > dst && pi >= dst && pi < src) {
+            t.pageIndex += 1;
           }
         });
 
@@ -3815,6 +4589,7 @@
               design: null,
               syncGroupId: null,
               syncAxis: null,
+              syncGapMm: null,
               zIndex: state.nextZIndex++,
               isDemo: false
             });
@@ -3887,6 +4662,7 @@
             design: null,
             syncGroupId: null,
             syncAxis: null,
+            syncGapMm: null,
             zIndex: state.nextZIndex++,
             isDemo: true
           });
@@ -4076,7 +4852,25 @@
           });
 
           items.sort((a, b) => a.zIndex - b.zIndex);
-          return { pageIndex, pageCfg, pageW, pageH, items };
+          const pageTexts = state.texts
+            .filter(t => clamp(t.pageIndex, 0, totalPages - 1) === pageIndex)
+            .map(t => {
+              const tw = clamp(safeNum(t.w, 100), MIN_CARD_MM, pageW);
+              const th = clamp(safeNum(t.h, 30), MIN_CARD_MM, pageH);
+              const tx = clamp(safeNum(t.x, 10), 0, Math.max(0, pageW - tw));
+              const ty = clamp(safeNum(t.y, 10), 0, Math.max(0, pageH - th));
+              return {
+                textObj: t,
+                x: tx,
+                y: ty,
+                w: tw,
+                h: th,
+                zIndex: Number.isFinite(t.zIndex) ? t.zIndex : 20
+              };
+            })
+            .sort((a, b) => a.zIndex - b.zIndex);
+
+          return { pageIndex, pageCfg, pageW, pageH, items, texts: pageTexts };
         });
       }
 
@@ -4120,6 +4914,7 @@
             pageW: slotW,
             pageH: slotH,
             items: [],
+            texts: [],
             isPlaceholderEmpty: true
           };
         };
@@ -4569,6 +5364,13 @@
           document.querySelectorAll('[data-cut]').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.cut === state.cutLine);
           });
+          if (dom.cutDotOffsetWrap) {
+            dom.cutDotOffsetWrap.style.display = state.cutLine === 'dot' ? 'flex' : 'none';
+          }
+          if (dom.rangeCutDotMm && dom.numCutDotMm) {
+            dom.rangeCutDotMm.value = String(state.cutDotOffsetMm);
+            dom.numCutDotMm.value = String(state.cutDotOffsetMm);
+          }
         }
       }
 
@@ -4762,7 +5564,7 @@
         return layer;
       }
 
-      function buildCutOverlayElement(orient, cutMode, pxPerMm) {
+      function buildCutOverlayElement(orient, cutMode, pxPerMm, dotOffsetMm = 5, useMmUnit = false) {
         const ov = document.createElement('div');
         ov.className = 'cut-overlay';
         const isLr = orient === 'landscape';
@@ -4771,11 +5573,13 @@
           ov.innerHTML = isLr
             ? `<div class="cut-dashed-v"></div><div class="cut-scissor-badge" style="left:50%; top:8px; transform:translateX(-50%);">✂</div>`
             : `<div class="cut-dashed-h"></div><div class="cut-scissor-badge" style="top:50%; left:8px; transform:translateY(-50%);">✂</div>`;
-        } else if (cutMode === 'ticks') {
-          const tLen = (6 * pxPerMm).toFixed(1);
+        } else if (cutMode === 'dot' || cutMode === 'ticks') {
+          const offsetVal = clamp(safeNum(dotOffsetMm, 5), 1, 30);
+          const posStr = useMmUnit ? `${offsetVal}mm` : `${(offsetVal * pxPerMm).toFixed(1)}px`;
+          const sizeStr = useMmUnit ? '1.4mm' : `${Math.max(4, 1.4 * pxPerMm).toFixed(1)}px`;
           ov.innerHTML = isLr
-            ? `<div class="cut-tick" style="left:50%; top:0; width:1.5px; height:${tLen}px;"></div><div class="cut-tick" style="left:50%; bottom:0; width:1.5px; height:${tLen}px;"></div>`
-            : `<div class="cut-tick" style="top:50%; left:0; height:1.5px; width:${tLen}px;"></div><div class="cut-tick" style="top:50%; right:0; height:1.5px; width:${tLen}px;"></div>`;
+            ? `<div class="cut-dot-mark" style="left:50%; top:${posStr}; width:${sizeStr}; height:${sizeStr};"></div>`
+            : `<div class="cut-dot-mark" style="top:50%; left:${posStr}; width:${sizeStr}; height:${sizeStr};"></div>`;
         }
         return ov;
       }
@@ -4798,6 +5602,7 @@
         }
 
         renderedMetaMap.clear();
+        renderedTextMetaMap.clear();
         dom.sheetsStack.innerHTML = '';
 
         const activeSelPhoto = state.selectedPhotoId ? state.photos.find(p => p.id === state.selectedPhotoId) : null;
@@ -4869,10 +5674,10 @@
             guidesLayer.className = 'snap-guides-layer';
             slotEl.appendChild(guidesLayer);
 
-            if (!lp.items.length) {
+            if (!lp.items.length && (!lp.texts || !lp.texts.length)) {
               const empty = document.createElement('div');
               empty.className = 'empty-slot-guide';
-              empty.innerHTML = `<strong>${lp.pageIndex + 1}페이지 (비어 있음)</strong><span>왼쪽에서 사진을 업로드하거나 다른 페이지에서 끌어오세요.</span>`;
+              empty.innerHTML = `<strong>${lp.pageIndex + 1}페이지 (비어 있음)</strong><span>왼쪽에서 사진을 업로드하거나 상단 [T+ 텍스트 추가]로 글을 넣어보세요.</span>`;
               slotEl.appendChild(empty);
             }
 
@@ -4991,6 +5796,7 @@
                 const targetCardEl = meta.slotEl.querySelector(`.photo-card[data-photo-id="${p.id}"]`) || cardEl;
 
                 activeManip = {
+                  itemType: 'photo',
                   mode,
                   handle,
                   photo: p,
@@ -5020,6 +5826,191 @@
               slotEl.appendChild(cardEl);
             });
 
+            // 텍스트 상자 렌더링
+            (lp.texts || []).forEach(ti => {
+              const t = ti.textObj;
+              const isSelected = state.selectedTextId === t.id;
+              const isEditing = !slot.isMirror && state.editingTextId === t.id;
+              const fontPx = (safeNum(t.fontSizePt, 14) * 0.352778) * pxPerMm;
+              const padPx = safeNum(t.paddingMm, 3) * pxPerMm;
+              const radPx = safeNum(t.borderRadiusPx, 4) * (pxPerMm / BASE_PX_PER_MM);
+              const borderCss = t.borderStyle === 'solid'
+                ? '1.5px solid #64748b'
+                : (t.borderStyle === 'dashed' ? '1.5px dashed #64748b' : 'none');
+
+              const tCard = document.createElement('div');
+              tCard.className = 'text-card' + (isSelected ? ' selected' : '') + (isEditing ? ' editing' : '');
+              tCard.dataset.textId = t.id;
+              tCard.style.cssText = `
+                left: ${ti.x * pxPerMm}px;
+                top: ${ti.y * pxPerMm}px;
+                width: ${ti.w * pxPerMm}px;
+                height: ${ti.h * pxPerMm}px;
+                z-index: ${ti.zIndex};
+                background: ${t.bgColor || 'transparent'};
+                border: ${borderCss};
+                border-radius: ${radPx.toFixed(1)}px;
+              `;
+
+              const contentEl = document.createElement('div');
+              contentEl.className = 'text-card-content';
+              contentEl.contentEditable = isEditing ? 'true' : 'false';
+              contentEl.spellcheck = false;
+              contentEl.style.cssText = `
+                padding: ${padPx.toFixed(1)}px;
+                font-family: ${t.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif"};
+                font-size: ${fontPx.toFixed(2)}px;
+                line-height: ${safeNum(t.lineHeight, 1.45)};
+                color: ${t.color || '#0f172a'};
+                text-align: ${t.textAlign || 'left'};
+              `;
+              contentEl.innerHTML = t.html || '';
+
+              if (isEditing) {
+                contentEl.addEventListener('input', () => {
+                  t.html = contentEl.innerHTML;
+                  markDirty();
+                });
+                contentEl.addEventListener('keyup', () => {
+                  saveCurrentTextSelection();
+                  syncTextFormatActiveStates();
+                });
+                contentEl.addEventListener('mouseup', () => {
+                  saveCurrentTextSelection();
+                  syncTextFormatActiveStates();
+                });
+                contentEl.addEventListener('pointerdown', (e) => {
+                  e.stopPropagation();
+                });
+              }
+
+              tCard.appendChild(contentEl);
+
+              const qBar = document.createElement('div');
+              qBar.className = 'card-quick-bar';
+              qBar.innerHTML = `
+                <button type="button" class="quick-btn" data-tq="edit">편집</button>
+                <button type="button" class="quick-btn" data-tq="dup">복제</button>
+                <button type="button" class="quick-btn del" data-tq="del">✕</button>
+              `;
+              qBar.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
+              qBar.querySelector('[data-tq="edit"]').addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectTextBox(t.id, true);
+                renderPreview();
+                requestAnimationFrame(() => focusTextBoxEditor(t.id, false));
+              });
+              qBar.querySelector('[data-tq="dup"]').addEventListener('click', (e) => {
+                e.stopPropagation();
+                duplicateTextBox(t.id);
+              });
+              qBar.querySelector('[data-tq="del"]').addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteTextBoxById(t.id);
+              });
+              tCard.appendChild(qBar);
+
+              const sizePill = document.createElement('div');
+              sizePill.className = 'card-size-pill';
+              sizePill.textContent = `텍스트 ${round1(ti.w)} × ${round1(ti.h)} mm`;
+              tCard.appendChild(sizePill);
+
+              ['nw', 'ne', 'sw', 'se', 'w', 'e'].forEach(hc => {
+                const hd = document.createElement('div');
+                hd.className = `resize-handle ${hc}`;
+                hd.dataset.handle = hc;
+                tCard.appendChild(hd);
+              });
+
+              if (!slot.isMirror && !renderedTextMetaMap.has(t.id)) {
+                renderedTextMetaMap.set(t.id, {
+                  textObj: t,
+                  item: ti,
+                  pageIndex: lp.pageIndex,
+                  pageW: lp.pageW,
+                  pageH: lp.pageH,
+                  pxPerMm,
+                  slotEl,
+                  guidesLayer,
+                  cardEl: tCard
+                });
+              }
+
+              tCard.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                if (state.editingTextId !== t.id) {
+                  selectTextBox(t.id, true);
+                  renderPreview();
+                  requestAnimationFrame(() => focusTextBoxEditor(t.id, false));
+                }
+              });
+
+              tCard.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                if (state.editingTextId === t.id && !e.target.closest('.resize-handle')) {
+                  e.stopPropagation();
+                  return;
+                }
+                e.stopPropagation();
+
+                if (state.editingTextId && state.editingTextId !== t.id) {
+                  commitActiveTextEdit(false);
+                }
+
+                if (state.selectedTextId !== t.id) {
+                  selectTextBox(t.id, false);
+                  renderAll();
+                }
+
+                const handleEl = e.target.closest('.resize-handle');
+                const mode = handleEl ? 'resize' : 'move';
+                const handle = handleEl ? handleEl.dataset.handle : null;
+
+                const meta = renderedTextMetaMap.get(t.id) || {
+                  textObj: t,
+                  item: ti,
+                  pageIndex: lp.pageIndex,
+                  pageW: lp.pageW,
+                  pageH: lp.pageH,
+                  pxPerMm,
+                  slotEl,
+                  guidesLayer,
+                  cardEl: tCard
+                };
+
+                const targetEl = meta.slotEl.querySelector(`.text-card[data-text-id="${t.id}"]`) || tCard;
+
+                activeManip = {
+                  itemType: 'text',
+                  mode,
+                  handle,
+                  textObj: t,
+                  cardEl: targetEl,
+                  slotEl: meta.slotEl,
+                  guidesLayer: meta.guidesLayer,
+                  sourcePageIndex: meta.pageIndex,
+                  pageW: meta.pageW,
+                  pageH: meta.pageH,
+                  pxPerMm: meta.pxPerMm,
+                  startClientX: e.clientX,
+                  startClientY: e.clientY,
+                  startRect: { x: ti.x, y: ti.y, w: ti.w, h: ti.h, freeAspect: true },
+                  currentRect: { x: ti.x, y: ti.y, w: ti.w, h: ti.h, freeAspect: true },
+                  groupPeers: [],
+                  syncedPeerUpdates: [],
+                  hoverSlotEl: null,
+                  hoverTargetPage: null,
+                  ghostEl: null,
+                  hasMoved: false,
+                  historySaved: false
+                };
+
+                targetEl.classList.add('is-dragging');
+              });
+
+              slotEl.appendChild(tCard);
+            });
+
             if (state.paperSize === 'A5') {
               const pill = document.createElement('div');
               pill.className = 'slot-page-pill';
@@ -5031,7 +6022,7 @@
           });
 
           if (sheet.showCutLine) {
-            sheetEl.appendChild(buildCutOverlayElement(sheet.orient, state.cutLine, pxPerMm));
+            sheetEl.appendChild(buildCutOverlayElement(sheet.orient, state.cutLine, pxPerMm, state.cutDotOffsetMm, false));
           }
 
           block.appendChild(metaBar);
@@ -5059,9 +6050,45 @@
           dom.inspPaste.style.display = hasCopied ? 'inline-flex' : 'none';
         }
 
+        // 텍스트 상자가 선택된 경우 워드 스타일 텍스트 편집 바 표시
+        if (state.selectedTextId) {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (txt) {
+            dom.inspectorBar.classList.remove('has-selection');
+            dom.inspectorBar.classList.add('has-text-selection');
+
+            dom.txtFontFamily.value = txt.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif";
+            dom.txtFontSize.value = String(txt.fontSizePt || 14);
+            dom.txtColor.value = (txt.color && txt.color.startsWith('#')) ? txt.color : '#0f172a';
+            dom.txtLineHeight.value = String(txt.lineHeight || 1.45);
+            dom.txtBoxBg.value = txt.bgColor || 'transparent';
+            dom.txtBoxBorder.value = txt.borderStyle || 'none';
+
+            document.querySelectorAll('[data-txt-align]').forEach(btn => {
+              btn.classList.toggle('active', btn.dataset.txtAlign === (txt.textAlign || 'left'));
+            });
+
+            dom.txtEditToggle.textContent = state.editingTextId === txt.id ? '편집 완료' : '글자 편집';
+
+            if (state.pages.length > 1) {
+              dom.txtPageSelect.style.display = 'inline-block';
+              dom.txtPageSelect.innerHTML = state.pages
+                .map((_, i) => `<option value="${i}" ${i === txt.pageIndex ? 'selected' : ''}>${i + 1}p로 이동</option>`)
+                .join('');
+            } else {
+              dom.txtPageSelect.style.display = 'none';
+            }
+
+            syncTextFormatActiveStates();
+            return;
+          }
+        }
+
+        dom.inspectorBar.classList.remove('has-text-selection');
+
         const pid = state.selectedPhotoId;
-        const photo = pid ? state.photos.find(p => p.id === pid) : null;
-        const meta = pid ? renderedMetaMap.get(pid) : null;
+        const photo = state.photos.find(p => p.id === pid);
+        const meta = renderedMetaMap.get(pid);
 
         if (!photo || !meta) {
           dom.inspectorBar.classList.remove('has-selection');
@@ -5070,25 +6097,29 @@
 
         dom.inspectorBar.classList.add('has-selection');
         const it = meta.item;
-
         dom.inspX.value = String(round1(it.x));
         dom.inspY.value = String(round1(it.y));
         dom.inspW.value = String(round1(it.w));
         dom.inspH.value = String(round1(it.h));
 
-        const scalePct = Math.round((it.w / Math.max(1, it.baseW)) * 100);
-        dom.inspScale.value = String(clamp(scalePct, 25, 220));
-        dom.inspScaleVal.textContent = `${clamp(scalePct, 25, 220)}%`;
-        dom.chkAspectLock.checked = state.aspectLock;
+        const scalePct = Math.round(clamp((it.w / Math.max(1, it.baseW)) * 100, 25, 220));
+        dom.inspScale.value = String(scalePct);
+        dom.inspScaleVal.textContent = `${scalePct}%`;
+        dom.chkAspectLock.checked = !!state.aspectLock;
 
-        if (dom.inspSyncHoriz) {
-          dom.inspSyncHoriz.style.display = state.selectedPhotoIds.length >= 2 ? 'inline-flex' : 'none';
-        }
-        if (dom.inspSyncVert) {
-          dom.inspSyncVert.style.display = state.selectedPhotoIds.length >= 2 ? 'inline-flex' : 'none';
-        }
-        if (dom.inspUnsync) {
-          dom.inspUnsync.style.display = photo.syncGroupId ? 'inline-flex' : 'none';
+        const multiSel = state.selectedPhotoIds.length >= 2;
+        dom.inspSyncHoriz.style.display = multiSel ? 'inline-flex' : 'none';
+        dom.inspSyncVert.style.display = multiSel ? 'inline-flex' : 'none';
+        dom.inspDistHoriz.style.display = multiSel ? 'inline-flex' : 'none';
+        dom.inspDistVert.style.display = multiSel ? 'inline-flex' : 'none';
+
+        const hasSync = !!photo.syncGroupId;
+        dom.inspUnsync.style.display = hasSync ? 'inline-flex' : 'none';
+        dom.inspSyncGapWrap.style.display = hasSync ? 'inline-flex' : 'none';
+        if (hasSync) {
+          const pgCfg = state.pages[meta.pageIndex] || state.defaultPageCfg;
+          const curGap = Number.isFinite(photo.syncGapMm) ? photo.syncGapMm : safeNum(pgCfg.gapMm, 7);
+          dom.inspSyncGap.value = String(round1(curGap));
         }
 
         if (state.pages.length > 1) {
@@ -5101,9 +6132,6 @@
         }
       }
 
-      /* =======================================================================
-         9. 인스펙터 바 조작 (X/Y/W/H, 배율, 빠른 정렬, Z순서, 페이지 이동)
-         ======================================================================= */
       function applyInspectorInputs(changedField) {
         const pid = state.selectedPhotoId;
         const photo = state.photos.find(p => p.id === pid);
@@ -5249,6 +6277,20 @@
         renderedMetaMap.forEach((om, otherId) => {
           if (exSet.has(otherId) || om.pageIndex !== pageIndex) return;
           const o = om.item;
+          vTargets.push(
+            { pos: o.x, type: 'photo' },
+            { pos: o.x + o.w / 2, type: 'photo' },
+            { pos: o.x + o.w, type: 'photo' }
+          );
+          hTargets.push(
+            { pos: o.y, type: 'photo' },
+            { pos: o.y + o.h / 2, type: 'photo' },
+            { pos: o.y + o.h, type: 'photo' }
+          );
+        });
+        renderedTextMetaMap.forEach((tm, otherTid) => {
+          if (exSet.has(otherTid) || tm.pageIndex !== pageIndex) return;
+          const o = tm.item;
           vTargets.push(
             { pos: o.x, type: 'photo' },
             { pos: o.x + o.w / 2, type: 'photo' },
@@ -5510,7 +6552,8 @@
 
           const rawX = clamp(sr.x + dxMm, 0, Math.max(0, activeManip.pageW - sr.w));
           const rawY = clamp(sr.y + dyMm, 0, Math.max(0, activeManip.pageH - sr.h));
-          const excludeIds = new Set([activeManip.photo.id, ...activeManip.groupPeers.map(gp => gp.photo.id)]);
+          const selfId = activeManip.itemType === 'text' ? activeManip.textObj.id : activeManip.photo.id;
+          const excludeIds = new Set([selfId, ...activeManip.groupPeers.map(gp => gp.photo.id)]);
 
           const snapped = computeSnapPosition(
             rawX, rawY, sr.w, sr.h,
@@ -5528,7 +6571,14 @@
 
           const pill = activeManip.cardEl.querySelector('.card-size-pill');
           if (pill) {
-            pill.textContent = `${round1(sr.w)} × ${round1(sr.h)} mm · (${round1(fx)}, ${round1(fy)})`;
+            pill.textContent = activeManip.itemType === 'text'
+              ? `텍스트 ${round1(sr.w)} × ${round1(sr.h)} mm · (${round1(fx)}, ${round1(fy)})`
+              : `${round1(sr.w)} × ${round1(sr.h)} mm · (${round1(fx)}, ${round1(fy)})`;
+          }
+
+          if (activeManip.itemType === 'text') {
+            renderSnapGuides(activeManip.guidesLayer, snapped.guides, pxPerMm);
+            return;
           }
 
           activeManip.groupPeers.forEach(gp => {
@@ -5565,9 +6615,10 @@
           return;
         }
 
-        // 4모서리 리사이즈 (자석 스냅 + 높이 동기화 구속 지원)
+        // 4모서리 / 좌우 리사이즈 (자석 스냅 + 높이 동기화 구속 지원)
         const hCode = activeManip.handle;
-        const lock = state.aspectLock && !e.shiftKey;
+        const isText = activeManip.itemType === 'text';
+        const lock = !isText && state.aspectLock && !e.shiftKey;
         const ratio = sr.w / Math.max(1, sr.h);
 
         let left = sr.x;
@@ -5604,9 +6655,10 @@
           }
         }
 
+        const selfResizeId = isText ? activeManip.textObj.id : activeManip.photo.id;
         const snappedBox = computeSnapResize(
           left, top, right, bottom, hCode, lock, ratio,
-          activeManip.sourcePageIndex, activeManip.pageW, activeManip.pageH, activeManip.photo.id
+          activeManip.sourcePageIndex, activeManip.pageW, activeManip.pageH, selfResizeId
         );
 
         const finalW = Math.max(MIN_CARD_MM, snappedBox.right - snappedBox.left);
@@ -5629,7 +6681,14 @@
 
         const pill = activeManip.cardEl.querySelector('.card-size-pill');
         if (pill) {
-          pill.textContent = `${round1(finalW)} × ${round1(finalH)} mm · (${round1(finalX)}, ${round1(finalY)})`;
+          pill.textContent = isText
+            ? `텍스트 ${round1(finalW)} × ${round1(finalH)} mm`
+            : `${round1(finalW)} × ${round1(finalH)} mm · (${round1(finalX)}, ${round1(finalY)})`;
+        }
+
+        if (isText) {
+          renderSnapGuides(activeManip.guidesLayer, snappedBox.guides, pxPerMm);
+          return;
         }
 
         // 가로(높이·수평) / 세로(너비·수직) 동기화 구속된 다른 사진들도 실시간 업데이트
@@ -5684,14 +6743,22 @@
           const relX = ((e.clientX - slotRect.left) / Math.max(1, slotRect.width)) * destW;
           const relY = ((e.clientY - slotRect.top) / Math.max(1, slotRect.height)) * destH;
 
-          m.photo.pageIndex = destIdx;
-          m.photo.manualRect = {
-            x: clamp(relX - nw / 2, 0, Math.max(0, destW - nw)),
-            y: clamp(relY - nh / 2, 0, Math.max(0, destH - nh)),
-            w: nw,
-            h: nh,
-            freeAspect: m.startRect.freeAspect
-          };
+          if (m.itemType === 'text') {
+            m.textObj.pageIndex = destIdx;
+            m.textObj.x = clamp(relX - nw / 2, 0, Math.max(0, destW - nw));
+            m.textObj.y = clamp(relY - nh / 2, 0, Math.max(0, destH - nh));
+            m.textObj.w = nw;
+            m.textObj.h = nh;
+          } else {
+            m.photo.pageIndex = destIdx;
+            m.photo.manualRect = {
+              x: clamp(relX - nw / 2, 0, Math.max(0, destW - nw)),
+              y: clamp(relY - nh / 2, 0, Math.max(0, destH - nh)),
+              w: nw,
+              h: nh,
+              freeAspect: m.startRect.freeAspect
+            };
+          }
 
           renderAll();
           showToast(`${destIdx + 1}페이지로 이동했습니다.`);
@@ -5700,6 +6767,15 @@
 
         clearCrossPageVisuals();
         activeManip = null;
+
+        if (m.itemType === 'text') {
+          m.textObj.x = m.currentRect.x;
+          m.textObj.y = m.currentRect.y;
+          m.textObj.w = m.currentRect.w;
+          m.textObj.h = m.currentRect.h;
+          renderAll();
+          return;
+        }
 
         m.photo.manualRect = { ...m.currentRect };
         m.groupPeers.forEach(gp => {
@@ -5715,25 +6791,21 @@
       }
 
       /* =======================================================================
-         11. 비파괴 사진 자르기 모달 (일반 자르기 + 중간 도려내기 + 여백 자동 자르기)
+         11. 비파괴 사진 자르기 모달 (테두리 자르기 + 다중 중간 도려내기 동시 지원 + 여백 자동 자르기)
          ======================================================================= */
       const cropState = {
         photoId: null,
         img: null,
-        mode: 'crop',         // 'crop' | 'splice'
         rotation: 0,
         aspect: null,
         box: { x: 0, y: 0, w: 100, h: 100 },
-        splice: {
-          axis: 'horizontal', // 'horizontal' (상·하 이어붙이기) | 'vertical' (좌·우 이어붙이기)
-          cutStart: 35,
-          cutEnd: 65,
-          seam: 'none'        // 'none' | 'dashed'
-        },
+        splices: [],          // [{ id, axis: 'horizontal'|'vertical', start, end }, ...]
+        seam: 'none',         // 'none' | 'dashed'
         scale: 1,
         offsetX: 0,
         offsetY: 0,
-        dragMode: null,
+        dragMode: null,       // 'nw'..'move' | 'splice-start' | 'splice-end' | 'splice-move'
+        dragSpliceIdx: -1,
         startMouse: { x: 0, y: 0 },
         startBox: null,
         startSplice: null
@@ -5760,30 +6832,96 @@
         return c;
       }
 
-      function initDefaultSpliceForDim(dim, axis = 'horizontal') {
-        const span = axis === 'horizontal' ? dim.h : dim.w;
-        cropState.splice = {
-          axis,
-          cutStart: Math.round(span * 0.35),
-          cutEnd: Math.round(span * 0.65),
-          seam: dom.spliceSeamSelect ? dom.spliceSeamSelect.value : 'none'
-        };
+      function mergeIntervals(intervals) {
+        if (!intervals.length) return [];
+        const sorted = intervals
+          .filter(iv => iv.end > iv.start)
+          .sort((a, b) => a.start - b.start);
+        if (!sorted.length) return [];
+        const merged = [{ start: sorted[0].start, end: sorted[0].end }];
+        for (let i = 1; i < sorted.length; i++) {
+          const last = merged[merged.length - 1];
+          if (sorted[i].start <= last.end) {
+            last.end = Math.max(last.end, sorted[i].end);
+          } else {
+            merged.push({ start: sorted[i].start, end: sorted[i].end });
+          }
+        }
+        return merged;
       }
 
-      function syncCropModeUI() {
-        const isSplice = cropState.mode === 'splice';
-        document.querySelectorAll('#crop-mode-group .ratio-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.cropMode === cropState.mode);
-        });
-        dom.cropNormalBar.style.display = isSplice ? 'none' : 'flex';
-        dom.cropSpliceBar.classList.toggle('visible', isSplice);
+      function computeKeepSegments(rangeStart, rangeEnd, removeIntervals) {
+        const clipped = removeIntervals
+          .map(iv => ({
+            start: Math.max(rangeStart, iv.start),
+            end: Math.min(rangeEnd, iv.end)
+          }))
+          .filter(iv => iv.end > iv.start);
 
-        if (isSplice) {
-          document.querySelectorAll('#splice-axis-group .ratio-btn').forEach(b => {
-            b.classList.toggle('active', b.dataset.spliceAxis === cropState.splice.axis);
-          });
-          dom.spliceSeamSelect.value = cropState.splice.seam || 'none';
+        const merged = mergeIntervals(clipped);
+        const keeps = [];
+        let cursor = rangeStart;
+        merged.forEach(rem => {
+          if (rem.start > cursor) {
+            keeps.push({ start: cursor, end: rem.start });
+          }
+          cursor = Math.max(cursor, rem.end);
+        });
+        if (rangeEnd > cursor) {
+          keeps.push({ start: cursor, end: rangeEnd });
         }
+        return keeps;
+      }
+
+      function renderSpliceChips() {
+        const list = cropState.splices;
+        dom.btnSpliceClear.style.display = list.length > 0 ? 'inline-flex' : 'none';
+        dom.spliceChipsList.style.display = list.length > 0 ? 'flex' : 'none';
+        dom.spliceChipsList.innerHTML = '';
+
+        let hCount = 0;
+        let vCount = 0;
+        list.forEach((sp, idx) => {
+          const isH = sp.axis === 'horizontal';
+          const num = isH ? ++hCount : ++vCount;
+          const chip = document.createElement('span');
+          chip.className = 'splice-chip';
+          chip.innerHTML = `
+            <span>${isH ? '가로띠' : '세로띠'} #${num} (${Math.round(sp.end - sp.start)}px)</span>
+            <button type="button" title="이 도려내기 띠 삭제">✕</button>
+          `;
+          chip.querySelector('button').addEventListener('click', () => {
+            cropState.splices.splice(idx, 1);
+            renderSpliceChips();
+            drawCropCanvas();
+          });
+          dom.spliceChipsList.appendChild(chip);
+        });
+      }
+
+      function addSpliceBand(axis) {
+        if (!cropState.img) return;
+        const dim = getRotatedDim(cropState.img, cropState.rotation);
+        const isH = axis === 'horizontal';
+        const baseStart = isH ? cropState.box.y : cropState.box.x;
+        const baseSpan = isH ? cropState.box.h : cropState.box.w;
+        const maxSpan = isH ? dim.h : dim.w;
+
+        const sameAxisCount = cropState.splices.filter(s => s.axis === axis).length;
+        const bandLen = Math.max(16, Math.round(baseSpan * 0.14));
+        const slotFrac = (0.28 + (sameAxisCount % 4) * 0.16);
+        const center = baseStart + baseSpan * clamp(slotFrac, 0.2, 0.8);
+        const start = clamp(Math.round(center - bandLen / 2), 6, Math.max(6, maxSpan - bandLen - 6));
+        const end = clamp(start + bandLen, start + 12, maxSpan - 6);
+
+        cropState.splices.push({
+          id: 'sp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+          axis,
+          start,
+          end
+        });
+        renderSpliceChips();
+        drawCropCanvas();
       }
 
       async function openCropModal(photoId) {
@@ -5798,36 +6936,54 @@
           cropState.aspect = null;
 
           const dim = getRotatedDim(img, cropState.rotation);
-          if (photo.spliceData) {
-            cropState.mode = 'splice';
-            cropState.box = { x: 0, y: 0, w: dim.w, h: dim.h };
-            const span = photo.spliceData.axis === 'vertical' ? dim.w : dim.h;
-            cropState.splice = {
-              axis: photo.spliceData.axis || 'horizontal',
-              cutStart: clamp(photo.spliceData.cutStart, 12, span - 36),
-              cutEnd: clamp(photo.spliceData.cutEnd, 36, span - 12),
-              seam: photo.spliceData.seam || 'none'
+          if (photo.cropData) {
+            cropState.box = {
+              x: clamp(photo.cropData.x, 0, Math.max(0, dim.w - 24)),
+              y: clamp(photo.cropData.y, 0, Math.max(0, dim.h - 24)),
+              w: clamp(photo.cropData.w, 24, dim.w),
+              h: clamp(photo.cropData.h, 24, dim.h)
             };
           } else {
-            cropState.mode = 'crop';
-            initDefaultSpliceForDim(dim, 'horizontal');
-            if (photo.cropData) {
-              cropState.box = {
-                x: clamp(photo.cropData.x, 0, Math.max(0, dim.w - 24)),
-                y: clamp(photo.cropData.y, 0, Math.max(0, dim.h - 24)),
-                w: clamp(photo.cropData.w, 24, dim.w),
-                h: clamp(photo.cropData.h, 24, dim.h)
-              };
-            } else {
-              cropState.box = { x: 0, y: 0, w: dim.w, h: dim.h };
+            cropState.box = { x: 0, y: 0, w: dim.w, h: dim.h };
+          }
+
+          cropState.splices = [];
+          cropState.seam = 'none';
+          if (photo.spliceData) {
+            cropState.seam = photo.spliceData.seam || 'none';
+            if (Array.isArray(photo.spliceData.items)) {
+              cropState.splices = photo.spliceData.items.map(it => {
+                const isH = it.axis !== 'vertical';
+                const maxS = isH ? dim.h : dim.w;
+                const s = clamp(safeNum(it.start, 10), 4, Math.max(4, maxS - 16));
+                const e = clamp(safeNum(it.end, s + 20), s + 10, maxS - 4);
+                return {
+                  id: it.id || ('sp_' + Math.random().toString(36).slice(2, 7)),
+                  axis: isH ? 'horizontal' : 'vertical',
+                  start: s,
+                  end: e
+                };
+              });
+            } else if (Number.isFinite(photo.spliceData.cutStart) && Number.isFinite(photo.spliceData.cutEnd)) {
+              const isH = photo.spliceData.axis !== 'vertical';
+              const maxS = isH ? dim.h : dim.w;
+              const s = clamp(photo.spliceData.cutStart, 4, Math.max(4, maxS - 16));
+              const e = clamp(photo.spliceData.cutEnd, s + 10, maxS - 4);
+              cropState.splices.push({
+                id: 'sp_legacy',
+                axis: isH ? 'horizontal' : 'vertical',
+                start: s,
+                end: e
+              });
             }
           }
 
+          dom.spliceSeamSelect.value = cropState.seam;
           document.querySelectorAll('#crop-ratio-group .ratio-btn').forEach(b => {
             b.classList.toggle('active', b.dataset.ratio === 'free');
           });
 
-          syncCropModeUI();
+          renderSpliceChips();
           dom.cropBackdrop.classList.add('open');
           requestAnimationFrame(drawCropCanvas);
         } catch (err) {
@@ -5839,6 +6995,7 @@
       function closeCropModal() {
         dom.cropBackdrop.classList.remove('open');
         cropState.dragMode = null;
+        cropState.dragSpliceIdx = -1;
       }
 
       function drawCropCanvas() {
@@ -5862,61 +7019,6 @@
         ctx.clearRect(0, 0, stageW, stageH);
 
         ctx.drawImage(rotCanvas, cropState.offsetX, cropState.offsetY, drawW, drawH);
-
-        if (cropState.mode === 'splice') {
-          const sp = cropState.splice;
-          const isHoriz = sp.axis === 'horizontal';
-          const rx = isHoriz ? cropState.offsetX : cropState.offsetX + sp.cutStart * cropState.scale;
-          const ry = isHoriz ? cropState.offsetY + sp.cutStart * cropState.scale : cropState.offsetY;
-          const rw = isHoriz ? drawW : (sp.cutEnd - sp.cutStart) * cropState.scale;
-          const rh = isHoriz ? (sp.cutEnd - sp.cutStart) * cropState.scale : drawH;
-
-          // 제거될 중간 띠 붉은 반투명 표시
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.45)';
-          ctx.fillRect(rx, ry, rw, rh);
-
-          // 빗금 패턴 효과
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(rx, ry, rw, rh);
-          ctx.clip();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-          ctx.lineWidth = 1.5;
-          for (let d = -Math.max(rw, rh); d < rw + rh; d += 14) {
-            ctx.beginPath();
-            ctx.moveTo(rx + d, ry);
-            ctx.lineTo(rx + d - rh, ry + rh);
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          // 경계선 및 핸들
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(rx, ry, rw, rh);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#dc2626';
-          ctx.lineWidth = 2;
-          if (isHoriz) {
-            [ry, ry + rh].forEach(hy => {
-              ctx.fillRect(cropState.offsetX + drawW / 2 - 22, hy - 5, 44, 10);
-              ctx.strokeRect(cropState.offsetX + drawW / 2 - 22, hy - 5, 44, 10);
-            });
-            const outH = Math.max(24, Math.round(dim.h - (sp.cutEnd - sp.cutStart)));
-            dom.cropPxBadge.textContent = `결과 ${dim.w} × ${outH} px (${Math.round(sp.cutEnd - sp.cutStart)}px 제거)`;
-          } else {
-            [rx, rx + rw].forEach(hx => {
-              ctx.fillRect(hx - 5, cropState.offsetY + drawH / 2 - 22, 10, 44);
-              ctx.strokeRect(hx - 5, cropState.offsetY + drawH / 2 - 22, 10, 44);
-            });
-            const outW = Math.max(24, Math.round(dim.w - (sp.cutEnd - sp.cutStart)));
-            dom.cropPxBadge.textContent = `결과 ${outW} × ${dim.h} px (${Math.round(sp.cutEnd - sp.cutStart)}px 제거)`;
-          }
-          return;
-        }
-
-        // 일반 자르기 모드
         ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
         ctx.fillRect(cropState.offsetX, cropState.offsetY, drawW, drawH);
 
@@ -5931,11 +7033,7 @@
           bx, by, bw, bh
         );
 
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, bw, bh);
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(bx + bw / 3, by); ctx.lineTo(bx + bw / 3, by + bh);
@@ -5943,6 +7041,69 @@
         ctx.moveTo(bx, by + bh / 3); ctx.lineTo(bx + bw, by + bh / 3);
         ctx.moveTo(bx, by + (bh * 2) / 3); ctx.lineTo(bx + bw, by + (bh * 2) / 3);
         ctx.stroke();
+
+        let hIdx = 0;
+        let vIdx = 0;
+        cropState.splices.forEach(sp => {
+          const isH = sp.axis === 'horizontal';
+          const num = isH ? ++hIdx : ++vIdx;
+          const rx = isH ? bx : cropState.offsetX + sp.start * cropState.scale;
+          const ry = isH ? cropState.offsetY + sp.start * cropState.scale : by;
+          const rw = isH ? bw : (sp.end - sp.start) * cropState.scale;
+          const rh = isH ? (sp.end - sp.start) * cropState.scale : bh;
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.42)';
+          ctx.fillRect(rx, ry, rw, rh);
+
+          ctx.beginPath();
+          ctx.rect(rx, ry, rw, rh);
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 1.4;
+          for (let d = -Math.max(rw, rh); d < rw + rh; d += 14) {
+            ctx.beginPath();
+            ctx.moveTo(rx + d, ry);
+            ctx.lineTo(rx + d - rh, ry + rh);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(rx, ry, rw, rh);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2;
+          if (isH) {
+            const hx = bx + bw * 0.5;
+            [ry, ry + rh].forEach(hy => {
+              ctx.fillRect(hx - 18, hy - 4.5, 36, 9);
+              ctx.strokeRect(hx - 18, hy - 4.5, 36, 9);
+            });
+            ctx.fillStyle = '#991b1b';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            if (rh >= 16) ctx.fillText(`가로#${num}`, hx, ry + rh / 2);
+          } else {
+            const hy = by + bh * 0.5;
+            [rx, rx + rw].forEach(hx => {
+              ctx.fillRect(hx - 4.5, hy - 18, 9, 36);
+              ctx.strokeRect(hx - 4.5, hy - 18, 9, 36);
+            });
+            ctx.fillStyle = '#991b1b';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            if (rw >= 28) ctx.fillText(`세로#${num}`, rx + rw / 2, hy);
+          }
+        });
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
 
         const handles = [
           { x: bx, y: by }, { x: bx + bw / 2, y: by }, { x: bx + bw, y: by },
@@ -5957,33 +7118,25 @@
           ctx.strokeRect(h.x - 5, h.y - 5, 10, 10);
         });
 
-        dom.cropPxBadge.textContent = `${Math.round(cropState.box.w)} × ${Math.round(cropState.box.h)} px`;
+        const keepXs = computeKeepSegments(
+          cropState.box.x,
+          cropState.box.x + cropState.box.w,
+          cropState.splices.filter(s => s.axis === 'vertical')
+        );
+        const keepYs = computeKeepSegments(
+          cropState.box.y,
+          cropState.box.y + cropState.box.h,
+          cropState.splices.filter(s => s.axis === 'horizontal')
+        );
+        const outW = Math.round(keepXs.reduce((acc, s) => acc + (s.end - s.start), 0));
+        const outH = Math.round(keepYs.reduce((acc, s) => acc + (s.end - s.start), 0));
+        dom.cropPxBadge.textContent = cropState.splices.length > 0
+          ? `결과 ${outW} × ${outH} px (도려내기 ${cropState.splices.length}개)`
+          : `${outW} × ${outH} px`;
       }
 
       function hitTestCropCanvas(mx, my) {
-        if (!cropState.img) return null;
-        const dim = getRotatedDim(cropState.img, cropState.rotation);
-        const drawW = dim.w * cropState.scale;
-        const drawH = dim.h * cropState.scale;
-
-        if (cropState.mode === 'splice') {
-          const sp = cropState.splice;
-          if (sp.axis === 'horizontal') {
-            const y1 = cropState.offsetY + sp.cutStart * cropState.scale;
-            const y2 = cropState.offsetY + sp.cutEnd * cropState.scale;
-            if (Math.abs(my - y1) <= 12) return 'splice-start';
-            if (Math.abs(my - y2) <= 12) return 'splice-end';
-            if (my > y1 && my < y2 && mx >= cropState.offsetX && mx <= cropState.offsetX + drawW) return 'splice-move';
-          } else {
-            const x1 = cropState.offsetX + sp.cutStart * cropState.scale;
-            const x2 = cropState.offsetX + sp.cutEnd * cropState.scale;
-            if (Math.abs(mx - x1) <= 12) return 'splice-start';
-            if (Math.abs(mx - x2) <= 12) return 'splice-end';
-            if (mx > x1 && mx < x2 && my >= cropState.offsetY && my <= cropState.offsetY + drawH) return 'splice-move';
-          }
-          return null;
-        }
-
+        if (!cropState.img) return { mode: null, spliceIdx: -1 };
         const bx = cropState.offsetX + cropState.box.x * cropState.scale;
         const by = cropState.offsetY + cropState.box.y * cropState.scale;
         const bw = cropState.box.w * cropState.scale;
@@ -6000,14 +7153,36 @@
           { name: 'w', x: bx, y: by + bh / 2 }
         ];
         for (const pt of pts) {
-          if (Math.abs(mx - pt.x) <= 12 && Math.abs(my - pt.y) <= 12) {
-            return pt.name;
+          if (Math.abs(mx - pt.x) <= 11 && Math.abs(my - pt.y) <= 11) {
+            return { mode: pt.name, spliceIdx: -1 };
           }
         }
-        if (mx >= bx && mx <= bx + bw && my >= by && my <= by + bh) {
-          return 'move';
+
+        for (let i = cropState.splices.length - 1; i >= 0; i--) {
+          const sp = cropState.splices[i];
+          if (sp.axis === 'horizontal') {
+            const y1 = cropState.offsetY + sp.start * cropState.scale;
+            const y2 = cropState.offsetY + sp.end * cropState.scale;
+            if (mx >= bx - 8 && mx <= bx + bw + 8) {
+              if (Math.abs(my - y1) <= 10) return { mode: 'splice-start', spliceIdx: i };
+              if (Math.abs(my - y2) <= 10) return { mode: 'splice-end', spliceIdx: i };
+              if (my > y1 && my < y2) return { mode: 'splice-move', spliceIdx: i };
+            }
+          } else {
+            const x1 = cropState.offsetX + sp.start * cropState.scale;
+            const x2 = cropState.offsetX + sp.end * cropState.scale;
+            if (my >= by - 8 && my <= by + bh + 8) {
+              if (Math.abs(mx - x1) <= 10) return { mode: 'splice-start', spliceIdx: i };
+              if (Math.abs(mx - x2) <= 10) return { mode: 'splice-end', spliceIdx: i };
+              if (mx > x1 && mx < x2) return { mode: 'splice-move', spliceIdx: i };
+            }
+          }
         }
-        return null;
+
+        if (mx >= bx && mx <= bx + bw && my >= by && my <= by + bh) {
+          return { mode: 'move', spliceIdx: -1 };
+        }
+        return { mode: null, spliceIdx: -1 };
       }
 
       function autoTrimCropBox() {
@@ -6116,82 +7291,83 @@
 
         const rotCanvas = buildRotatedCanvas(cropState.img, cropState.rotation);
         const dim = { w: rotCanvas.width, h: rotCanvas.height };
+
+        const cx = clamp(Math.round(cropState.box.x), 0, dim.w - 12);
+        const cy = clamp(Math.round(cropState.box.y), 0, dim.h - 12);
+        const cw = clamp(Math.round(cropState.box.w), 12, dim.w - cx);
+        const ch = clamp(Math.round(cropState.box.h), 12, dim.h - cy);
+
+        const vRemovals = cropState.splices.filter(s => s.axis === 'vertical');
+        const hRemovals = cropState.splices.filter(s => s.axis === 'horizontal');
+        const keepXs = computeKeepSegments(cx, cx + cw, vRemovals);
+        const keepYs = computeKeepSegments(cy, cy + ch, hRemovals);
+
+        const outW = Math.round(keepXs.reduce((acc, s) => acc + (s.end - s.start), 0));
+        const outH = Math.round(keepYs.reduce((acc, s) => acc + (s.end - s.start), 0));
+
+        if (outW < 12 || outH < 12) {
+          showToast('도려내기 영역이 너무 넓어 남는 이미지가 없습니다.');
+          return;
+        }
+
         const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
         const outCtx = outCanvas.getContext('2d');
 
-        pushHistory();
+        // 테두리 자르기 + 다중 가로/세로 도려내기를 동시에 반영해 빈틈없이 이어붙이기
+        const seamXs = [];
+        const seamYs = [];
+        let dstY = 0;
+        keepYs.forEach((sy, yIdx) => {
+          const segH = Math.max(1, Math.round(sy.end - sy.start));
+          let dstX = 0;
+          keepXs.forEach((sx, xIdx) => {
+            const segW = Math.max(1, Math.round(sx.end - sx.start));
+            outCtx.drawImage(rotCanvas, sx.start, sy.start, sx.end - sx.start, sy.end - sy.start, dstX, dstY, segW, segH);
+            dstX += segW;
+            if (yIdx === 0 && xIdx < keepXs.length - 1) seamXs.push(dstX);
+          });
+          dstY += segH;
+          if (yIdx < keepYs.length - 1) seamYs.push(dstY);
+        });
 
-        if (cropState.mode === 'splice') {
-          const sp = cropState.splice;
-          const isHoriz = sp.axis === 'horizontal';
-          const c1 = clamp(Math.round(sp.cutStart), 12, (isHoriz ? dim.h : dim.w) - 24);
-          const c2 = clamp(Math.round(sp.cutEnd), c1 + 12, (isHoriz ? dim.h : dim.w) - 12);
-          const seam = dom.spliceSeamSelect.value || 'none';
-
-          if (isHoriz) {
-            const topH = c1;
-            const botH = dim.h - c2;
-            outCanvas.width = dim.w;
-            outCanvas.height = Math.max(24, topH + botH);
-            outCtx.drawImage(rotCanvas, 0, 0, dim.w, topH, 0, 0, dim.w, topH);
-            outCtx.drawImage(rotCanvas, 0, c2, dim.w, botH, 0, topH, dim.w, botH);
-            if (seam === 'dashed') {
-              outCtx.save();
-              outCtx.strokeStyle = 'rgba(100, 116, 139, 0.85)';
-              outCtx.lineWidth = Math.max(2, Math.round(dim.w * 0.004));
-              outCtx.setLineDash([12, 8]);
-              outCtx.beginPath();
-              outCtx.moveTo(0, topH);
-              outCtx.lineTo(dim.w, topH);
-              outCtx.stroke();
-              outCtx.restore();
-            }
-          } else {
-            const leftW = c1;
-            const rightW = dim.w - c2;
-            outCanvas.width = Math.max(24, leftW + rightW);
-            outCanvas.height = dim.h;
-            outCtx.drawImage(rotCanvas, 0, 0, leftW, dim.h, 0, 0, leftW, dim.h);
-            outCtx.drawImage(rotCanvas, c2, 0, rightW, dim.h, leftW, 0, rightW, dim.h);
-            if (seam === 'dashed') {
-              outCtx.save();
-              outCtx.strokeStyle = 'rgba(100, 116, 139, 0.85)';
-              outCtx.lineWidth = Math.max(2, Math.round(dim.h * 0.004));
-              outCtx.setLineDash([12, 8]);
-              outCtx.beginPath();
-              outCtx.moveTo(leftW, 0);
-              outCtx.lineTo(leftW, dim.h);
-              outCtx.stroke();
-              outCtx.restore();
-            }
-          }
-
-          photo.croppedSrc = outCanvas.toDataURL('image/png');
-          photo.rotation = ((cropState.rotation % 360) + 360) % 360;
-          photo.cropData = null;
-          photo.spliceData = { axis: sp.axis, cutStart: c1, cutEnd: c2, seam };
-          photo.aspectRatio = outCanvas.width / Math.max(1, outCanvas.height);
-          photo.manualRect = null;
-        } else {
-          const cx = clamp(Math.round(cropState.box.x), 0, dim.w - 12);
-          const cy = clamp(Math.round(cropState.box.y), 0, dim.h - 12);
-          const cw = clamp(Math.round(cropState.box.w), 12, dim.w - cx);
-          const ch = clamp(Math.round(cropState.box.h), 12, dim.h - cy);
-
-          outCanvas.width = cw;
-          outCanvas.height = ch;
-          outCtx.drawImage(rotCanvas, cx, cy, cw, ch, 0, 0, cw, ch);
-
-          const rotNorm = ((cropState.rotation % 360) + 360) % 360;
-          const isFull = rotNorm === 0 && cx === 0 && cy === 0 && cw === dim.w && ch === dim.h;
-
-          photo.croppedSrc = outCanvas.toDataURL('image/png');
-          photo.rotation = rotNorm;
-          photo.cropData = isFull ? null : { x: cx, y: cy, w: cw, h: ch };
-          photo.spliceData = null;
-          photo.aspectRatio = cw / Math.max(1, ch);
-          photo.manualRect = null;
+        const seam = dom.spliceSeamSelect.value || 'none';
+        if (seam === 'dashed' && (seamXs.length || seamYs.length)) {
+          outCtx.save();
+          outCtx.strokeStyle = 'rgba(100, 116, 139, 0.85)';
+          outCtx.lineWidth = Math.max(2, Math.round(Math.min(outW, outH) * 0.004));
+          outCtx.setLineDash([12, 8]);
+          seamYs.forEach(yPos => {
+            outCtx.beginPath();
+            outCtx.moveTo(0, yPos);
+            outCtx.lineTo(outW, yPos);
+            outCtx.stroke();
+          });
+          seamXs.forEach(xPos => {
+            outCtx.beginPath();
+            outCtx.moveTo(xPos, 0);
+            outCtx.lineTo(xPos, outH);
+            outCtx.stroke();
+          });
+          outCtx.restore();
         }
+
+        pushHistory();
+        const rotNorm = ((cropState.rotation % 360) + 360) % 360;
+        const isFullBox = rotNorm === 0 && cx === 0 && cy === 0 && cw === dim.w && ch === dim.h;
+
+        photo.croppedSrc = outCanvas.toDataURL('image/png');
+        photo.rotation = rotNorm;
+        photo.cropData = isFullBox ? null : { x: cx, y: cy, w: cw, h: ch };
+        photo.spliceData = cropState.splices.length > 0
+          ? {
+              items: cropState.splices.map(s => ({ id: s.id, axis: s.axis, start: Math.round(s.start), end: Math.round(s.end) })),
+              seam
+            }
+          : null;
+        photo.aspectRatio = outW / Math.max(1, outH);
+        photo.manualRect = null;
 
         closeCropModal();
         renderAll();
@@ -6279,8 +7455,60 @@
         if (dom.projectDirtyDot) {
           dom.projectDirtyDot.classList.toggle('unsaved', !!state.isDirty);
         }
+        if (dom.projectCurrentStrip && dom.projectCurrentStripName) {
+          const hasWork = !!state.currentProjectId || state.photos.length > 0;
+          dom.projectCurrentStrip.style.display = hasWork ? 'flex' : 'none';
+          dom.projectCurrentStripName.textContent = state.currentProjectName || '제목 없는 유인물';
+        }
         if (dom.btnProjectOverwrite) {
           dom.btnProjectOverwrite.style.display = state.currentProjectId ? 'inline-flex' : 'none';
+        }
+      }
+
+      function resetToBlankWorkspace(projectName = '제목 없는 유인물') {
+        state.photos = [];
+        state.texts = [];
+        state.pages = [createPage({ orientation: 'landscape' })];
+        state.nextZIndex = 10;
+        state.paperSize = 'A4';
+        state.orientation = 'landscape';
+        state.a5Mode = 'pair-dup';
+        state.cutLine = 'dashed';
+        state.cutDotOffsetMm = 5;
+        state.defaultPageCfg = { orientation: 'landscape', layoutMode: 'auto-fit', marginMm: 10, gapMm: 7, pageDecoration: 'none' };
+        state.defaultDesign = createDefaultDesign();
+        state.activeLayoutTarget = 'all';
+        state.designTarget = 'all';
+        setSingleSelection(null);
+        state.selectedTextId = null;
+        state.editingTextId = null;
+        state.currentProjectId = null;
+        state.currentProjectName = projectName;
+        state.isDirty = false;
+        historyStack.past = [];
+        historyStack.future = [];
+        updateHistoryButtons();
+      }
+
+      async function createAndStartNewProject(rawNameInput = '') {
+        const doCreate = async () => {
+          const nowStr = new Date().toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const finalName = (rawNameInput || '').trim() || `새 유인물_${nowStr}`;
+          resetToBlankWorkspace(finalName);
+          renderAll();
+          await saveCurrentProject({ asNew: true, customName: finalName });
+          closeProjectManagerModal();
+        };
+
+        if (state.isDirty && state.photos.length > 0) {
+          openConfirm(
+            '새 프로젝트 생성',
+            '현재 작업 중인 프로젝트에 저장되지 않은 변경사항이 있습니다. 저장하지 않고 새 프로젝트를 생성할까요?',
+            doCreate,
+            '새 프로젝트 생성'
+          );
+        } else {
+          await doCreate();
         }
       }
 
@@ -6326,11 +7554,14 @@
       }
 
       async function openProjectManagerModal() {
-        dom.projectNameInput.value = state.currentProjectId ? state.currentProjectName : '';
-        dom.projectSearchInput.value = '';
+        if (dom.projectNewNameInput) dom.projectNewNameInput.value = '';
+        if (dom.projectSearchInput) dom.projectSearchInput.value = '';
         updateProjectStatusUI();
         dom.projectBackdrop.classList.add('open');
         await renderProjectListInModal();
+        if (dom.projectNewNameInput) {
+          setTimeout(() => dom.projectNewNameInput.focus(), 60);
+        }
       }
 
       function closeProjectManagerModal() {
@@ -6346,7 +7577,7 @@
         if (!filtered.length) {
           dom.projectListContainer.innerHTML = `
             <div class="project-empty-state">
-              ${q ? '검색어와 일치하는 저장된 프로젝트가 없습니다.' : '아직 저장된 프로젝트가 없습니다.<br/>상단 입력란에 이름을 적고 <strong>[새 프로젝트로 저장]</strong>을 눌러보세요.'}
+              ${q ? '검색어와 일치하는 저장된 프로젝트가 없습니다.' : '아직 저장된 프로젝트가 없습니다.<br/>상단 입력란에 프로젝트 이름을 적고 <strong>[+ 새 프로젝트 생성]</strong>을 눌러 작업을 시작해 보세요.'}
             </div>
           `;
           return;
@@ -6432,7 +7663,6 @@
                 await putSavedProject(proj);
                 if (state.currentProjectId === proj.id) {
                   state.currentProjectName = nextName;
-                  dom.projectNameInput.value = nextName;
                   updateProjectStatusUI();
                 }
                 showToast('프로젝트 이름을 변경했습니다.');
@@ -6495,24 +7725,203 @@
         ctx.closePath();
       }
 
+      /* 리치 HTML 텍스트 상자를 200 DPI PNG Canvas에 taint 없이 정밀 렌더링 */
+      function drawRichTextBoxOnCanvas(ctx, ti, sx, sy, pxPerMm) {
+        const t = ti.textObj;
+        const bx = sx + ti.x * pxPerMm;
+        const by = sy + ti.y * pxPerMm;
+        const bw = ti.w * pxPerMm;
+        const bh = ti.h * pxPerMm;
+        const radPx = Math.max(0, safeNum(t.borderRadiusPx, 4)) * (pxPerMm / BASE_PX_PER_MM);
+
+        ctx.save();
+        drawRoundedRectPath(ctx, bx, by, bw, bh, radPx);
+        if (t.bgColor && t.bgColor !== 'transparent') {
+          ctx.fillStyle = t.bgColor;
+          ctx.fill();
+        }
+        if (t.borderStyle === 'solid' || t.borderStyle === 'dashed') {
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = Math.max(1.2, 0.4 * pxPerMm);
+          if (t.borderStyle === 'dashed') ctx.setLineDash([8, 6]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.clip();
+
+        const padPx = safeNum(t.paddingMm, 3) * pxPerMm;
+        const fontPx = (safeNum(t.fontSizePt, 14) * 0.352778) * pxPerMm;
+        const lineH = fontPx * safeNum(t.lineHeight, 1.45);
+        const fontFam = t.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif";
+        const baseColor = t.color || '#0f172a';
+        const align = t.textAlign || 'left';
+
+        const container = document.createElement('div');
+        container.innerHTML = t.html || '';
+
+        const paragraphs = [];
+        let currentRuns = [];
+
+        function pushPara(prefix = '') {
+          paragraphs.push({ prefix, runs: currentRuns });
+          currentRuns = [];
+        }
+
+        function walk(node, st) {
+          if (node.nodeType === 3) {
+            const text = (node.nodeValue || '').replace(/\r/g, '');
+            if (text.length) currentRuns.push({ text, ...st });
+            return;
+          }
+          if (node.nodeType !== 1) return;
+          const tag = node.tagName.toUpperCase();
+
+          if (tag === 'BR') {
+            pushPara('');
+            return;
+          }
+
+          const nextSt = { ...st };
+          if (tag === 'B' || tag === 'STRONG') nextSt.bold = true;
+          if (tag === 'I' || tag === 'EM') nextSt.italic = true;
+          if (tag === 'U') nextSt.underline = true;
+          if (tag === 'S' || tag === 'STRIKE' || tag === 'DEL') nextSt.strike = true;
+          if (tag === 'FONT' && node.getAttribute('color')) nextSt.color = node.getAttribute('color');
+
+          const styleAttr = node.style;
+          if (styleAttr) {
+            if (styleAttr.fontWeight === 'bold' || parseInt(styleAttr.fontWeight, 10) >= 600) nextSt.bold = true;
+            if (styleAttr.fontStyle === 'italic') nextSt.italic = true;
+            if ((styleAttr.textDecoration || '').includes('underline')) nextSt.underline = true;
+            if ((styleAttr.textDecoration || '').includes('line-through')) nextSt.strike = true;
+            if (styleAttr.color) nextSt.color = styleAttr.color;
+            if (styleAttr.backgroundColor && styleAttr.backgroundColor !== 'transparent' && styleAttr.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+              nextSt.bg = styleAttr.backgroundColor;
+            }
+          }
+
+          if (tag === 'UL' || tag === 'OL') {
+            if (currentRuns.length) pushPara('');
+            Array.from(node.children).forEach((li, idx) => {
+              const prefix = tag === 'OL' ? `${idx + 1}. ` : '• ';
+              Array.from(li.childNodes).forEach(ch => walk(ch, nextSt));
+              pushPara(prefix);
+            });
+            return;
+          }
+
+          const isBlock = (tag === 'DIV' || tag === 'P');
+          if (isBlock && currentRuns.length) pushPara('');
+          Array.from(node.childNodes).forEach(ch => walk(ch, nextSt));
+          if (isBlock) pushPara('');
+        }
+
+        walk(container, { bold: false, italic: false, underline: false, strike: false, color: baseColor, bg: null });
+        if (currentRuns.length || !paragraphs.length) pushPara('');
+
+        const maxLineW = Math.max(10, bw - padPx * 2);
+        const setFont = (r) => {
+          ctx.font = `${r.italic ? 'italic ' : ''}${r.bold ? '700 ' : '400 '}${fontPx.toFixed(1)}px ${fontFam}`;
+        };
+
+        let curY = by + padPx + fontPx * 0.85;
+        ctx.textBaseline = 'alphabetic';
+
+        paragraphs.forEach(para => {
+          const allRuns = para.prefix
+            ? [{ text: para.prefix, bold: false, italic: false, underline: false, strike: false, color: baseColor, bg: null }, ...para.runs]
+            : para.runs;
+
+          // 문자 단위 래핑 (한글/영문 모두 자연스럽게 줄바꿈)
+          const lines = [[]];
+          let curLineW = 0;
+
+          allRuns.forEach(r => {
+            setFont(r);
+            for (const ch of r.text) {
+              const cw = ctx.measureText(ch).width;
+              if (curLineW + cw > maxLineW && lines[lines.length - 1].length > 0) {
+                lines.push([]);
+                curLineW = 0;
+              }
+              const line = lines[lines.length - 1];
+              const last = line[line.length - 1];
+              if (last && last.bold === r.bold && last.italic === r.italic && last.underline === r.underline && last.strike === r.strike && last.color === r.color && last.bg === r.bg) {
+                last.text += ch;
+                last.width += cw;
+              } else {
+                line.push({ ...r, text: ch, width: cw });
+              }
+              curLineW += cw;
+            }
+          });
+
+          lines.forEach(line => {
+            const totalW = line.reduce((acc, seg) => acc + seg.width, 0);
+            let drawX = bx + padPx;
+            if (align === 'center') drawX = bx + padPx + Math.max(0, (maxLineW - totalW) / 2);
+            else if (align === 'right') drawX = bx + padPx + Math.max(0, maxLineW - totalW);
+
+            line.forEach(seg => {
+              setFont(seg);
+              if (seg.bg) {
+                ctx.fillStyle = seg.bg;
+                ctx.fillRect(drawX, curY - fontPx * 0.84, seg.width, fontPx * 1.08);
+              }
+              ctx.fillStyle = seg.color || baseColor;
+              ctx.fillText(seg.text, drawX, curY);
+
+              if (seg.underline) {
+                ctx.strokeStyle = seg.color || baseColor;
+                ctx.lineWidth = Math.max(1, fontPx * 0.06);
+                ctx.beginPath();
+                ctx.moveTo(drawX, curY + fontPx * 0.12);
+                ctx.lineTo(drawX + seg.width, curY + fontPx * 0.12);
+                ctx.stroke();
+              }
+              if (seg.strike) {
+                ctx.strokeStyle = seg.color || baseColor;
+                ctx.lineWidth = Math.max(1, fontPx * 0.06);
+                ctx.beginPath();
+                ctx.moveTo(drawX, curY - fontPx * 0.28);
+                ctx.lineTo(drawX + seg.width, curY - fontPx * 0.28);
+                ctx.stroke();
+              }
+              drawX += seg.width;
+            });
+            curY += lineH;
+          });
+        });
+
+        ctx.restore();
+      }
+
       async function renderSheetToCanvas(sheet, dpi = 200) {
         const pxPerMm = dpi / 25.4;
+        const swPx = Math.round(sheet.sheetW * pxPerMm);
+        const shPx = Math.round(sheet.sheetH * pxPerMm);
         const canvas = document.createElement('canvas');
-        canvas.width = Math.round(sheet.sheetW * pxPerMm);
-        canvas.height = Math.round(sheet.sheetH * pxPerMm);
+        canvas.width = swPx;
+        canvas.height = shPx;
         const ctx = canvas.getContext('2d');
 
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, swPx, shPx);
 
         const uniqueSrcs = new Set();
-        sheet.slots.forEach(slot => slot.logicalPage.items.forEach(it => uniqueSrcs.add(it.photo.croppedSrc)));
+        sheet.slots.forEach(slot => {
+          (slot.logicalPage.items || []).forEach(it => {
+            if (it.photo && it.photo.croppedSrc) uniqueSrcs.add(it.photo.croppedSrc);
+          });
+        });
+
         const imgMap = new Map();
         for (const src of uniqueSrcs) {
           try {
-            imgMap.set(src, await loadImageFromSrc(src));
-          } catch (e) {
-            console.error(e);
+            const img = await loadImageFromSrc(src);
+            imgMap.set(src, img);
+          } catch (err) {
+            console.error('PNG 렌더링 이미지 로드 실패:', err);
           }
         }
 
@@ -6618,37 +8027,42 @@
             }
           }
 
+          // 텍스트 상자 렌더링
+          for (const ti of (lp.texts || [])) {
+            drawRichTextBoxOnCanvas(ctx, ti, sx, sy, pxPerMm);
+          }
+
           ctx.restore();
         }
 
-        // A5 중앙 절취선
+        // A5 중앙 절취선 / 끝점 1개 렌더링
         if (sheet.showCutLine) {
           const isLr = sheet.orient === 'landscape';
           ctx.save();
-          ctx.strokeStyle = '#64748b';
-          ctx.lineWidth = Math.max(1.5, 0.4 * pxPerMm);
           if (state.cutLine === 'dashed') {
-            ctx.setLineDash([14, 9]);
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = Math.max(1.5, 0.35 * pxPerMm);
+            ctx.setLineDash([12, 8]);
             ctx.beginPath();
             if (isLr) {
-              ctx.moveTo(canvas.width / 2, 0);
-              ctx.lineTo(canvas.width / 2, canvas.height);
+              ctx.moveTo(swPx / 2, 0);
+              ctx.lineTo(swPx / 2, shPx);
             } else {
-              ctx.moveTo(0, canvas.height / 2);
-              ctx.lineTo(canvas.width, canvas.height / 2);
+              ctx.moveTo(0, shPx / 2);
+              ctx.lineTo(swPx, shPx / 2);
             }
             ctx.stroke();
-          } else if (state.cutLine === 'ticks') {
-            const tLen = 6 * pxPerMm;
+          } else if (state.cutLine === 'dot' || state.cutLine === 'ticks') {
+            const offsetPx = clamp(safeNum(state.cutDotOffsetMm, 5), 1, 30) * pxPerMm;
+            const radiusPx = Math.max(2.5, 0.7 * pxPerMm);
+            ctx.fillStyle = '#1e293b';
             ctx.beginPath();
             if (isLr) {
-              ctx.moveTo(canvas.width / 2, 0); ctx.lineTo(canvas.width / 2, tLen);
-              ctx.moveTo(canvas.width / 2, canvas.height - tLen); ctx.lineTo(canvas.width / 2, canvas.height);
+              ctx.arc(swPx / 2, offsetPx, radiusPx, 0, Math.PI * 2);
             } else {
-              ctx.moveTo(0, canvas.height / 2); ctx.lineTo(tLen, canvas.height / 2);
-              ctx.moveTo(canvas.width - tLen, canvas.height / 2); ctx.lineTo(canvas.width, canvas.height / 2);
+              ctx.arc(offsetPx, shPx / 2, radiusPx, 0, Math.PI * 2);
             }
-            ctx.stroke();
+            ctx.fill();
           }
           ctx.restore();
         }
@@ -6734,11 +8148,39 @@
               slotDiv.appendChild(cardDiv);
             });
 
+            // 인쇄용 텍스트 상자 (정확한 mm 위치 및 pt 글자 크기)
+            (lp.texts || []).forEach(ti => {
+              const t = ti.textObj;
+              const borderCss = t.borderStyle === 'solid'
+                ? '1pt solid #64748b'
+                : (t.borderStyle === 'dashed' ? '1pt dashed #64748b' : 'none');
+              const tDiv = document.createElement('div');
+              tDiv.className = 'print-text-card';
+              tDiv.style.cssText = `
+                left: ${ti.x}mm;
+                top: ${ti.y}mm;
+                width: ${ti.w}mm;
+                height: ${ti.h}mm;
+                z-index: ${ti.zIndex};
+                padding: ${safeNum(t.paddingMm, 3)}mm;
+                background: ${t.bgColor || 'transparent'};
+                border: ${borderCss};
+                border-radius: ${safeNum(t.borderRadiusPx, 4)}px;
+                font-family: ${t.fontFamily || "'Pretendard', 'Malgun Gothic', sans-serif"};
+                font-size: ${safeNum(t.fontSizePt, 14)}pt;
+                line-height: ${safeNum(t.lineHeight, 1.45)};
+                color: ${t.color || '#0f172a'};
+                text-align: ${t.textAlign || 'left'};
+              `;
+              tDiv.innerHTML = t.html || '';
+              slotDiv.appendChild(tDiv);
+            });
+
             sheetDiv.appendChild(slotDiv);
           });
 
           if (sheet.showCutLine) {
-            const cutDiv = buildCutOverlayElement(sheet.orient, state.cutLine, 3.7795);
+            const cutDiv = buildCutOverlayElement(sheet.orient, state.cutLine, 3.7795, state.cutDotOffsetMm, true);
             cutDiv.className = 'print-cut-overlay';
             sheetDiv.appendChild(cutDiv);
           }
@@ -6828,6 +8270,8 @@
         dom.btnBulkDown.addEventListener('click', () => moveSelectedPhotosStep(1));
         dom.btnBulkSyncHoriz.addEventListener('click', () => linkSelectedPhotos('horizontal'));
         dom.btnBulkSyncVert.addEventListener('click', () => linkSelectedPhotos('vertical'));
+        dom.btnBulkDistHoriz.addEventListener('click', () => distributeSelectedPhotos('horizontal'));
+        dom.btnBulkDistVert.addEventListener('click', () => distributeSelectedPhotos('vertical'));
         dom.btnBulkMovePage.addEventListener('click', () => {
           const idx = parseInt(dom.bulkMovePage.value, 10);
           if (Number.isFinite(idx)) moveSelectedPhotosToPage(idx);
@@ -6883,8 +8327,23 @@
           });
         });
 
-        // 레이아웃 설정
-        const updateTargetLayout = (key, val, clearManual = true) => {
+        dom.rangeCutDotMm.addEventListener('input', () => {
+          const v = clamp(safeNum(dom.rangeCutDotMm.value, 5), 1, 30);
+          dom.numCutDotMm.value = String(v);
+          state.cutDotOffsetMm = v;
+          markDirty();
+          renderPreview();
+        });
+        dom.numCutDotMm.addEventListener('change', () => {
+          const v = clamp(safeNum(dom.numCutDotMm.value, 5), 1, 30);
+          dom.rangeCutDotMm.value = String(v);
+          state.cutDotOffsetMm = v;
+          markDirty();
+          renderPreview();
+        });
+
+        // 레이아웃 탭 설정 이벤트
+        function updateTargetLayoutCfg(key, val, clearManual = true) {
           pushHistory();
           const at = state.activeLayoutTarget;
           if (at === 'all') {
@@ -6900,15 +8359,63 @@
             }
           }
           renderAll();
-        };
+        }
+
+        document.querySelectorAll('[data-page-orient]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const next = btn.dataset.pageOrient;
+            if (state.paperSize === 'A5') {
+              pushHistory();
+              state.orientation = next;
+              state.defaultPageCfg.orientation = next;
+              state.pages.forEach(pg => { pg.orientation = next; });
+              state.photos.forEach(p => { p.manualRect = null; });
+              renderAll();
+            } else {
+              updateTargetLayoutCfg('orientation', next, true);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-layout]').forEach(btn => {
+          btn.addEventListener('click', () => updateTargetLayoutCfg('layoutMode', btn.dataset.layout, true));
+        });
+
+        dom.rangeMargin.addEventListener('input', () => {
+          const v = clamp(safeNum(dom.rangeMargin.value, 10), 0, 25);
+          dom.numMargin.value = String(v);
+          updateTargetLayoutCfg('marginMm', v, true);
+        });
+        dom.numMargin.addEventListener('change', () => {
+          const v = clamp(safeNum(dom.numMargin.value, 10), 0, 25);
+          dom.rangeMargin.value = String(v);
+          updateTargetLayoutCfg('marginMm', v, true);
+        });
+
+        dom.rangeGap.addEventListener('input', () => {
+          const v = clamp(safeNum(dom.rangeGap.value, 7), 0, 20);
+          dom.numGap.value = String(v);
+          updateTargetLayoutCfg('gapMm', v, true);
+        });
+        dom.numGap.addEventListener('change', () => {
+          const v = clamp(safeNum(dom.numGap.value, 7), 0, 20);
+          dom.rangeGap.value = String(v);
+          updateTargetLayoutCfg('gapMm', v, true);
+        });
+
+        document.querySelectorAll('[data-page-deco]').forEach(btn => {
+          btn.addEventListener('click', () => updateTargetLayoutCfg('pageDecoration', btn.dataset.pageDeco, false));
+        });
 
         dom.btnPageMovePrev.addEventListener('click', () => {
-          const at = state.activeLayoutTarget;
-          if (at !== 'all' && at > 0) movePageOrder(at, at - 1);
+          if (state.activeLayoutTarget !== 'all' && state.activeLayoutTarget > 0) {
+            movePageOrder(state.activeLayoutTarget, state.activeLayoutTarget - 1);
+          }
         });
         dom.btnPageMoveNext.addEventListener('click', () => {
-          const at = state.activeLayoutTarget;
-          if (at !== 'all' && at < state.pages.length - 1) movePageOrder(at, at + 1);
+          if (state.activeLayoutTarget !== 'all' && state.activeLayoutTarget < state.pages.length - 1) {
+            movePageOrder(state.activeLayoutTarget, state.activeLayoutTarget + 1);
+          }
         });
         dom.btnApplyLayoutAll.addEventListener('click', () => {
           const at = state.activeLayoutTarget;
@@ -6921,121 +8428,74 @@
           });
           state.photos.forEach(p => { p.manualRect = null; });
           renderAll();
-          showToast('현재 페이지 레이아웃을 전체에 적용했습니다.');
+          showToast('이 페이지의 레이아웃을 전체 페이지에 적용했습니다.');
         });
         dom.btnDeleteActivePage.addEventListener('click', () => {
           if (state.activeLayoutTarget !== 'all') deletePageAt(state.activeLayoutTarget);
         });
 
-        document.querySelectorAll('[data-page-orient]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const next = btn.dataset.pageOrient;
-            if (state.paperSize === 'A5') {
-              pushHistory();
-              state.orientation = next;
-              state.defaultPageCfg.orientation = next;
-              state.pages.forEach(pg => { pg.orientation = next; });
-              state.photos.forEach(p => { p.manualRect = null; });
-              renderAll();
-              return;
-            }
-            updateTargetLayout('orientation', next, true);
-          });
-        });
-
-        document.querySelectorAll('[data-layout]').forEach(btn => {
-          btn.addEventListener('click', () => updateTargetLayout('layoutMode', btn.dataset.layout, true));
-        });
-
-        dom.rangeMargin.addEventListener('input', () => {
-          const v = clamp(safeNum(dom.rangeMargin.value, 10), 0, 25);
-          dom.numMargin.value = String(v);
-          updateTargetLayout('marginMm', v, true);
-        });
-        dom.numMargin.addEventListener('change', () => {
-          const v = clamp(safeNum(dom.numMargin.value, 10), 0, 25);
-          dom.rangeMargin.value = String(v);
-          updateTargetLayout('marginMm', v, true);
-        });
-
-        dom.rangeGap.addEventListener('input', () => {
-          const v = clamp(safeNum(dom.rangeGap.value, 7), 0, 20);
-          dom.numGap.value = String(v);
-          updateTargetLayout('gapMm', v, true);
-        });
-        dom.numGap.addEventListener('change', () => {
-          const v = clamp(safeNum(dom.numGap.value, 7), 0, 20);
-          dom.rangeGap.value = String(v);
-          updateTargetLayout('gapMm', v, true);
-        });
-
-        document.querySelectorAll('[data-page-deco]').forEach(btn => {
-          btn.addEventListener('click', () => updateTargetLayout('pageDecoration', btn.dataset.pageDeco, false));
-        });
-
-        // 디자인 설정
-        const PRESETS = {
-          'white-shadow': { framePreset: 'white-shadow', frameBorderMm: 1.6, cornerRadiusPx: 2, shadowStrength: 65, frameColor: '#ffffff' },
-          'modern-round': { framePreset: 'modern-round', frameBorderMm: 2.0, cornerRadiusPx: 10, shadowStrength: 55, frameColor: '#ffffff' },
-          'polaroid':     { framePreset: 'polaroid', frameBorderMm: 1.8, cornerRadiusPx: 2, shadowStrength: 70, frameColor: '#ffffff' },
-          'simple-line':  { framePreset: 'simple-line', frameBorderMm: 0.8, cornerRadiusPx: 2, shadowStrength: 0, frameColor: '#ffffff' },
-          'matte-border': { framePreset: 'matte-border', frameBorderMm: 3.2, cornerRadiusPx: 2, shadowStrength: 45, frameColor: '#faf8f5' },
-          'none':         { framePreset: 'none', frameBorderMm: 0, cornerRadiusPx: 0, shadowStrength: 0, frameColor: '#ffffff' }
-        };
-
-        const updateTargetDesign = (updates) => {
+        // 디자인 탭 설정 이벤트
+        function updateTargetDesign(updates) {
           pushHistory();
           if (state.designTarget === 'selected' && state.selectedPhotoId) {
-            const photo = state.photos.find(p => p.id === state.selectedPhotoId);
-            if (photo) {
-              photo.design = { ...state.defaultDesign, ...(photo.design || {}), ...updates };
+            const p = state.photos.find(item => item.id === state.selectedPhotoId);
+            if (p) {
+              p.design = { ...state.defaultDesign, ...(p.design || {}), ...updates };
               renderAll();
               return;
             }
           }
           state.defaultDesign = { ...state.defaultDesign, ...updates };
           renderAll();
-        };
+        }
 
         document.querySelectorAll('[data-design-target]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const t = btn.dataset.designTarget;
-            if (t === 'selected' && !state.selectedPhotoId) {
-              if (state.photos.length) {
-                setSingleSelection(state.photos[0].id);
-              } else {
+            const target = btn.dataset.designTarget;
+            if (target === 'selected' && !state.selectedPhotoId) {
+              if (state.photos.length) setSingleSelection(state.photos[0].id);
+              else {
                 showToast('개별 디자인을 적용할 사진을 먼저 선택해 주세요.');
                 return;
               }
             }
-            state.designTarget = t;
+            state.designTarget = target;
             renderAll();
           });
         });
 
         dom.btnApplyDesignAll.addEventListener('click', () => {
-          const photo = state.photos.find(p => p.id === state.selectedPhotoId);
-          if (!photo) return;
+          const p = state.photos.find(item => item.id === state.selectedPhotoId);
+          if (!p) return;
           pushHistory();
-          state.defaultDesign = { ...state.defaultDesign, ...(photo.design || {}) };
-          state.photos.forEach(p => { p.design = null; });
+          state.defaultDesign = { ...state.defaultDesign, ...(p.design || {}) };
+          state.photos.forEach(item => { item.design = null; });
           state.designTarget = 'all';
           renderAll();
-          showToast('선택한 사진의 디자인을 전체 사진에 적용했습니다.');
+          showToast('선택한 사진의 디자인을 전체에 일괄 적용했습니다.');
         });
 
         dom.btnResetPhotoDesign.addEventListener('click', () => {
-          const photo = state.photos.find(p => p.id === state.selectedPhotoId);
-          if (!photo || !photo.design) return;
+          const p = state.photos.find(item => item.id === state.selectedPhotoId);
+          if (!p || !p.design) return;
           pushHistory();
-          photo.design = null;
+          p.design = null;
           renderAll();
-          showToast('개별 디자인을 해제하고 기본 디자인으로 되돌렸습니다.');
+          showToast('선택한 사진의 개별 디자인을 해제했습니다.');
         });
+
+        const PRESET_MAP = {
+          'white-shadow': { framePreset: 'white-shadow', frameBorderMm: 1.6, cornerRadiusPx: 2, shadowStrength: 65, frameColor: '#ffffff' },
+          'modern-round': { framePreset: 'modern-round', frameBorderMm: 2.0, cornerRadiusPx: 10, shadowStrength: 55, frameColor: '#ffffff' },
+          'polaroid': { framePreset: 'polaroid', frameBorderMm: 1.8, cornerRadiusPx: 2, shadowStrength: 70, frameColor: '#ffffff' },
+          'simple-line': { framePreset: 'simple-line', frameBorderMm: 0.8, cornerRadiusPx: 2, shadowStrength: 0, frameColor: '#ffffff' },
+          'matte-border': { framePreset: 'matte-border', frameBorderMm: 3.2, cornerRadiusPx: 2, shadowStrength: 45, frameColor: '#faf8f5' },
+          'none': { framePreset: 'none', frameBorderMm: 0, cornerRadiusPx: 0, shadowStrength: 0, frameColor: '#ffffff' }
+        };
 
         document.querySelectorAll('[data-preset]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const spec = PRESETS[btn.dataset.preset];
+            const spec = PRESET_MAP[btn.dataset.preset];
             if (spec) updateTargetDesign(spec);
           });
         });
@@ -7052,23 +8512,23 @@
         });
 
         dom.rangeRadiusPx.addEventListener('input', () => {
-          const v = clamp(Math.round(safeNum(dom.rangeRadiusPx.value, 2)), 0, 16);
+          const v = clamp(safeNum(dom.rangeRadiusPx.value, 2), 0, 16);
           dom.numRadiusPx.value = String(v);
           updateTargetDesign({ cornerRadiusPx: v });
         });
         dom.numRadiusPx.addEventListener('change', () => {
-          const v = clamp(Math.round(safeNum(dom.numRadiusPx.value, 2)), 0, 16);
+          const v = clamp(safeNum(dom.numRadiusPx.value, 2), 0, 16);
           dom.rangeRadiusPx.value = String(v);
           updateTargetDesign({ cornerRadiusPx: v });
         });
 
         dom.rangeShadow.addEventListener('input', () => {
-          const v = clamp(Math.round(safeNum(dom.rangeShadow.value, 65)), 0, 100);
+          const v = clamp(safeNum(dom.rangeShadow.value, 65), 0, 100);
           dom.numShadow.value = String(v);
           updateTargetDesign({ shadowStrength: v });
         });
         dom.numShadow.addEventListener('change', () => {
-          const v = clamp(Math.round(safeNum(dom.numShadow.value, 65)), 0, 100);
+          const v = clamp(safeNum(dom.numShadow.value, 65), 0, 100);
           dom.rangeShadow.value = String(v);
           updateTargetDesign({ shadowStrength: v });
         });
@@ -7080,7 +8540,7 @@
           updateTargetDesign({ frameColor: dom.inputFrameColor.value });
         });
 
-        // 상단 툴바 컨트롤
+        // 줌 및 텍스트 추가 버튼 이벤트
         dom.btnZoomOut.addEventListener('click', () => {
           state.zoomMode = 'manual';
           state.zoom = clamp(round1(state.zoom - 0.1), 0.3, 2.0);
@@ -7097,6 +8557,165 @@
           state.zoomMode = 'fit';
           dom.btnZoomFit.classList.add('active');
           renderPreview();
+        });
+
+        dom.btnAddText.addEventListener('click', addTextBox);
+
+        // 워드 스타일 텍스트 편집 툴바 이벤트
+        document.querySelectorAll('#insp-text-active [data-cmd]').forEach(btn => {
+          btn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            saveCurrentTextSelection();
+          });
+          btn.addEventListener('click', () => {
+            execTextFormatCommand(btn.dataset.cmd);
+          });
+        });
+
+        dom.txtFontFamily.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.fontFamily = dom.txtFontFamily.value;
+          renderPreview();
+        });
+
+        dom.txtFontSize.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.fontSizePt = clamp(safeNum(dom.txtFontSize.value, 14), 6, 96);
+          renderPreview();
+        });
+
+        const STEP_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 44, 54, 64];
+        dom.txtSizeDec.addEventListener('mousedown', e => e.preventDefault());
+        dom.txtSizeDec.addEventListener('click', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          const cur = safeNum(txt.fontSizePt, 14);
+          const prev = [...STEP_SIZES].reverse().find(s => s < cur) || 8;
+          pushHistory();
+          txt.fontSizePt = prev;
+          renderPreview();
+        });
+        dom.txtSizeInc.addEventListener('mousedown', e => e.preventDefault());
+        dom.txtSizeInc.addEventListener('click', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          const cur = safeNum(txt.fontSizePt, 14);
+          const next = STEP_SIZES.find(s => s > cur) || 64;
+          pushHistory();
+          txt.fontSizePt = next;
+          renderPreview();
+        });
+
+        dom.txtColor.addEventListener('mousedown', saveCurrentTextSelection);
+        dom.txtColor.addEventListener('input', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          if (state.editingTextId === txt.id && savedTextRange && !savedTextRange.collapsed) {
+            execTextFormatCommand('foreColor', dom.txtColor.value);
+          } else {
+            txt.color = dom.txtColor.value;
+            markDirty();
+            renderPreview();
+          }
+        });
+
+        dom.txtHilite.addEventListener('mousedown', saveCurrentTextSelection);
+        dom.txtHilite.addEventListener('input', () => {
+          execTextFormatCommand('hiliteColor', dom.txtHilite.value);
+        });
+
+        document.querySelectorAll('[data-txt-align]').forEach(btn => {
+          btn.addEventListener('mousedown', e => e.preventDefault());
+          btn.addEventListener('click', () => {
+            const txt = state.texts.find(t => t.id === state.selectedTextId);
+            if (!txt) return;
+            pushHistory();
+            txt.textAlign = btn.dataset.txtAlign;
+            renderPreview();
+          });
+        });
+
+        dom.txtLineHeight.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.lineHeight = clamp(safeNum(dom.txtLineHeight.value, 1.45), 0.9, 3.0);
+          renderPreview();
+        });
+
+        dom.txtBoxBg.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.bgColor = dom.txtBoxBg.value;
+          if (txt.bgColor === '#0f172a' && txt.color === '#0f172a') {
+            txt.color = '#ffffff';
+          }
+          renderPreview();
+        });
+
+        dom.txtBoxBorder.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.borderStyle = dom.txtBoxBorder.value;
+          renderPreview();
+        });
+
+        dom.txtZFront.addEventListener('click', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          txt.zIndex = state.nextZIndex++;
+          renderPreview();
+        });
+
+        dom.txtZBack.addEventListener('click', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          pushHistory();
+          const minZ = Math.min(
+            ...state.photos.map(p => safeNum(p.zIndex, 10)),
+            ...state.texts.map(t => safeNum(t.zIndex, 10)),
+            10
+          );
+          txt.zIndex = Math.max(1, minZ - 1);
+          renderPreview();
+        });
+
+        dom.txtPageSelect.addEventListener('change', () => {
+          const txt = state.texts.find(t => t.id === state.selectedTextId);
+          if (!txt) return;
+          const nextPg = clamp(parseInt(dom.txtPageSelect.value, 10) || 0, 0, state.pages.length - 1);
+          if (txt.pageIndex !== nextPg) {
+            pushHistory();
+            txt.pageIndex = nextPg;
+            renderAll();
+            showToast(`${nextPg + 1}페이지로 텍스트 상자를 이동했습니다.`);
+          }
+        });
+
+        dom.txtEditToggle.addEventListener('click', () => {
+          if (!state.selectedTextId) return;
+          if (state.editingTextId === state.selectedTextId) {
+            commitActiveTextEdit(true);
+          } else {
+            state.editingTextId = state.selectedTextId;
+            renderPreview();
+            requestAnimationFrame(() => focusTextBoxEditor(state.selectedTextId, false));
+          }
+        });
+
+        dom.txtDup.addEventListener('click', () => {
+          if (state.selectedTextId) duplicateTextBox(state.selectedTextId);
+        });
+
+        dom.txtDel.addEventListener('click', () => {
+          if (state.selectedTextId) deleteTextBoxById(state.selectedTextId);
         });
 
         dom.btnUndo.addEventListener('click', undo);
@@ -7154,6 +8773,16 @@
         dom.inspIdlePaste.addEventListener('click', pasteCopiedPhotos);
         dom.inspSyncHoriz.addEventListener('click', () => linkSelectedPhotos('horizontal'));
         dom.inspSyncVert.addEventListener('click', () => linkSelectedPhotos('vertical'));
+        dom.inspDistHoriz.addEventListener('click', () => distributeSelectedPhotos('horizontal'));
+        dom.inspDistVert.addEventListener('click', () => distributeSelectedPhotos('vertical'));
+        dom.inspSyncGap.addEventListener('change', () => {
+          if (state.selectedPhotoId) applySyncGroupGap(state.selectedPhotoId, dom.inspSyncGap.value);
+        });
+        dom.inspSyncGap.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && state.selectedPhotoId) {
+            applySyncGroupGap(state.selectedPhotoId, dom.inspSyncGap.value);
+          }
+        });
         dom.inspUnsync.addEventListener('click', () => {
           if (state.selectedPhotoId) unlinkPhotoSync(state.selectedPhotoId);
         });
@@ -7194,11 +8823,15 @@
           showToast('선택한 사진의 자동 배치 위치를 복원했습니다.');
         });
 
-        // 미리보기 배경 클릭 시 선택 해제
+        // 미리보기 배경 클릭 시 선택 해제 및 텍스트 편집 완료
         dom.previewScroll.addEventListener('pointerdown', (e) => {
-          if (!e.target.closest('.photo-card, button, input, select')) {
-            if (state.selectedPhotoIds.length) {
+          if (!e.target.closest('.photo-card, .text-card, button, input, select')) {
+            if (state.editingTextId) {
+              commitActiveTextEdit(false);
+            }
+            if (state.selectedPhotoIds.length || state.selectedTextId) {
               setSingleSelection(null);
+              state.selectedTextId = null;
               renderAll();
             }
           }
@@ -7216,26 +8849,16 @@
           if (e.target === dom.cropBackdrop) closeCropModal();
         });
 
-        document.querySelectorAll('#crop-mode-group .ratio-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            cropState.mode = btn.dataset.cropMode;
-            syncCropModeUI();
-            drawCropCanvas();
-          });
-        });
-
-        document.querySelectorAll('#splice-axis-group .ratio-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (!cropState.img) return;
-            const dim = getRotatedDim(cropState.img, cropState.rotation);
-            initDefaultSpliceForDim(dim, btn.dataset.spliceAxis);
-            syncCropModeUI();
-            drawCropCanvas();
-          });
+        dom.btnSpliceAddH.addEventListener('click', () => addSpliceBand('horizontal'));
+        dom.btnSpliceAddV.addEventListener('click', () => addSpliceBand('vertical'));
+        dom.btnSpliceClear.addEventListener('click', () => {
+          cropState.splices = [];
+          renderSpliceChips();
+          drawCropCanvas();
         });
 
         dom.spliceSeamSelect.addEventListener('change', () => {
-          cropState.splice.seam = dom.spliceSeamSelect.value;
+          cropState.seam = dom.spliceSeamSelect.value;
         });
 
         document.querySelectorAll('#crop-ratio-group .ratio-btn').forEach(btn => {
@@ -7268,7 +8891,8 @@
           cropState.rotation = (cropState.rotation + 270) % 360;
           const dim = getRotatedDim(cropState.img, cropState.rotation);
           cropState.box = { x: 0, y: 0, w: dim.w, h: dim.h };
-          initDefaultSpliceForDim(dim, cropState.splice.axis);
+          cropState.splices = [];
+          renderSpliceChips();
           drawCropCanvas();
         });
 
@@ -7277,21 +8901,23 @@
           cropState.rotation = (cropState.rotation + 90) % 360;
           const dim = getRotatedDim(cropState.img, cropState.rotation);
           cropState.box = { x: 0, y: 0, w: dim.w, h: dim.h };
-          initDefaultSpliceForDim(dim, cropState.splice.axis);
+          cropState.splices = [];
+          renderSpliceChips();
           drawCropCanvas();
         });
 
         dom.btnCropReset.addEventListener('click', () => {
           if (!cropState.img) return;
           cropState.rotation = 0;
-          cropState.mode = 'crop';
           cropState.aspect = null;
+          cropState.splices = [];
+          cropState.seam = 'none';
+          dom.spliceSeamSelect.value = 'none';
           document.querySelectorAll('#crop-ratio-group .ratio-btn').forEach(b => {
             b.classList.toggle('active', b.dataset.ratio === 'free');
           });
           cropState.box = { x: 0, y: 0, w: cropState.img.naturalWidth, h: cropState.img.naturalHeight };
-          initDefaultSpliceForDim({ w: cropState.img.naturalWidth, h: cropState.img.naturalHeight }, 'horizontal');
-          syncCropModeUI();
+          renderSpliceChips();
           drawCropCanvas();
         });
 
@@ -7302,11 +8928,12 @@
           const mx = e.clientX - rect.left;
           const my = e.clientY - rect.top;
           const hit = hitTestCropCanvas(mx, my);
-          if (!hit) return;
-          cropState.dragMode = hit;
+          if (!hit.mode) return;
+          cropState.dragMode = hit.mode;
+          cropState.dragSpliceIdx = hit.spliceIdx;
           cropState.startMouse = { x: mx, y: my };
           cropState.startBox = { ...cropState.box };
-          cropState.startSplice = { ...cropState.splice };
+          cropState.startSplice = hit.spliceIdx >= 0 ? { ...cropState.splices[hit.spliceIdx] } : null;
           dom.cropCanvas.setPointerCapture(e.pointerId);
         });
 
@@ -7317,17 +8944,18 @@
 
           if (!cropState.dragMode) {
             const hit = hitTestCropCanvas(mx, my);
+            const sp = hit.spliceIdx >= 0 ? cropState.splices[hit.spliceIdx] : null;
             const curMap = {
               nw: 'nwse-resize', se: 'nwse-resize',
               ne: 'nesw-resize', sw: 'nesw-resize',
               n: 'ns-resize', s: 'ns-resize',
               e: 'ew-resize', w: 'ew-resize',
               move: 'move',
-              'splice-start': cropState.splice.axis === 'horizontal' ? 'ns-resize' : 'ew-resize',
-              'splice-end': cropState.splice.axis === 'horizontal' ? 'ns-resize' : 'ew-resize',
+              'splice-start': sp && sp.axis === 'horizontal' ? 'ns-resize' : 'ew-resize',
+              'splice-end': sp && sp.axis === 'horizontal' ? 'ns-resize' : 'ew-resize',
               'splice-move': 'move'
             };
-            dom.cropCanvas.style.cursor = curMap[hit] || 'crosshair';
+            dom.cropCanvas.style.cursor = curMap[hit.mode] || 'crosshair';
             return;
           }
 
@@ -7335,25 +8963,25 @@
           const dx = (mx - cropState.startMouse.x) / Math.max(0.01, cropState.scale);
           const dy = (my - cropState.startMouse.y) / Math.max(0.01, cropState.scale);
 
-          if (cropState.mode === 'splice') {
+          if (cropState.dragMode.startsWith('splice-') && cropState.dragSpliceIdx >= 0 && cropState.startSplice) {
             const ss = cropState.startSplice;
+            const targetSp = cropState.splices[cropState.dragSpliceIdx];
+            if (!targetSp) return;
             const span = ss.axis === 'horizontal' ? dim.h : dim.w;
             const delta = ss.axis === 'horizontal' ? dy : dx;
-            const minBand = 12;
-            const minRemain = 24;
+            const minBand = 10;
 
             if (cropState.dragMode === 'splice-start') {
-              cropState.splice.cutStart = clamp(ss.cutStart + delta, 10, ss.cutEnd - minBand);
+              targetSp.start = clamp(ss.start + delta, 4, ss.end - minBand);
             } else if (cropState.dragMode === 'splice-end') {
-              cropState.splice.cutEnd = clamp(ss.cutEnd + delta, ss.cutStart + minBand, span - 10);
+              targetSp.end = clamp(ss.end + delta, ss.start + minBand, span - 4);
             } else if (cropState.dragMode === 'splice-move') {
-              const bandLen = ss.cutEnd - ss.cutStart;
-              const nextStart = clamp(ss.cutStart + delta, 10, Math.max(10, span - bandLen - 10));
-              if (span - bandLen >= minRemain) {
-                cropState.splice.cutStart = nextStart;
-                cropState.splice.cutEnd = nextStart + bandLen;
-              }
+              const bandLen = ss.end - ss.start;
+              const nextStart = clamp(ss.start + delta, 4, Math.max(4, span - bandLen - 4));
+              targetSp.start = nextStart;
+              targetSp.end = nextStart + bandLen;
             }
+            renderSpliceChips();
             drawCropCanvas();
             return;
           }
@@ -7411,6 +9039,7 @@
 
         dom.cropCanvas.addEventListener('pointerup', () => {
           cropState.dragMode = null;
+          cropState.dragSpliceIdx = -1;
         });
 
         // 커스텀 확인 모달 이벤트
@@ -7440,57 +9069,28 @@
           }
         });
 
-        dom.btnProjectSaveNew.addEventListener('click', async () => {
-          await saveCurrentProject({ asNew: true, customName: dom.projectNameInput.value });
-          await renderProjectListInModal();
+        dom.btnProjectCreateNew.addEventListener('click', async () => {
+          await createAndStartNewProject(dom.projectNewNameInput.value);
+        });
+
+        dom.projectNewNameInput.addEventListener('keydown', async (e) => {
+          if (e.key === 'Enter') {
+            await createAndStartNewProject(dom.projectNewNameInput.value);
+          }
         });
 
         dom.btnProjectOverwrite.addEventListener('click', async () => {
-          await saveCurrentProject({ asNew: false, customName: dom.projectNameInput.value });
+          await saveCurrentProject({ asNew: false, customName: state.currentProjectName });
           await renderProjectListInModal();
         });
 
-        dom.projectNameInput.addEventListener('keydown', async (e) => {
-          if (e.key === 'Enter') {
-            await saveCurrentProject({ asNew: !state.currentProjectId, customName: dom.projectNameInput.value });
-            await renderProjectListInModal();
-          }
+        dom.btnProjectSaveAs.addEventListener('click', async () => {
+          const copyName = dom.projectNewNameInput.value.trim() || `${state.currentProjectName || '유인물'} (복사본)`;
+          await saveCurrentProject({ asNew: true, customName: copyName });
+          await renderProjectListInModal();
         });
 
         dom.projectSearchInput.addEventListener('input', renderProjectListInModal);
-
-        dom.btnProjectNewBlank.addEventListener('click', () => {
-          const doReset = () => {
-            state.photos = [];
-            state.pages = [createPage({ orientation: 'landscape' })];
-            state.nextZIndex = 10;
-            state.paperSize = 'A4';
-            state.orientation = 'landscape';
-            state.a5Mode = 'pair-dup';
-            state.cutLine = 'dashed';
-            state.defaultPageCfg = { orientation: 'landscape', layoutMode: 'auto-fit', marginMm: 10, gapMm: 7, pageDecoration: 'none' };
-            state.defaultDesign = createDefaultDesign();
-            state.activeLayoutTarget = 'all';
-            state.designTarget = 'all';
-            setSingleSelection(null);
-            state.currentProjectId = null;
-            state.currentProjectName = '제목 없는 유인물';
-            state.isDirty = false;
-            historyStack.past = [];
-            historyStack.future = [];
-            updateHistoryButtons();
-            updateProjectStatusUI();
-            renderAll();
-            closeProjectManagerModal();
-            showToast('새 빈 프로젝트를 시작했습니다.');
-          };
-
-          if (state.isDirty && state.photos.length > 0) {
-            openConfirm('새 빈 프로젝트 시작', '현재 작업 중인 내용이 저장되지 않았습니다. 저장하지 않고 새 프로젝트를 시작할까요?', doReset, '새로 시작');
-          } else {
-            doReset();
-          }
-        });
 
         dom.btnProjectExportJson.addEventListener('click', () => {
           const bundle = {
@@ -7557,8 +9157,23 @@
 
         // 전역 단축키 (Ctrl+C, Ctrl+Z, Ctrl+Y, Ctrl+S, 화살표 미세 이동, Esc, Enter)
         window.addEventListener('keydown', (e) => {
-          const tag = document.activeElement ? document.activeElement.tagName : '';
+          const activeEl = document.activeElement;
+          const tag = activeEl ? activeEl.tagName : '';
+          const isEditingRichText = !!(activeEl && activeEl.isContentEditable);
           const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+          if (isEditingRichText) {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              commitActiveTextEdit(true);
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+              e.preventDefault();
+              commitActiveTextEdit(true);
+              if (state.currentProjectId) saveCurrentProject({ asNew: false });
+              else openProjectManagerModal();
+            }
+            return;
+          }
 
           if (dom.cropBackdrop.classList.contains('open')) {
             if (e.key === 'Escape') closeCropModal();
@@ -7585,31 +9200,53 @@
 
           if (isInput) return;
 
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
-            const selText = window.getSelection ? window.getSelection().toString() : '';
-            if (!selText && (state.selectedPhotoId || state.selectedPhotoIds.length > 0)) {
-              e.preventDefault();
-              copySelectedPhotos();
-            }
-            return;
-          }
-
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
             e.preventDefault();
-            if (e.shiftKey) redo();
-            else undo();
+            undo();
             return;
           }
-
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
             e.preventDefault();
             redo();
             return;
           }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && state.selectedPhotoIds.length > 0) {
+            e.preventDefault();
+            copySelectedPhotos();
+            return;
+          }
 
-          if (e.key === 'Escape' && state.selectedPhotoIds.length > 0) {
+          if (e.key === 'Escape' && (state.selectedPhotoIds.length > 0 || state.selectedTextId)) {
             setSingleSelection(null);
+            state.selectedTextId = null;
             renderAll();
+            return;
+          }
+
+          if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedTextId) {
+            e.preventDefault();
+            deleteTextBoxById(state.selectedTextId);
+            return;
+          }
+
+          if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key) && state.selectedTextId) {
+            const txt = state.texts.find(t => t.id === state.selectedTextId);
+            const meta = renderedTextMetaMap.get(state.selectedTextId);
+            if (!txt || !meta) return;
+            e.preventDefault();
+
+            const step = e.shiftKey ? 5 : (e.altKey ? 0.2 : 1);
+            let dx = 0;
+            let dy = 0;
+            if (e.key === 'ArrowLeft') dx = -step;
+            else if (e.key === 'ArrowRight') dx = step;
+            else if (e.key === 'ArrowUp') dy = -step;
+            else if (e.key === 'ArrowDown') dy = step;
+
+            pushHistory();
+            txt.x = clamp(txt.x + dx, 0, Math.max(0, meta.pageW - txt.w));
+            txt.y = clamp(txt.y + dy, 0, Math.max(0, meta.pageH - txt.h));
+            renderPreview();
             return;
           }
 
@@ -7663,6 +9300,7 @@
         updateProjectStatusUI();
         updateSavedProjectCount();
         renderAll();
+        openProjectManagerModal();
       }
 
       if (document.readyState === 'loading') {
